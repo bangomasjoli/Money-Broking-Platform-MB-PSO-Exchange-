@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "taskId": "V2-SHELL-01",
+  "title": "AIX UI V2 shell and three synthetic-data demonstration dashboards (/v2/client, /v2/ops, /v2/admin)",
+  "state": "ACCEPTED",
+  "risk": "MODERATE",
+  "category": "UI / V2 application shell (synthetic-data demonstration)",
+  "baselineCommit": "df18bb2ac5a0b1aaf9787babecc38317ba25a22e",
+  "resultingCommit": "d4103ec42b11dd7767e1bfdbe2a29888b2d1c179",
+  "planner": null,
+  "implementer": null,
+  "reviewer": null,
+  "selectedEfforts": {},
+  "roundCounts": { "planning": 0, "architecture": 0, "review": 2, "remediation": 1, "escalation": 0 },
+  "findingsSummary": {
+    "open": { "BLOCKER": 0, "HIGH": 0, "MEDIUM": 0, "LOW": 0 },
+    "openFindingIds": [],
+    "carryForwardIds": ["R4", "R5"]
+  },
+  "acceptanceStatus": "ACCEPTED",
+  "acceptance": {
+    "acceptedBy": "Aiman (project owner; session-relayed owner instruction; no GitHub comment)",
+    "acceptedAt": "2026-11-28T19:30:48Z",
+    "acceptedCommit": "d4103ec42b11dd7767e1bfdbe2a29888b2d1c179",
+    "reviewExecutionId": null
+  },
+  "relevantRecordPaths": [
+    "docs/03_implementation/tasks/V2-SHELL-01/02-implementation-report.md",
+    "docs/03_implementation/tasks/V2-SHELL-01/06-acceptance.md",
+    "docs/03_implementation/tasks/V2-SHELL-01/task.json"
+  ],
+  "createdAt": "2026-11-28T19:30:48Z",
+  "updatedAt": "2026-11-28T19:39:32Z"
+}

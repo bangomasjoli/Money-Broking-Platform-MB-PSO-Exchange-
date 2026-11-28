@@ -1,0 +1,186 @@
+/*
+ * AIX UI V2 — scoped design tokens (V2-SHELL-01).
+ *
+ * SCOPING IS THE WHOLE POINT OF THIS FILE. Next.js does not remove a stylesheet imported by a layout when the user
+ * navigates away from that route (node_modules/next/dist/docs/01-app/01-getting-started/11-css.md, "Global CSS"), so
+ * a bare `:root`, `body`, `html`, `.dark` or element selector here would leak onto the legacy portals. Therefore:
+ *
+ *   - EVERY rule below is rooted at `.v2-root`. There is no other top-level selector.
+ *   - `:root` and the global `.dark` declarations in app/globals.css are NOT touched and NOT re-declared.
+ *   - Tailwind's `@theme inline` mapping in app/globals.css (`--color-background: var(--background)` and so on)
+ *     resolves at the point of use, so redefining `--background` etc. on `.v2-root` re-colours every V2 utility.
+ *   - The `--radius-*` tokens are derived from `--radius` at :root (computed there), so they are redefined explicitly
+ *     here; redefining `--radius` alone would not reach them.
+ *
+ * Portalled UI (mobile drawer, dropdown menu, tooltip) is mounted INSIDE `.v2-root` through an explicit Radix
+ * `container` (components/v2/shell/v2-root.tsx), so it inherits these tokens. See components/v2/ui/*.
+ *
+ * Theme: light is the default. `.v2-root.dark` holds the dark-compatible token set. The `dark` class is toggled on the
+ * V2 root element ONLY (components/v2/shell/theme-toggle.tsx); the document `<html>` element is never modified.
+ *
+ * Values are PROVISIONAL (AIX-UI-V2-001): no final AIX palette, font or logo is approved or implied. Contrast pairs
+ * were computed against WCAG 2.x (text >= 4.5:1, UI components >= 3:1) — see the V2-SHELL-01 report.
+ *
+ * Specified direction:  canvas #F5F7FA · surface #FFFFFF · text #172033 · accent #2459CE · border #E2E8F0.
+ * Chosen to meet contrast:  muted text #566176 (6.24:1 on surface), input border #8392A8 (3.16:1 on surface).
+ */
+
+.v2-root {
+  color-scheme: light;
+
+  /* Governed dimensions (UI-02 spacing scale is 4px-based) */
+  --header-height: 3.5rem; /* 56px */
+  --v2-sidebar-width: 16rem; /* 256px */
+  --v2-gutter: 1rem; /* 16px; widens to 24px / 32px via utility classes */
+
+  /* Radii: moderate, 6-10px. 4px is reserved for very small chips only. */
+  --radius: 0.5rem;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+  --radius-2xl: 10px;
+  --radius-3xl: 10px;
+  --radius-4xl: 10px;
+
+  /* Surfaces */
+  --background: #f5f7fa; /* canvas */
+  --foreground: #172033;
+  --card: #ffffff; /* surface */
+  --card-foreground: #172033;
+  --popover: #ffffff;
+  --popover-foreground: #172033;
+
+  /* Accent */
+  --primary: #2459ce;
+  --primary-foreground: #ffffff;
+  --secondary: #eef2f6;
+  --secondary-foreground: #172033;
+  --muted: #eef2f6;
+  --muted-foreground: #566176;
+  --accent: #e8effc;
+  --accent-foreground: #173a8a;
+  --destructive: #b42318;
+
+  /* Lines and focus */
+  --border: #e2e8f0;
+  --input: #8392a8;
+  --ring: #2459ce;
+
+  /* Sidebar (white surface, hairline border, primary-tinted active item) */
+  --sidebar: #ffffff;
+  --sidebar-foreground: #172033;
+  --sidebar-primary: #2459ce;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e8effc;
+  --sidebar-accent-foreground: #173a8a;
+  --sidebar-border: #e2e8f0;
+  --sidebar-ring: #2459ce;
+
+  /* Chart tokens are required by the shared Tailwind theme mapping; V2-SHELL-01 renders no chart. */
+  --chart-1: #2459ce;
+  --chart-2: #566176;
+  --chart-3: #8392a8;
+  --chart-4: #b9c3d3;
+  --chart-5: #172033;
+
+  /* Status tones — foreground / background / border. Always paired with a text label and an icon. */
+  --v2-success-fg: #146c43;
+  --v2-success-bg: #e6f4ec;
+  --v2-success-border: #b7dfc7;
+  --v2-warning-fg: #8a4b00;
+  --v2-warning-bg: #fff3d6;
+  --v2-warning-border: #f0d594;
+  --v2-danger-fg: #b42318;
+  --v2-danger-bg: #fdecea;
+  --v2-danger-border: #f4bdb7;
+  --v2-info-fg: #1f4fb8;
+  --v2-info-bg: #e8effc;
+  --v2-info-border: #b9ccf3;
+  --v2-neutral-fg: #475467;
+  --v2-neutral-bg: #eef2f6;
+  --v2-neutral-border: #d5dce6;
+  --v2-planned-fg: #566176;
+  --v2-planned-bg: #f1f4f8;
+  --v2-planned-border: #d5dce6;
+
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+/*
+ * Dark-compatible token set. Specificity (0,2,0) deliberately beats the global `.dark { ... }` rule (0,1,0) in
+ * app/globals.css, which would otherwise also match this element once it carries the `dark` class. Every token the
+ * global `.dark` block defines is therefore re-declared here.
+ */
+.v2-root.dark {
+  color-scheme: dark;
+
+  --background: #0b1220;
+  --foreground: #e6ebf5;
+  --card: #121b2d;
+  --card-foreground: #e6ebf5;
+  --popover: #121b2d;
+  --popover-foreground: #e6ebf5;
+
+  --primary: #7aa2f7;
+  --primary-foreground: #0b1220;
+  --secondary: #1a2438;
+  --secondary-foreground: #e6ebf5;
+  --muted: #1a2438;
+  --muted-foreground: #9aa6bc;
+  --accent: #1b2a4a;
+  --accent-foreground: #cfe0ff;
+  --destructive: #ff8f85;
+
+  --border: #26324b;
+  --input: #5f6f8c;
+  --ring: #7aa2f7;
+
+  --sidebar: #0e1626;
+  --sidebar-foreground: #e6ebf5;
+  --sidebar-primary: #7aa2f7;
+  --sidebar-primary-foreground: #0b1220;
+  --sidebar-accent: #1b2a4a;
+  --sidebar-accent-foreground: #cfe0ff;
+  --sidebar-border: #26324b;
+  --sidebar-ring: #7aa2f7;
+
+  --chart-1: #7aa2f7;
+  --chart-2: #9aa6bc;
+  --chart-3: #5f6f8c;
+  --chart-4: #3a4863;
+  --chart-5: #e6ebf5;
+
+  --v2-success-fg: #6fd3a0;
+  --v2-success-bg: #12301f;
+  --v2-success-border: #1f5236;
+  --v2-warning-fg: #f2b84b;
+  --v2-warning-bg: #3a2a07;
+  --v2-warning-border: #6b4d12;
+  --v2-danger-fg: #ff8f85;
+  --v2-danger-bg: #3f1512;
+  --v2-danger-border: #7a2b25;
+  --v2-info-fg: #8cb0ff;
+  --v2-info-bg: #16264a;
+  --v2-info-border: #2d4680;
+  --v2-neutral-fg: #b4bfd3;
+  --v2-neutral-bg: #1e2940;
+  --v2-neutral-border: #34425e;
+  --v2-planned-fg: #9aa6bc;
+  --v2-planned-bg: #18223a;
+  --v2-planned-border: #34425e;
+}
+
+/* Respect reduced-motion preferences inside V2 only (including portalled content, which lives inside .v2-root). */
+@media (prefers-reduced-motion: reduce) {
+  .v2-root,
+  .v2-root *,
+  .v2-root *::before,
+  .v2-root *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

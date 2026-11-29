@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "taskId": "AIX-UI-MASTER-001-DOC-001",
+  "title": "AIX-UI-MASTER-001 canonical documentation establishment and planning-record migration - documentation-only checkpoint; REVIEW_REQUIRED, NOT_ACCEPTED; approves no architecture or regulatory interpretation",
+  "state": "IDLE",
+  "risk": "MODERATE",
+  "category": "Governance records / documentation migration (UI programme)",
+  "baselineCommit": "561f76fcc804dd84a7a22c7309246a4987b4632b",
+  "resultingCommit": null,
+  "planner": null,
+  "implementer": null,
+  "reviewer": null,
+  "selectedEfforts": {},
+  "roundCounts": { "planning": 0, "architecture": 0, "review": 0, "remediation": 0, "escalation": 0 },
+  "findingsSummary": {
+    "open": { "BLOCKER": 0, "HIGH": 0, "MEDIUM": 0, "LOW": 4 },
+    "openFindingIds": [
+      "AIX-UI-MASTER-001-DOC-001-F01",
+      "AIX-UI-MASTER-001-DOC-001-F02",
+      "AIX-UI-MASTER-001-DOC-001-F03",
+      "AIX-UI-MASTER-001-DOC-001-F06"
+    ],
+    "carryForwardIds": []
+  },
+  "acceptanceStatus": "NOT_ACCEPTED",
+  "relevantRecordPaths": [
+    "docs/03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/02-implementation-report.md",
+    "docs/03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/task.json",
+    "docs/04_ui/ux-master/README.md",
+    "docs/04_ui/ux-master/HANDOVER.md",
+    "docs/04_ui/ux-master/prompts/AIX-UI-MASTER-001-DOC-001_Task_Prompt.md"
+  ],
+  "createdAt": "2026-11-29T13:26:44Z",
+  "updatedAt": "2026-11-29T13:26:44Z"
+}

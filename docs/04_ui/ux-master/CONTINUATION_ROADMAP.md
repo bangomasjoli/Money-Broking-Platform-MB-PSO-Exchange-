@@ -53,9 +53,9 @@ Proposed output location for every task: `docs/04_ui/ux-master/planning/` (subje
 | C-08 | Business rules and financial calculations | Business-rule and financial-calculation registries; synthetic-parameter registry (IR-08) | C-03, C-06, C-02a | By domain | PROPOSED — not started |
 | C-09 | Documents and external stakeholders | Document lifecycle and external-stakeholder registries (§64A.D/E) | C-06 | — | PROPOSED — not started |
 | C-10 | Existing UI governance | UI-01…04, the 04_ui README, V2-SHELL-01 code and records, the `aix-ui-design` skill, Doc 00 §11 / §12.3 | C-03 | — | PROPOSED — not started |
-| C-11 | Screen, route and component inventory | Complete inventory with all §45 attributes | C-04, C-05, C-06, C-10; OD-UXM-05 | By workspace | PROPOSED — not started |
+| C-11 | Screen, route and component inventory | Complete inventory with all §45 attributes | C-04, C-05, C-06, C-10; OD-UXM-05 (§J.1). *§J.3 also lists C-07…C-09; see §4.1* | By workspace | PROPOSED — not started |
 | C-12 | Complete user journeys | 77 journeys (+ any added) and handoffs | C-05, C-11 | By product | PROPOSED — not started |
-| C-13 | Interactions, exceptions and recovery | State and interaction specification; error-code (56) → UI-state map; audit-event (47) → UI-evidence map; notification and communication registry | C-11, C-12, C-05, C-08 | By domain | PROPOSED — not started |
+| C-13 | Interactions, exceptions and recovery | State and interaction specification; error-code (56) → UI-state map; audit-event (47) → UI-evidence map; notification and communication registry | C-11, C-12, C-05, C-08 (§J.1). *§J.3 omits C-05; see §4.1* | By domain | PROPOSED — not started |
 | C-14 | Design system and accessibility | Design system specification; contrast and accessibility criteria | C-10, C-02b, C-11; OD-UXM-16 | — | PROPOSED — not started |
 | C-15 | Connected simulation architecture | Simulation, financial consistency, isolation, external-exposure / access-boundary architecture (IR-09), demo-isolation negative tests, synthetic-parameter registry | C-05, C-06, C-08; OD-UXM-18, OD-UXM-04 | — | PROPOSED — not started |
 | C-16 | Acceptance tests and scenarios | Acceptance-test and scenario registry | C-11…C-15 | — | PROPOSED — not started |
@@ -89,19 +89,53 @@ The Wave 00 report §Z.4 proposed C-01…C-10 with different meanings. Its numbe
 4. **C-11** depends on C-04, C-05, C-06 and C-10. **C-12** on C-05 and C-11. **C-13** on C-11, C-12, C-05 and C-08. **C-15** on C-05, C-06, C-08 and OD-UXM-18. **C-16** on C-11…C-15. **C-17** on everything. **C-18** is last.
 5. **The owner-decision register is maintained in every task** (append-only), not only in C-18.
 
-## 5. Missing deliverables added by C-01 (§J.2, preserved)
+### 4.1 Disclosed discrepancy between C-01 §J.1 and §J.3 (DOC-001-R1, review K-8)
 
-| Added to | Deliverable |
-|---|---|
-| C-03 | Prohibition and exclusion register (Doc 00 §8.1/§8.2/§8.3, §11.2, §20.6; Module Index §17; Role Matrix §22, §27; WF-29) with UI treatment per item |
-| C-03 | Frontend-rule register (Doc 00 §12.3, §11.1–§11.3) |
-| C-04 | Sensitive-data classification and masking register per role (with C-09) |
-| C-13 | Error-code (56) → UI-state map; audit-event (47) → UI-evidence map; notification and communication registry |
-| C-15 | External-exposure / access-boundary architecture (IR-09) and demo-isolation negative tests |
-| C-15 | Synthetic-parameter registry (IR-08) |
-| C-17 | 20-dimension completeness verification (§64A.H) as an explicit output |
-| Separate, outside the C-series | Governance reconciliation of V2-SHELL-01 (OD-UXM-20) |
-| After C-18 (master §62 steps 2–7) | Owner planning review → decisions → separately authorised canonical documentation (UXM / UI-05…12) → independent architecture and coverage review in a separate session → remediation → owner acceptance |
+The original DOC-001 roadmap followed §J.1 for C-11 and C-13 without saying that C-01 is internally inconsistent. The preserved C-01 report is not edited.
+
+| Task | C-01 §J.1 item 4 | C-01 §J.3 "Inputs" | Difference |
+|---|---|---|---|
+| C-11 | C-04, C-05, C-06, C-10 | "C-04…C-10, OD-05" (a range that also covers C-07, C-08 and C-09) | §J.3 is wider by C-07, C-08 and C-09 |
+| C-13 | C-11, C-12, C-05, C-08 | C-11, C-12, C-08 | §J.3 omits C-05 |
+
+Two related differences that are not conflicts: §J.3 gives C-02a and C-02b no inputs ("—"), while §L prefers C-02a after C-03 and §J.1 requires C-02b before C-14. §2 records both.
+
+**Proposed interpretation (PROPOSED; for owner confirmation).** Use the **union** of the two lists, which is the stricter reading:
+- **C-11** depends on C-04, C-05, C-06, C-07, C-08, C-09 and C-10, and on OD-UXM-05.
+- **C-13** depends on C-05, C-08, C-11 and C-12.
+
+Why:
+1. Omitting a real dependency risks a task running without its inputs. An extra dependency only constrains the order.
+2. The §J.3 serial order already runs C-07, C-08 and C-09 before C-11 (orders 7–9 before 12), and C-05 before C-13. The union therefore needs no reordering of §6.
+3. The screen inventory feeds UXM-02 and UXM-05, and master §57 says UXM-05 "includes fields, validation, rules, documents and recovery". Those come from C-07, C-08 and C-09 (INFERRED).
+4. C-13 owns the state and interaction specification for workflow-driven states, which C-05 produces (INFERRED).
+
+The §2 table keeps the §J.1 values and points here. It changes only if the owner confirms this interpretation.
+
+## 5. Missing deliverables added by C-01 (§J.2, preserved) and by DOC-001-R1
+
+The "Source requirement" column and the labels **G-01** and **R-01** were omitted by DOC-001; they are restored from C-01 §J.2 (review K-8).
+
+| Added to | Deliverable | Source requirement (C-01 §J.2) |
+|---|---|---|
+| C-03 | Prohibition and exclusion register (Doc 00 §8.1/§8.2/§8.3, §11.2, §20.6; Module Index §17; Role Matrix §22, §27; WF-29) with UI treatment per item | Master §46, §54 PROHIBITED |
+| C-03 | Frontend-rule register (Doc 00 §12.3, §11.1–§11.3) | N-01 |
+| C-04 | Sensitive-data classification and masking register per role (with C-09) | §45, §64A.A |
+| C-13 | Error-code (56) → UI-state map; audit-event (47) → UI-evidence map; notification and communication registry | §36, §37, §40, §46 |
+| C-15 | External-exposure / access-boundary architecture (IR-09) and demo-isolation negative tests | §52, Doc 00 §1.E |
+| C-15 | Synthetic-parameter registry (IR-08) | §64A.B/C |
+| C-17 | 20-dimension completeness verification (§64A.H) as an explicit output | §64A.H |
+| Separate, outside the C-series | **G-01** governance reconciliation of V2-SHELL-01 (OD-UXM-20) | N-07 |
+| After C-18 (master §62 steps 2–7) | Owner planning review → decisions → separately authorised canonical documentation (UXM / UI-05…12) → **R-01** independent architecture and coverage review in a separate session → remediation → owner acceptance | §62 |
+
+**Added by DOC-001-R1 (PROPOSED; not from C-01):**
+
+| Added to | Deliverable | Source requirement |
+|---|---|---|
+| C-03 (each sub-slice, for the decisions its masters bear on) | Owner-decision attribute check: existing position, missing information, reason required and regulatory impact, per [OWNER_DECISION_REGISTER.md](OWNER_DECISION_REGISTER.md) §6 | §64A.G; review K-1 |
+| C-18 | Owner-decision attribute consolidation: every NSS or UNR attribute in register §6 supplied, or explained as not applicable, before the owner planning review | §64A.G, §65; review K-1 |
+| Tasks named in §9 | §64A.F advanced operational coverage: applicability determination and allocation of all 40 items | §64A.F; review K-2 |
+| C-17 | Reverse audit also verifies the §9 allocation and the §10 UXM mapping | §64A.H; review K-2, K-9 |
 
 ## 6. Execution order (serial; one session each; sub-slices where marked)
 
@@ -136,6 +170,9 @@ From C-01 §J.3, with this checkpoint inserted after C-01.
 
 - **Scope (C-01 §J.3 / §L):** Doc 00 v1.6 and Charter v1.6, read in full; requirements and rules extraction for those two masters. The slice allocation of the DECISION_LOG reading, the prohibition register and the frontend-rule register within C-03a…f is **not stated in source**; the C-03a instruction should state it.
 - **Preconditions:** independent review and owner acceptance of DOC-001 (or an explicit owner instruction to proceed without them), then a separate owner instruction for C-03a naming its output path and branch.
+- **Added by DOC-001-R1 (review K-3, §N):**
+  - Write authorisation for C-03a: mandate §63 forbids repository writes in Wave 00. Either GA-04R must be recorded in DOC-001 `06-acceptance.md`, or a separate governance-amendment task must authorise the write first.
+  - **An explicit, governance-compliant model selection for C-03a** must be made by the owner. C-01 §L's recommendation of Opus is PROPOSED and is not supported by STATE-004's text as written ([HANDOVER.md](HANDOVER.md) §12). GA-08 and OD-UXM-23 are OPEN.
 - **Do not start C-03a from this file.**
 
 ## 8. Delivery waves (master §56; PROPOSED; not authorised)
@@ -161,3 +198,77 @@ Owner-aligned waves, with the amendments in Wave 00 §U and the C-01 notes. Vert
 | 14 | Separately authorised backend integration | **Outside the current UI demonstration authorisation** |
 
 Model selection for implementation waves follows `STATE-004` unless the owner decides otherwise (OD-UXM-23).
+
+## 9. Advanced operational coverage — master §64A.F allocation (DOC-001-R1, review K-2)
+
+**Status: PROPOSED allocation only.** Master §64A.F says "Determine applicability; unsupported capabilities are proposals." No item below has had its applicability determined, been designed or been implemented. This section allocates responsibility so that no item is silently lost. It does not implement or approve any capability.
+
+- **Columns.** *Applicability by* = the task whose source reading establishes whether the authoritative sources require the item. *Primary* = the task that owns the item's registry or specification output. *Contributing* = tasks that supply inputs.
+- **Applies to every row.** C-16 maps acceptance tests and scenarios. C-17 verifies the allocation in the reverse audit and the 20-dimension check (§64A.H).
+- **Constraints carried to every row.** No policy value, fee, calendar date or cut-off time is invented: undefined values follow IR-08 / OD-UXM-12 ("SYNTHETIC PARAMETER — NO APPROVED POLICY"). Synthetic demonstration only: no provider call, real data or production activation (master §52).
+
+| # | Requirement | §64A.F line | Applicability by | Primary | Contributing | Notes and dependencies |
+|---:|---|---|---|---|---|---|
+| 1 | Bulk uploads | 1 | C-03, C-06 | C-07 | C-09, C-11, C-13 | Upload fields and file validation (§64A.A; file types and limits §64A.D) |
+| 2 | Batch processing | 1 | C-03, C-06 | C-05 | C-13, C-15 | Batch lifecycle states |
+| 3 | Authorised bulk approvals | 1 | C-03e, C-06 | C-04 | C-05, C-13 | Maker-checker and SoD. IAM-02 multi-approver not implemented (N-08), so backend-backed approvals cannot be claimed |
+| 4 | Partial batch failures | 2 | C-06 | C-13 | C-05, C-15 | Exception and recovery states |
+| 5 | Duplicate records | 2 | C-03, C-06 | C-08 | C-07, C-13 | Duplicate-detection rules; field validation |
+| 6 | Data imports | 2 | C-06 | C-07 | C-09, C-13 | Import validation |
+| 7 | Data exports | 2 | C-06 | C-09 | C-04 | Controlled exports (§64A.E); per-role masking (C-04 sensitive-data register) |
+| 8 | Scheduled processing | 3 | C-03, C-06 | C-15 | C-05, C-08 | Synthetic scheduler; OD-UXM-18 (Doc 00 §12.3 item 14, client-side clock) |
+| 9 | Trading calendars | 3 | C-03, C-02a | C-08 | C-15 | §64A.B rule domain "Settlement cut-offs, sessions and calendars" |
+| 10 | Settlement calendars | 3 | C-03, C-02a | C-08 | C-15 | As row 9 |
+| 11 | Business-day calculations | 3 | C-03 | C-08 | C-15 | Calculation registry (§64A.C) |
+| 12 | Public holidays | 3 | C-03, C-02a | C-08 | C-15 | Calendar data synthetic and marked where undefined |
+| 13 | Settlement cut-off times | 3 | C-03 | C-08 | C-13 | Missed-cut-off exceptions in C-13 |
+| 14 | Trading cut-off times | 3 | C-03 | C-08 | C-13 | As row 13 |
+| 15 | Historical record reconstruction | 4 | C-06 | C-15 | C-13 | Point-in-time views; audit-event evidence map (C-13) |
+| 16 | Historical configuration versions | 4 | C-06 | C-15 | C-06, C-11 | CFG-01 versioning. The simulation must never touch CFG-01 (Y-13) |
+| 17 | Historical pricing versions | 4 | C-06 | C-08 | C-15 | Pricing and valuation versions. FEE-01 and MKD-01 have no blueprint |
+| 18 | Client-specific commercial arrangements | 5 | C-03, C-06 | C-08 | C-04, C-09 | No fee values invented (§64A.C) |
+| 19 | Contractual fee schedules | 5 | C-03, C-06 | C-08 | C-09 | Agreements in the document lifecycle (C-09) |
+| 20 | Product migration | 6 | C-03, C-06 | C-05 | C-12, C-13 | Lifecycle states, client journeys |
+| 21 | Product discontinuation | 6 | C-03, C-02a | C-05 | C-09, C-12 | Client notices and documents |
+| 22 | Provider replacement | 6 | C-06 | C-09 | C-06, C-15 | External stakeholders (§64A.E); synthetic providers only |
+| 23 | Business wind-down | 6 | C-03, C-02a | C-12 | C-08, C-09, C-13 | Regulatory scope is not answerable by this programme |
+| 24 | Controlled return of client assets | 6 | C-03, C-02a, C-06 | C-12 | C-05, C-08, C-13 | Custody and safeguarding: DEC-015 NOT_ACCEPTED (OD-UXM-08) |
+| 25 | Regulatory change management | 7 | C-02a | C-12 | C-05, C-09 | Staff journey; no regulatory interpretation by the programme |
+| 26 | Regulatory impact assessments | 7 | C-02a | C-09 | C-12 | Assessment-document lifecycle |
+| 27 | Data migration | 8 | C-06 | C-13 | C-06, C-15 | Controlled run, verification and recovery states |
+| 28 | Data correction | 8 | C-06 | C-13 | C-04, C-08 | Maker-checker; financial reversals (§64A.C) |
+| 29 | Controlled administrative intervention | 8 | C-03e, C-06 | C-04 | C-05, C-13 | Permissions, SoD and audit |
+| 30 | Large transaction histories | 9 | C-06 | C-11 | C-14, C-15 | Pagination, filtering and export patterns; synthetic volume |
+| 31 | Large client datasets | 9 | C-06 | C-11 | C-15 | — |
+| 32 | Large operational queues | 9 | C-06 | C-11 | C-13, C-15 | Workbench queues |
+| 33 | High-density financial tables | 9 | C-10 | C-14 | C-08, C-11 | Financial presentation and precision (UXM-06) |
+| 34 | Long-running processes | 10 | C-06 | C-13 | C-15 | Progress, resume and timeout states |
+| 35 | Simulated real-time market data | 10 | C-15 | C-15 | C-14 | Synthetic only; OD-UXM-18; MKD-01 has no blueprint |
+| 36 | Interrupted user sessions | 10 | C-03, C-06 | C-13 | C-15 | Recovery |
+| 37 | Demonstration scenario selection | 11 | C-15 | C-15 | C-16 | — |
+| 38 | Simulated time advancement | 11 | C-15 | C-15 | C-08 | OD-UXM-18 (client-side clock) |
+| 39 | Demonstration role switching | 11 | C-15 | C-15 | C-04, C-11 | Persona switcher (W01-T4, PROPOSED); role fidelity to the Role Matrix |
+| 40 | Scenario reset | 11 | C-15 | C-15 | C-16 | — |
+
+**Primary-owner totals (40):** C-04 2 · C-05 3 · C-07 2 · C-08 10 · C-09 3 · C-11 3 · C-12 3 · C-13 5 · C-14 1 · C-15 8. Line numbers refer to the 11 bullets of master §64A.F in order. Every item has an applicability task, a primary task and the C-16/C-17 checks. No item is unassigned.
+
+## 10. UXM-01…UXM-08 deliverable ownership (DOC-001-R1, review K-9)
+
+**Status: PROPOSED mapping.** The UXM IDs and titles are provisional (master §57), and the canonical ID scheme is OPEN (OD-UXM-15). The C-tasks produce **planning inputs** to these deliverables. Creating the canonical UXM documents is master §62 step 4: a separately authorised task after C-18 and the owner planning review. **This checkpoint creates none of them.** C-03 (requirements) and C-06 (module architecture) are cross-cutting inputs to all eight.
+
+| UXM | Primary (PROPOSED) | Contributing | Required inputs | Dependencies | Expected outputs | Acceptance requirements |
+|---|---|---|---|---|---|---|
+| UXM-01 Institutional Research Register | C-02b (consolidates the register) | C-02a (regulatory part, mandatory), C-03 | Binding regulatory primary sources read in full; about 40 benchmarks read at primary-page level | C-03 (preferred before C-02a); before C-14 | Research register: binding vs non-binding, located vs read, limitations | §57: "must include verified regulatory research and limitations"; nothing presented as a regulatory answer |
+| UXM-02 Master Screen Inventory | C-11 | C-04, C-05, C-06, C-07, C-08, C-09, C-10; C-17 (reverse audit) | Role, workflow-state, module, field, rule and document registries; UI governance constraints | §4.1 (C-11 union); OD-UXM-05; OD-UXM-06 for securities routes | Screen, route and component registry with all §45 attributes | §57: "includes screen identifiers and requirements"; no screen-count limit (master §3, §45) |
+| UXM-03 Master User Journey Map | C-12 | C-05, C-09, C-11, C-13 | Journey taxonomy (77 + any added); workflow-state map; external-stakeholder registry; screen registry | C-05, C-11 | Journey registry with handoffs | §57: "includes external stakeholders, handoffs, exceptions and recovery" |
+| UXM-04 Role and Navigation Matrix | C-04 (roles and permissions) | C-11 (navigation), C-10, C-09 (sensitive data, with C-04) | Role Matrix cells (C-03e); module permission rules (C-06); workspace model | C-03, C-06; OD-UXM-05, -07, -19. The navigation part completes after C-11 | Role and permission registry; navigation matrix; sensitive-data and masking register | §57: "includes account scope, sensitive data and segregation"; provisional cells labelled PROPOSED (OD-UXM-07) |
+| UXM-05 Screen State and Interaction Specification | C-13 | C-07, C-08, C-09, C-11, C-12 | Field, rule, calculation and document registries; screen registry; journeys; error-code and audit-event lists | §4.1 (C-13 union); OD-UXM-18 (disabled states) | State and interaction specification; error-code → UI-state and audit-event → UI-evidence maps; notification registry | §57: "includes fields, validation, rules, documents and recovery"; master §42 states |
+| UXM-06 Master Design System | C-14 | C-10, C-02b, C-11, C-08 (financial presentation) | UI-01…04 and V2-SHELL-01 constraints; benchmarks; screen registry | C-10, C-02b, C-11; OD-UXM-16 | Design system specification; contrast and accessibility criteria | §57: "includes responsive design and financial presentation"; contrast evidence |
+| UXM-07 Connected Simulation Architecture | C-15 | C-05, C-06, C-08, C-09 | Workflow-state map; module architecture; calculation registry; provider and stakeholder registry | C-05, C-06, C-08; OD-UXM-18, -04, -13, -02 | Simulation, financial-consistency, isolation and access-boundary architecture; demo-isolation negative tests; synthetic-parameter registry | §57: "includes calculations, financial consistency, providers and isolation"; master §52; IR-08; IR-09 |
+| UXM-08 Coverage, Acceptance and Implementation Roadmap | C-18 | C-16, C-17; every task (register maintenance) | All registries; acceptance-test and scenario matrix (C-16); traceability matrix and 20-dimension check (C-17); decision register | All tasks | Consolidated report, coverage metrics, acceptance methodology, implementation roadmap | §57: "includes dependencies, owner decisions and unresolved architecture"; §64A.H; §65 |
+
+**Unassigned or partly assigned:**
+- **Authoring the canonical UXM documents** (§62 step 4) has no task ID. That is by design: it needs separate owner authorisation after C-18, and OD-UXM-15 must be decided first.
+- §57 also asks for a coordinated document plan with "canonical filenames and locations". Wave 00 §V and OD-UXM-15 cover it in part; C-18 is the proposed owner.
+- §57's machine-readable supporting artefacts follow their producing tasks: the traceability matrix from C-17, scenario and acceptance-test matrices from C-16, and the other registries from C-04…C-15.
+- With this mapping, every UXM deliverable has a proposed primary task.

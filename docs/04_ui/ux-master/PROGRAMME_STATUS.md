@@ -28,13 +28,13 @@ baseline_commit: 561f76f
 | Wave 00 | **IN_PROGRESS / NOT_ACCEPTED** | [CONTINUATION_ROADMAP.md](CONTINUATION_ROADMAP.md) §1 |
 | Wave 00 initial planning report | **INCOMPLETE / NOT_ACCEPTED**. Several counts were corrected by C-01 (§3 below); those corrections are themselves reported, not independently verified. | [planning/AIX-UI-MASTER-001_Wave00_Planning_Report.md](planning/AIX-UI-MASTER-001_Wave00_Planning_Report.md) |
 | C-01 Baseline reconciliation | **REPORTED_COMPLETE / INDEPENDENT_VERIFICATION_PENDING / NOT_ACCEPTED**. Not run in a fresh or independent session (N-12). | [planning/AIX-UI-MASTER-001_C01_Baseline_Reconciliation_Report.md](planning/AIX-UI-MASTER-001_C01_Baseline_Reconciliation_Report.md) |
-| AIX-UI-MASTER-001-DOC-001 (this checkpoint) | **REVIEW_REQUIRED / NOT_ACCEPTED**. Local documentation-only commit; independent review and owner acceptance pending. | [`tasks/AIX-UI-MASTER-001-DOC-001/`](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/02-implementation-report.md) |
+| AIX-UI-MASTER-001-DOC-001 (this checkpoint) | **REVIEW_REQUIRED / NOT_ACCEPTED**. Local documentation-only commit `dc79de1`. Independent review 2026-11-29: **REMEDIATE** (0 BLOCKER, 0 HIGH, 3 MEDIUM, 4 LOW, 3 INFO). Remediation round 1 (DOC-001-R1) reported in a second local commit; **independent delta review and owner acceptance pending**; no finding closed. | [`tasks/AIX-UI-MASTER-001-DOC-001/`](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/02-implementation-report.md) |
 | C-02a … C-18 | **PROPOSED — not started**. C-03a is the next substantive task, not yet authorised. | [CONTINUATION_ROADMAP.md](CONTINUATION_ROADMAP.md) §2, §7 |
-| UXM-01 … UXM-08 canonical deliverables | **PROPOSED — not created**. ID scheme OPEN (OD-UXM-15). | Master §57; Wave 00 §V |
+| UXM-01 … UXM-08 canonical deliverables | **PROPOSED — not created**. ID scheme OPEN (OD-UXM-15). Ownership mapped to C-tasks (PROPOSED, DOC-001-R1) | Master §57; Wave 00 §V; [CONTINUATION_ROADMAP.md](CONTINUATION_ROADMAP.md) §10 |
 | Waves 01 – 13 | **PROPOSED — not authorised** | Master §56, §63 |
 | Wave 14 backend integration | Outside current authorisation | Master §56 |
 
-**Completed tasks (reported):** Wave 00 first session (incomplete by its own statement); C-01. **Accepted tasks within the programme:** none. **Unaccepted:** Wave 00, the Wave 00 report, C-01, DOC-001.
+**Completed tasks (reported):** Wave 00 first session (incomplete by its own statement); C-01. **Accepted tasks within the programme:** none. **Unaccepted:** Wave 00, the Wave 00 report, C-01, DOC-001 (including its remediation round 1).
 
 **Pre-programme accepted foundation:** `V2-SHELL-01` — ACCEPTED (owner technical acceptance; provisional visual acceptance; session-relayed), merged by PR #26. Routes `/v2`, `/v2/client`, `/v2/ops`, `/v2/admin`; typed synthetic fixtures; no authentication, session, API or server action. Carry-forwards R4 and R5. This is a separate task and is not programme acceptance. Evidence: [`tasks/V2-SHELL-01/task.json`](../../03_implementation/tasks/V2-SHELL-01/task.json).
 
@@ -80,7 +80,9 @@ Values are as reported by the Wave 00 report §W.1, **with the C-01 §E correcti
 | Undefined policy values | 35 (System Rules §30) | Identified | — | — | — | — |
 | Regulatory open questions | 20 + R-MODEL-C (Doc 00 §23) | Preserved unanswered | — | — | — | — |
 | Prohibitions | Doc 00 §8 (38) + §20.6 (8) + Module Index §17.1 (7); Role Matrix §22 (22 rows) and §27 (47 IDs) | Accounted for as exclusions at class level | — | — | — | — |
-| Owner decisions | 23 programme (1 resolved by evidence, 22 OPEN) + STATE-006 D-1…D-5 OPEN | Identified | — | — | — | — |
+| Owner decisions | 23 programme (1 resolved by evidence, 22 OPEN, 0 approved) + STATE-006 D-1…D-5 OPEN | Identified; §64A.G attribute gaps marked explicitly for all 23 (register §6: 23 of 23 have at least one NOT_STATED_IN_SOURCE or UNRESOLVED attribute) | — | — | — | — |
+| Advanced operational items (§64A.F) | 40 items (11 bullets of master §64A.F, itemised in roadmap §9) | 40 allocated to C-tasks (PROPOSED, DOC-001-R1); 0 with applicability determined | 0 | 0 | 0 | 0 |
+| UXM deliverables | 8 (UXM-01…08, master §57) | 8 mapped to primary and contributing tasks (PROPOSED, DOC-001-R1) | 0 | 0 | 0 | 0 |
 | Research benchmarks | About 40 named | 12 located at snippet level; 0 read at primary-page level | — | — | — | — |
 | Acceptance-test mapping | Not established | 0 | 0 | 0 | 0 | 0 |
 
@@ -93,6 +95,9 @@ Values are as reported by the Wave 00 report §W.1, **with the C-01 §E correcti
 - Human approval required for acceptance, merge, push, migrations, guards, architecture decisions, `DECISION_LOG.md` edits and status-vocabulary changes (root `CLAUDE.md` §5).
 - The repository is independently developed software; no document may state or imply a licensed entity or a regulatory approval (root `CLAUDE.md` §1).
 - Synthetic demonstration only: no real execution, provider call, credential, client data, regulatory submission or production activation (master §52).
+
+- **Model use:** STATE-004 "Model selection" applies as written; see [HANDOVER.md](HANDOVER.md) §12 for the exact text. No model exception is approved. The C-03a model must be selected explicitly by the owner before C-03a.
+- **Discoverability:** until GA-01…03 are implemented, programme task instructions must name `docs/04_ui/ux-master/README.md` and `docs/04_ui/ux-master/HANDOVER.md` ([HANDOVER.md](HANDOVER.md) §0).
 
 ## 5. Related records
 

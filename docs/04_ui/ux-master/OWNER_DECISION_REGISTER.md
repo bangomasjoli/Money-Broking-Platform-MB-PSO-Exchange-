@@ -21,7 +21,7 @@ baseline_commit: 561f76f
 
 - It is the programme's planning register of the decisions and missing inputs identified by Wave 00 and C-01. It is **not** [`DECISION_LOG.md`](../../DECISION_LOG.md). No entry here is a governance or architecture decision of the repository. Adding an entry to `DECISION_LOG.md` needs separate human approval (root `CLAUDE.md` §5).
 - **No outstanding decision in this register is approved.** Every recommendation is **PROPOSED**. The owner directive behind `AIX-UI-MASTER-001-DOC-001` authorises *bounded documentation preservation only*. It does not approve any underlying architecture, regulatory interpretation or recommendation recorded here.
-- **Source.** The 23 entries are imported from the C-01 report §I ([planning/AIX-UI-MASTER-001_C01_Baseline_Reconciliation_Report.md](planning/AIX-UI-MASTER-001_C01_Baseline_Reconciliation_Report.md)), which supplied the §64A.G attributes. The first 17 originate in the Wave 00 report §Z.2 ([planning/AIX-UI-MASTER-001_Wave00_Planning_Report.md](planning/AIX-UI-MASTER-001_Wave00_Planning_Report.md)). Where C-01 does not state an attribute, this file says "not stated in source" rather than supplying one. C-01 is **REPORTED_COMPLETE / INDEPENDENT_VERIFICATION_PENDING**, so these attributes are not independently verified.
+- **Source.** The 23 entries are imported from the C-01 report §I ([planning/AIX-UI-MASTER-001_C01_Baseline_Reconciliation_Report.md](planning/AIX-UI-MASTER-001_C01_Baseline_Reconciliation_Report.md)), which supplied the §64A.G attributes. The first 17 originate in the Wave 00 report §Z.2 ([planning/AIX-UI-MASTER-001_Wave00_Planning_Report.md](planning/AIX-UI-MASTER-001_Wave00_Planning_Report.md)). Where C-01 does not state an attribute, this file does not supply one. *Correction (DOC-001-R1, review K-1):* the original text said such attributes were marked "not stated in source" in §3, but that marker was applied in only a few places. **§6 is now the authoritative per-attribute completeness record.** It marks every absent §64A.G attribute of every entry explicitly. C-01 is **REPORTED_COMPLETE / INDEPENDENT_VERIFICATION_PENDING**, so these attributes are not independently verified.
 - **Maintenance rule (PROPOSED; C-01 §J.1 item 5).** Append-only. Each later task adds new entries and records status changes with a dated evidence reference. A status changes to an approved state only when the owner decision, and the required compliance or architecture confirmation, is recorded with evidence (an Issue comment, an acceptance record or a session-relayed instruction recorded in a repository file).
 
 ## 1. Approved owner decisions and directives that bear on the programme
@@ -43,7 +43,7 @@ Approval requirements follow each entry's own "Authority" attribute in C-01 §I.
 
 | ID | Subject | Owner | Reg | Arch | Material | Defer | Plan-blk | Impl-blk | Status |
 |---|---|:-:|:-:|:-:|:-:|:-:|---|---|---|
-| OD-UXM-01 | Baseline synchronisation | — | — | — | | | No | No | **RESOLVED by repository evidence** (not an owner approval) |
+| OD-UXM-01 | Baseline synchronisation | ✓ (authority only; see note) | — | — | | | No | No | **RESOLVED by repository evidence** (not an owner approval) |
 | OD-UXM-02 | External demonstration of Exchange/RWA (R6-Q1) | ✓ | ✓ | | ✓ | | No | Yes for any external exposure | OPEN — compliance confirmation required |
 | OD-UXM-03 | Public naming (R1-Q3) | ✓ | ✓ | | | | No | Wave 02 public copy | OPEN — compliance confirmation required |
 | OD-UXM-04 | Demo hosting and audience boundary | ✓ | | ✓ (hosting only) | | | No | Yes (hosted); no (local) | OPEN — owner approval |
@@ -67,11 +67,18 @@ Approval requirements follow each entry's own "Authority" attribute in C-01 §I.
 | OD-UXM-22 | Public copy and the licence relationship (Mandate D-1) | ✓ | ✓ | | | | No | Wave 02 public copy | OPEN |
 | OD-UXM-23 | Model and effort for later tasks | ✓ | | | | ✓ | No | Not stated in source | OPEN — deferrable until Wave 01 |
 
+**OD-UXM-01 note (DOC-001-R1, review K-6).** The original matrix showed "—" under Owner, which contradicted the entry's own "Authority: owner" (C-01 §I) and this register's rule that the matrix follows each entry's authority. The row now keeps three facts apart:
+- **Resolution through repository evidence:** VERIFIED (C-01 §B, §C; `main` = `origin/main` = `561f76f`, re-confirmed in DOC-001 and DOC-001-R1). This is how the entry is resolved.
+- **Owner approval authority:** owner, as the entry states.
+- **Actual owner approval:** **none recorded.** The resolution is a matter of fact, not an owner approval, and it accepts no architecture. It is not counted as approved.
+
 **Counts.** 23 entries: 1 resolved by repository evidence; **22 OPEN**; **0 approved**. Regulatory / compliance confirmation: OD-UXM-02, -03, -10, -22 (plus the Y-15 Pay question attached to OD-UXM-08, and per-value confirmation under OD-UXM-12). Architecture review: OD-UXM-04 (hosting only), -06, -07, -08, -11, -13, -18, -19. Materially affecting subsequent work (C-01 §I summary): OD-UXM-02, -05, -07, -08, -09, -18. Early decisions recommended by C-01 §L: OD-UXM-02, -05, -07, -08, -09 and -18.
 
 ## 3. Entries (§64A.G attributes, imported from C-01 §I)
 
 Abbreviations as in C-01: **Plan-blk** / **Impl-blk** = blocks planning / implementation; **Authority** = required approval authority. "Source" gives the originating report section.
+
+> **Completeness (DOC-001-R1).** The entries below reproduce what C-01 §I states and nothing more. An attribute missing from an entry is **not** implied to be "none". §6 lists every absent attribute, entry by entry, with the task responsible for supplying it.
 
 ### OD-UXM-01 — Baseline synchronisation
 - **Affected:** all. **Existing position:** master §5 requires the `561f76f` baseline. **Missing:** none. **Options:** —. **Recommended:** done.
@@ -220,6 +227,7 @@ Abbreviations as in C-01: **Plan-blk** / **Impl-blk** = blocks planning / implem
 - **Existing position:** `STATE-004` (Opus for architecture, security, compliance and fund-flow review; Sonnet for coding and doc editing; Fable for UX copy).
 - **Recommended (PROPOSED):** C-tasks on Opus (architecture/compliance planning); implementation waves on Sonnet with Opus review, per STATE-004.
 - **Authority:** owner. **Status:** OPEN — deferrable until Wave 01. **Source:** C-01 §F.2 N-10, §I.
+- **Note (DOC-001-R1, review K-3).** The "existing position" above is C-01's paraphrase. The exact STATE-004 rule (`docs/00_project_state/CLAUDE_CODE_USAGE_RULES.md`, "Model selection") reads: "**Sonnet** | Normal coding, testing, refactoring, doc editing, mechanical fixes"; "**Opus** | Architecture, security, compliance, and fund-flow review only"; "**Fable** | UX copy, help text, error/notification wording only". STATE-004 does not mention planning, requirements extraction or governance work. The C-01 recommendation that C-tasks run on Opus "per STATE-004" is therefore **not supported by STATE-004's text as written** (INFERRED). It remains a PROPOSED recommendation, not an approved rule. The timing "deferrable until Wave 01" is also overtaken: an explicit, governance-compliant model selection is required **before C-03a** ([HANDOVER.md](HANDOVER.md) §12; GA-08). This note changes neither the entry's ID nor its OPEN status.
 
 ## 4. Related open decisions recorded elsewhere (references, not programme entries)
 
@@ -235,3 +243,54 @@ Abbreviations as in C-01: **Plan-blk** / **Impl-blk** = blocks planning / implem
 1. **OD-UXM-04 is missing from C-01's §I summary paragraph.** Its entry states "Authority: owner (+ security architecture review for hosting)" and "Status: OPEN — owner approval", yet the summary's owner-approval list (05, 07, 09, 12, 13, 14, 15, 16, 17, 20, 21, 23) and architecture-review list omit it. This register follows the entry. Recorded as finding `AIX-UI-MASTER-001-DOC-001-F01` in [FINDINGS_REGISTER.md](FINDINGS_REGISTER.md).
 2. **Summary lists versus entry authorities.** C-01's summary groups entries by their principal pending step (for example 02, 03, 10 and 22 under compliance only), while each entry also names the owner. The matrix in §2 shows every authority an entry names. No entry's status was changed.
 3. **No new owner decision was added by DOC-001.** Governance amendments that need approval are recorded separately in [PROPOSED_GOVERNANCE_AMENDMENTS.md](PROPOSED_GOVERNANCE_AMENDMENTS.md).
+4. **OD-UXM-01 matrix row (DOC-001-R1, K-6).** The row was corrected to follow the entry's authority (§2 note). Status unchanged.
+5. **OD-UXM-23 existing position (DOC-001-R1, K-3).** C-01's paraphrase of STATE-004 omits "only" and generalises the rule. The exact text is quoted in the entry note. Status unchanged.
+6. **No new owner decision, recommendation, rationale, impact, authority or dependency was added by DOC-001-R1.** §6 only records which attributes the source does not state.
+
+## 6. §64A.G attribute completeness audit (DOC-001-R1, review K-1)
+
+**Method.** Each entry in C-01 §I (the source) was checked against every attribute that master §64A.G requires: decision ID and subject; affected product, module and workflow; existing authoritative position; missing information and the reason it is required; options, recommended option and rationale; financial, regulatory, technical, UX and operational impact; dependencies; planning and implementation blockers, separately; required approval authority and current status. The check was manual and by attribute, against the C-01 text. It is not a script. The independent review reported "16 of 23 entries lack at least one §64A.G attribute" from a script whose method was not supplied, so that figure could not be reproduced. The finer, per-attribute method used here finds a gap in **all 23** entries (see the counts below).
+
+**Legend.** ✓ = stated in C-01 §I · **NSS** = NOT_STATED_IN_SOURCE (C-01 does not state it; this register does not supply it) · **UNR** = UNRESOLVED (C-01 explicitly withholds it pending a named task) · *gen* = stated only generically ("all", "all UI", "all money and compliance flows") · *impl* = present only implicitly (an evidence or note is cited, but not as a rationale) · *sum* = stated only in C-01's §I summary paragraph, not in the entry. Impact letters: **F** financial · **R** regulatory/compliance · **T** technical · **U** UX · **O** operational. "Security" impacts that C-01 records (OD-UXM-04, -07) are outside the five §64A.G dimensions and are kept as recorded.
+
+**All 23 entries:** ID and subject ✓; approval authority ✓; current status ✓. **"Reason required" is NSS for all 23.** C-01 never states it as a separate attribute; for some entries it can be inferred from the existing position, but it is not stated.
+
+| ID | Product / module / workflow | Existing position | Missing info | Options | Recommended | Rationale | Impact stated · NSS | Deps | Plan-blk | Impl-blk | Responsible for supplying the gaps |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| OD-UXM-01 | *gen* / *gen* / *gen* | ✓ | ✓ ("none") | NSS ("—") | ✓ ("done") | NSS | none classified (impact given as a sentence) · F R T U O NSS | ✓ ("none") | ✓ | ✓ | No substantive resolution needed (RESOLVED by evidence). C-18 records the documentary gaps. |
+| OD-UXM-02 | ✓ / ✓ / ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | R U O · F T NSS | ✓ | ✓ | ✓ | C-02a (regulatory reading), C-15 (access boundary), C-18 |
+| OD-UXM-03 | ✓ / NSS / NSS | ✓ | ✓ | ✓ | ✓ | NSS | R U · F T O NSS | ✓ | ✓ | ✓ | C-02a, C-10, C-11, C-18 |
+| OD-UXM-04 | *gen* / ✓ / NSS | ✓ | ✓ | ✓ | ✓ | NSS | O (+ security) · F R T U NSS | ✓ | ✓ | ✓ | C-15, C-18 |
+| OD-UXM-05 | NSS / ✓ / NSS | ✓ | ✓ | ✓ | ✓ | NSS | U T · F R O NSS | ✓ | ✓ | ✓ | C-10, C-11, C-18 |
+| OD-UXM-06 | NSS / ✓ / NSS | ✓ | ✓ | ✓ | ✓ | NSS | T R · F U O NSS | NSS | ✓ | ✓ | C-06, C-11, C-18 |
+| OD-UXM-07 | ✓ / NSS / NSS | ✓ | ✓ | ✓ | ✓ | NSS | U (+ security) · F R T O NSS | ✓ | ✓ | ✓ | C-04, C-06, C-18 |
+| OD-UXM-08 | ✓ / ✓ / ✓ | ✓ | ✓ | ✓ | ✓ | NSS | F R · T U O NSS | ✓ | ✓ | ✓ | C-06, C-08, C-18 (architecture itself: the separately authorised DEC-015 Round-4 task) |
+| OD-UXM-09 | ✓ / ✓ / NSS | ✓ | ✓ | ✓ | ✓ | NSS | F R · T U O NSS | NSS | ✓ | ✓ | C-06, C-18 |
+| OD-UXM-10 | NSS / ✓ / ✓ | ✓ | ✓ | NSS ("—") | ✓ | NSS | R · F T U O NSS | NSS | ✓ | ✓ | C-02a, C-07, C-08, C-18 |
+| OD-UXM-11 | NSS / ✓ / ✓ | ✓ | ✓ | ✓ | **UNR** (withheld until C-06) | *impl* (reason for withholding only) | R T (unrated) · F U O NSS | NSS | ✓ | ✓ | C-06 (recommendation), C-18 |
+| OD-UXM-12 | *gen* / NSS / NSS | ✓ | ✓ | NSS ("—") | ✓ | NSS | F R U (unrated) · T O NSS | NSS | ✓ | ✓ | C-08, C-15, C-18 |
+| OD-UXM-13 | NSS / NSS / NSS | ✓ | NSS | ✓ | ✓ | NSS | F R T U O NSS | ✓ (OD-UXM-18, via status) | ✓ | ✓ | C-15, C-18 |
+| OD-UXM-14 | NSS / NSS / NSS | ✓ | NSS | NSS | ✓ | NSS | F R T U O NSS | NSS | ✓ | ✓ | C-10, C-18 |
+| OD-UXM-15 | NSS / NSS / NSS | ✓ | NSS | ✓ | ✓ | *impl* ("no parallel scheme") | F R T U O NSS | NSS | ✓ | NSS | C-18 |
+| OD-UXM-16 | NSS / NSS / NSS | ✓ | NSS | NSS | ✓ | *impl* (contrast evidence) | F R T U O NSS | NSS | ✓ | ✓ | C-14, C-18 |
+| OD-UXM-17 | NSS / NSS / NSS | ✓ | NSS | NSS | ✓ | *impl* (N-12) | F R T U O NSS | NSS | ✓ | NSS | C-18 |
+| OD-UXM-18 | *gen* / ✓ / NSS | ✓ | ✓ | ✓ | ✓ | NSS | T U R · F O NSS | ✓ | ✓ | ✓ | C-03a (Doc 00 §12.3), C-10, C-15, C-18 |
+| OD-UXM-19 | ✓ / ✓ / NSS | ✓ | NSS | ✓ | ✓ | NSS | F R T U O NSS | NSS | ✓ | ✓ | C-03e (Role Matrix), C-04, C-18 |
+| OD-UXM-20 | NSS / NSS / NSS (affected governance records listed instead) | NSS | NSS | NSS | ✓ | NSS | F R T U O NSS | NSS | ✓ | NSS | Separate governance task (G-01, outside the C-series), C-18 |
+| OD-UXM-21 | NSS / NSS / NSS | NSS | NSS | NSS | ✓ | NSS | F R T U O NSS | NSS | ✓ | ✓ | C-03a (Doc 00 v1.6 §8.1, §12.1), C-18 |
+| OD-UXM-22 | ✓ / NSS / NSS | ✓ | NSS | NSS | ✓ | NSS | F R T U O NSS | NSS | ✓ | ✓ | C-02a, C-03a, C-18 |
+| OD-UXM-23 | NSS / NSS / NSS | ✓ (paraphrase; see entry note) | NSS | NSS | ✓ | NSS | F R T U O NSS | NSS | *sum* | NSS | **Owner ruling before C-03a** (GA-08; HANDOVER §12); C-18 |
+
+**Counts (this audit).**
+- Entries with at least one NSS or UNR attribute: **23 of 23**. "Reason required" alone is NSS everywhere.
+- Rationale: stated explicitly for **1** entry (OD-UXM-02); implicit only for 4 (OD-UXM-11, -15, -16, -17); NSS for 18.
+- Impact: no entry states all five dimensions. **11** entries state no classified dimension at all: OD-UXM-01, -13, -14, -15, -16, -17, -19, -20, -21, -22 and -23.
+- Excluding "reason required", rationale and impact: 21 of 23 entries still lack at least one attribute; only OD-UXM-02 and -08 have every other attribute.
+- One recommendation is UNRESOLVED (OD-UXM-11).
+
+**Carry-forward (PROPOSED).** Under C-01 §J.1 item 5, every task maintains this register. The gaps above are carried as follows:
+- **C-03** (all sub-slices): check each entry's existing authoritative position against the masters it reads; supply missing information, the reason required and the regulatory impact where the masters establish them. It also supplies the existing position for OD-UXM-21 (C-03a). Recorded as a C-03 deliverable in [CONTINUATION_ROADMAP.md](CONTINUATION_ROADMAP.md) §5.
+- **C-18**: consolidate every remaining NSS or UNR attribute, so that each entry carries options, recommendation, rationale and all five impact dimensions, or an explicit statement of why one does not apply, before the master §62 step-2 owner planning review. Recorded as a C-18 deliverable in roadmap §5.
+- The domain tasks named in the last column supply their part as they run. A domain-specific assignment is a proposal, justified by the subject of the entry. No attribute is supplied before its task runs.
+
+**Structural completeness versus substantive resolution.** After DOC-001-R1 the register is **structurally explicit**: every §64A.G attribute of every entry is either recorded from source or marked NSS or UNR with a responsible task. It is **not substantively complete**: 22 decisions remain OPEN, **0 are approved**, and most entries lack rationale and impact analysis. Marking a gap resolves nothing, approves nothing and changes no entry's status.

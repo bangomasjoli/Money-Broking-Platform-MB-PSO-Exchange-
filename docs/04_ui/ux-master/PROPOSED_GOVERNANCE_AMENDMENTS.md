@@ -5,7 +5,7 @@ version: 0.1
 document_status: DRAFT
 implementation_status: N/A
 module: N/A (programme record; PRT-01 UI planning track)
-control: Proposed programme procedure and proposed amendments to governed files (none applied)
+control: Proposed programme procedure and proposed amendments to governed files (GA-01…GA-03 implemented by AIX-UI-MASTER-001-GOV-001 and owner-accepted 2026-11-30, effective on protected main only after merge; no other amendment applied)
 owner: Unassigned
 effective_date: N/A
 last_reviewed: 2026-11-30
@@ -17,7 +17,9 @@ baseline_commit: 9ac9bd9
 
 > **Update at DOC-001 acceptance (2026-11-30).** The owner has now dispositioned GA-01…GA-11, including GA-04R. The dispositions are in **Part 3** below and in [06-acceptance.md](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/06-acceptance.md) §5–§6, which is the authoritative record. Parts 1 and 2 keep their original proposal wording. No governed file has been amended: the approved-in-principle items need separately authorised tasks.
 >
-> **Update at GOV-001 (2026-11-30; IMPLEMENTED / REVIEW_REQUIRED, not accepted).** Task `AIX-UI-MASTER-001-GOV-001` implemented **GA-01, GA-02 and GA-03** under its own owner instruction ([prompts/AIX-UI-MASTER-001-GOV-001.md](prompts/AIX-UI-MASTER-001-GOV-001.md)). It edited `DOCUMENT_REGISTER.md` §4c, `docs/04_ui/README.md` and `CURRENT_STATE.md`. No other governed file was amended. GA-07 still needs a separate governance amendment; GA-06 stays deferred; STATE-004 is unchanged; GA-04R, GA-10 and GA-11 remain applicable. **GA-04R is the operative write authorisation; GA-04 is superseded** (R2-F05).
+> **Update at GOV-001 acceptance (2026-11-30).** The owner accepted the `AIX-UI-MASTER-001-GOV-001` implementation of GA-01, GA-02 and GA-03 at `edebc649b0f877de0ac20a5627749cec831a1e30`, after an independent review (ACCEPT): [06-acceptance.md](../../03_implementation/tasks/AIX-UI-MASTER-001-GOV-001/06-acceptance.md). **Acceptance is not effectiveness:** the three governed-index amendments take effect on protected `main` only from the separately authorised publication and merge, which were pending at acceptance. Parts 1 and 2 keep their original proposal wording; GA-04R, GA-05, GA-09, GA-10 and GA-11 are unchanged; GA-06 stays DEFERRED; GA-07 stays APPROVED IN PRINCIPLE with its implementation pending; STATE-004 is unchanged (GA-08) and no standing model-use exception exists.
+>
+> **Update at GOV-001 (2026-11-30; written at implementation as "IMPLEMENTED / REVIEW_REQUIRED, not accepted", superseded by the acceptance update above).** Task `AIX-UI-MASTER-001-GOV-001` implemented **GA-01, GA-02 and GA-03** under its own owner instruction ([prompts/AIX-UI-MASTER-001-GOV-001.md](prompts/AIX-UI-MASTER-001-GOV-001.md)). It edited `DOCUMENT_REGISTER.md` §4c, `docs/04_ui/README.md` and `CURRENT_STATE.md`. No other governed file was amended. GA-07 still needs a separate governance amendment; GA-06 stays deferred; STATE-004 is unchanged; GA-04R, GA-10 and GA-11 remain applicable. **GA-04R is the operative write authorisation; GA-04 is superseded** (R2-F05).
 >
 > **Original note (DOC-001):** Everything in this file is PROPOSED. Nothing here amends a master, `DECISION_LOG.md`, `DOCUMENT_REGISTER.md`, `OPEN_FINDINGS.md`, `MODULE_STATUS.md`, `CURRENT_STATE.md`, root `CLAUDE.md`, `STATE-004` or the tasks README. Each amendment names the approval it needs. The procedure in Part 1 applies to AIX-UI-MASTER-001 tasks only, and only once the owner accepts `AIX-UI-MASTER-001-DOC-001`.
 
@@ -62,9 +64,9 @@ Recorded by the DOC-001 owner-acceptance checkpoint. The authoritative record is
 
 | GA | Owner disposition | Next step |
 |---|---|---|
-| GA-01 | **APPROVED IN PRINCIPLE** | Separately authorised governance task. `DOCUMENT_REGISTER.md` was not modified at acceptance. **Implemented by `AIX-UI-MASTER-001-GOV-001` (2026-11-30): §4c note, living-record rows, preserved-record table; IMPLEMENTED / REVIEW_REQUIRED.** |
-| GA-02 | **APPROVED IN PRINCIPLE** | Separately authorised governance task. **Implemented by GOV-001: pointer and Contents entry; IMPLEMENTED / REVIEW_REQUIRED.** |
-| GA-03 | **APPROVED IN PRINCIPLE** | Separately authorised governance task. **Implemented by GOV-001: §3, §4, §8, §10 pointers and V2-SHELL-01 / `CI-FIND-001` reconciliation; IMPLEMENTED / REVIEW_REQUIRED.** |
+| GA-01 | **APPROVED IN PRINCIPLE** | Separately authorised governance task. `DOCUMENT_REGISTER.md` was not modified at acceptance. **Implemented by `AIX-UI-MASTER-001-GOV-001` (2026-11-30): §4c note, living-record rows, preserved-record table. IMPLEMENTATION ACCEPTED (owner, 2026-11-30, at `edebc649`); merge pending.** |
+| GA-02 | **APPROVED IN PRINCIPLE** | Separately authorised governance task. **Implemented by `AIX-UI-MASTER-001-GOV-001`: pointer and Contents entry. IMPLEMENTATION ACCEPTED (owner, 2026-11-30, at `edebc649`); merge pending.** |
+| GA-03 | **APPROVED IN PRINCIPLE** | Separately authorised governance task. **Implemented by `AIX-UI-MASTER-001-GOV-001`: §3, §4, §8, §10 pointers and V2-SHELL-01 / `CI-FIND-001` reconciliation. IMPLEMENTATION ACCEPTED (owner, 2026-11-30, at `edebc649`); merge pending.** |
 | GA-04 | **SUPERSEDED by GA-04R** | — |
 | GA-04R | **OWNER APPROVED**: all eight clauses as worded in 04-review §I | Effective through the DOC-001 acceptance record, subject to stricter repository governance. Every future Wave 00 task still needs an owner instruction naming the task ID, a branch created from verified `main`, and the exact output files. Outputs stay NOT_ACCEPTED until independently reviewed and accepted. No application code, tests, dependencies, migrations, CI, runtime-guard or configuration change, deployment, production activation, unauthorised Git operation, final canonical UXM specification or Wave 01 work is authorised. |
 | GA-05 | **APPROVED**: programme-specific status terminology may be used in programme records | No repository-wide status-vocabulary amendment is authorised |
@@ -75,4 +77,4 @@ Recorded by the DOC-001 owner-acceptance checkpoint. The authoritative record is
 | GA-10 | **APPROVED**: no automatic fetch or stored-credential use without explicit owner authorisation; an authorised fetch discloses its effects, including FETCH_HEAD and remote-tracking-ref changes | Applies to programme sessions |
 | GA-11 | **APPROVED**: future task instructions have a durable provenance record and a SHA-256 established at handoff, subject to repository rules | Prospective only. No historical prompt fidelity is claimed, and no missing historical checksum is fabricated. |
 
-`DOC-001-F09` (stale text, including the README §6 start path) and `R2-F05` (stale "GA-04" references in the roadmap and register) remain **open carry-forwards** for the governance index update. **GOV-001 (2026-11-30): both addressed** (README §1 and §6; roadmap §2 and §7; the GA-04 supersession notice in Part 2). Open pending independent review.
+`DOC-001-F09` (stale text, including the README §6 start path) and `R2-F05` (stale "GA-04" references in the roadmap and register) remain **open carry-forwards** for the governance index update. **GOV-001 (2026-11-30): both addressed** (README §1 and §6; roadmap §2 and §7; the GA-04 supersession notice in Part 2). **Both CLOSED by owner disposition at GOV-001 acceptance (2026-11-30)**, after independent verification ([06-acceptance.md](../../03_implementation/tasks/AIX-UI-MASTER-001-GOV-001/06-acceptance.md)). *(Previously: "Open pending independent review".)*

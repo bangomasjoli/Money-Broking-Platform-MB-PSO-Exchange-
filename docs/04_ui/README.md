@@ -1065,7 +1065,12 @@ claim.** Public homepage unaffected.
   The programme does not supersede `UI-01`…`UI-04`, any approved master or
   any UI phase record above, and it activates no regulated capability.
   Where it conflicts with them, they win. *(Entry added by
-  `AIX-UI-MASTER-001-GOV-001`, GA-02; review required, not accepted.)*
+  `AIX-UI-MASTER-001-GOV-001`, GA-02; owner-accepted 2026-11-30 at
+  `edebc64` after an independent review
+  ([06-acceptance.md](../03_implementation/tasks/AIX-UI-MASTER-001-GOV-001/06-acceptance.md));
+  effective on protected `main` only from its merge, which was pending
+  at acceptance. Previously recorded here, superseded: "review required,
+  not accepted".)*
 
 ## Companion Project Skill
 

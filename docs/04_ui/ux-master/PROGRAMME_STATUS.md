@@ -8,7 +8,7 @@ module: N/A (programme record; PRT-01 UI planning track)
 control: Current status, coverage metrics and architecture dependencies of the AIX-UI-MASTER-001 programme
 owner: Unassigned
 effective_date: N/A
-last_reviewed: 2026-11-29
+last_reviewed: 2026-11-30
 supersedes: none
 baseline_commit: 561f76f
 ---
@@ -17,7 +17,7 @@ baseline_commit: 561f76f
 
 > A status summary never overrides its sources (root `CLAUDE.md` §2). Where this file disagrees with `DOCUMENT_REGISTER.md`, `OPEN_FINDINGS.md`, `DECISION_LOG.md`, an acceptance record or a preserved report, the source wins. Update this file at every programme checkpoint ([PROPOSED_GOVERNANCE_AMENDMENTS.md](PROPOSED_GOVERNANCE_AMENDMENTS.md) Part 1).
 
-**As of:** 2026-11-29 · **Repository baseline:** protected `main` = `561f76fcc804dd84a7a22c7309246a4987b4632b` (PR #26 merge; tree `022573fe667656f2aea20a938c677bf41242fdde`, identical to `18abf61`) — VERIFIED in this checkpoint. **Recorded on branch** `docs/AIX-UI-MASTER-001-DOC-001` (local, not pushed, not merged).
+**As of:** 2026-11-30 (DOC-001 owner acceptance) · **Repository baseline:** protected `main` = `561f76fcc804dd84a7a22c7309246a4987b4632b` (PR #26 merge; tree `022573fe667656f2aea20a938c677bf41242fdde`, identical to `18abf61`) — VERIFIED from local refs at DOC-001 acceptance (no fetch). **Recorded on branch** `docs/AIX-UI-MASTER-001-DOC-001`: `dc79de1` (DOC-001), `98f7bc5` (R1; the accepted target) and the acceptance-record commit (local, not pushed, not merged).
 
 ## 1. Status of programme elements
 
@@ -28,13 +28,13 @@ baseline_commit: 561f76f
 | Wave 00 | **IN_PROGRESS / NOT_ACCEPTED** | [CONTINUATION_ROADMAP.md](CONTINUATION_ROADMAP.md) §1 |
 | Wave 00 initial planning report | **INCOMPLETE / NOT_ACCEPTED**. Several counts were corrected by C-01 (§3 below); those corrections are themselves reported, not independently verified. | [planning/AIX-UI-MASTER-001_Wave00_Planning_Report.md](planning/AIX-UI-MASTER-001_Wave00_Planning_Report.md) |
 | C-01 Baseline reconciliation | **REPORTED_COMPLETE / INDEPENDENT_VERIFICATION_PENDING / NOT_ACCEPTED**. Not run in a fresh or independent session (N-12). | [planning/AIX-UI-MASTER-001_C01_Baseline_Reconciliation_Report.md](planning/AIX-UI-MASTER-001_C01_Baseline_Reconciliation_Report.md) |
-| AIX-UI-MASTER-001-DOC-001 (this checkpoint) | **REVIEW_REQUIRED / NOT_ACCEPTED**. Local documentation-only commit `dc79de1`. Independent review 2026-11-29: **REMEDIATE** (0 BLOCKER, 0 HIGH, 3 MEDIUM, 4 LOW, 3 INFO). Remediation round 1 (DOC-001-R1) reported in a second local commit; **independent delta review and owner acceptance pending**; no finding closed. | [`tasks/AIX-UI-MASTER-001-DOC-001/`](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/02-implementation-report.md) |
-| C-02a … C-18 | **PROPOSED — not started**. C-03a is the next substantive task, not yet authorised. | [CONTINUATION_ROADMAP.md](CONTINUATION_ROADMAP.md) §2, §7 |
-| UXM-01 … UXM-08 canonical deliverables | **PROPOSED — not created**. ID scheme OPEN (OD-UXM-15). Ownership mapped to C-tasks (PROPOSED, DOC-001-R1) | Master §57; Wave 00 §V; [CONTINUATION_ROADMAP.md](CONTINUATION_ROADMAP.md) §10 |
+| AIX-UI-MASTER-001-DOC-001 | **ACCEPTED (owner, 30 Nov 2026, Asia/Kuching), within its bounded documentation-migration scope only**, bound to `98f7bc5dbecf39fc0eb630675546424a148ac766`. Review 1 (`dc79de1`): REMEDIATE. Remediation round 1: `98f7bc5`. Delta review: **ACCEPT — READY FOR OWNER ACCEPTANCE DECISION**. K-1…K-3, K-5…K-10 closed. Carry-forwards: K-4, F09, F10, R2-F01…R2-F08. **Publication (push, PR) not authorised; not merged.** Not acceptance of Wave 00 or of any architecture. | [06-acceptance.md](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/06-acceptance.md) |
+| C-02a … C-18 | **PROPOSED — not started**. C-03a is the next substantive task: **NOT_STARTED / NOT_AUTHORISED** (owner-selected model: Sonnet, High effort if available). | [CONTINUATION_ROADMAP.md](CONTINUATION_ROADMAP.md) §2, §7 |
+| UXM-01 … UXM-08 canonical deliverables | **PROPOSED — not created**. ID scheme OPEN (OD-UXM-15). Ownership mapped to C-tasks (DOC-001-R1); **ownership APPROVED for planning purposes** (30 Nov 2026), not architecture acceptance | Master §57; Wave 00 §V; [CONTINUATION_ROADMAP.md](CONTINUATION_ROADMAP.md) §10 |
 | Waves 01 – 13 | **PROPOSED — not authorised** | Master §56, §63 |
 | Wave 14 backend integration | Outside current authorisation | Master §56 |
 
-**Completed tasks (reported):** Wave 00 first session (incomplete by its own statement); C-01. **Accepted tasks within the programme:** none. **Unaccepted:** Wave 00, the Wave 00 report, C-01, DOC-001 (including its remediation round 1).
+**Completed tasks (reported):** Wave 00 first session (incomplete by its own statement); C-01. **Accepted tasks within the programme:** `AIX-UI-MASTER-001-DOC-001` (documentation checkpoint only; owner-accepted 30 Nov 2026 at `98f7bc5`). **Unaccepted:** Wave 00, the Wave 00 report, C-01, the programme architecture, UXM-01…08.
 
 **Pre-programme accepted foundation:** `V2-SHELL-01` — ACCEPTED (owner technical acceptance; provisional visual acceptance; session-relayed), merged by PR #26. Routes `/v2`, `/v2/client`, `/v2/ops`, `/v2/admin`; typed synthetic fixtures; no authentication, session, API or server action. Carry-forwards R4 and R5. This is a separate task and is not programme acceptance. Evidence: [`tasks/V2-SHELL-01/task.json`](../../03_implementation/tasks/V2-SHELL-01/task.json).
 
@@ -81,8 +81,8 @@ Values are as reported by the Wave 00 report §W.1, **with the C-01 §E correcti
 | Regulatory open questions | 20 + R-MODEL-C (Doc 00 §23) | Preserved unanswered | — | — | — | — |
 | Prohibitions | Doc 00 §8 (38) + §20.6 (8) + Module Index §17.1 (7); Role Matrix §22 (22 rows) and §27 (47 IDs) | Accounted for as exclusions at class level | — | — | — | — |
 | Owner decisions | 23 programme (1 resolved by evidence, 22 OPEN, 0 approved) + STATE-006 D-1…D-5 OPEN | Identified; §64A.G attribute gaps marked explicitly for all 23 (register §6: 23 of 23 have at least one NOT_STATED_IN_SOURCE or UNRESOLVED attribute) | — | — | — | — |
-| Advanced operational items (§64A.F) | 40 items (11 bullets of master §64A.F, itemised in roadmap §9) | 40 allocated to C-tasks (PROPOSED, DOC-001-R1); 0 with applicability determined | 0 | 0 | 0 | 0 |
-| UXM deliverables | 8 (UXM-01…08, master §57) | 8 mapped to primary and contributing tasks (PROPOSED, DOC-001-R1) | 0 | 0 | 0 | 0 |
+| Advanced operational items (§64A.F) | 40 items (11 bullets of master §64A.F, itemised in roadmap §9) | 40 allocated to C-tasks (DOC-001-R1; **PROVISIONALLY APPROVED**, subject to preserving all original source meanings — R2-F01); 0 with applicability determined | 0 | 0 | 0 | 0 |
+| UXM deliverables | 8 (UXM-01…08, master §57) | 8 mapped to primary and contributing tasks (DOC-001-R1; ownership approved for planning purposes) | 0 | 0 | 0 | 0 |
 | Research benchmarks | About 40 named | 12 located at snippet level; 0 read at primary-page level | — | — | — | — |
 | Acceptance-test mapping | Not established | 0 | 0 | 0 | 0 | 0 |
 
@@ -96,8 +96,11 @@ Values are as reported by the Wave 00 report §W.1, **with the C-01 §E correcti
 - The repository is independently developed software; no document may state or imply a licensed entity or a regulatory approval (root `CLAUDE.md` §1).
 - Synthetic demonstration only: no real execution, provider call, credential, client data, regulatory submission or production activation (master §52).
 
-- **Model use:** STATE-004 "Model selection" applies as written; see [HANDOVER.md](HANDOVER.md) §12 for the exact text. No model exception is approved. The C-03a model must be selected explicitly by the owner before C-03a.
-- **Discoverability:** until GA-01…03 are implemented, programme task instructions must name `docs/04_ui/ux-master/README.md` and `docs/04_ui/ux-master/HANDOVER.md` ([HANDOVER.md](HANDOVER.md) §0).
+- **Model use:** STATE-004 "Model selection" applies as written and is retained without amendment (GA-08); see [HANDOVER.md](HANDOVER.md) §12 for the exact text. No model exception is approved. **C-03a model (owner-selected 30 Nov 2026): Sonnet, High effort if available.**
+- **Programme write authorisation (GA-04R, owner-approved 30 Nov 2026):** a Wave 00 task may write only the programme records listed in GA-04R clause 2, and only when its own owner instruction names the task ID, a branch created from verified `main` and the exact output files. One local documentation-only commit. Outputs stay NOT_ACCEPTED until independently reviewed and accepted. Full wording: [06-acceptance.md](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/06-acceptance.md) §6.
+- **Git fetch and credentials (GA-10):** no automatic fetch and no stored-credential use without explicit owner authorisation. An authorised fetch discloses its effects (FETCH_HEAD, remote-tracking refs).
+- **Prompt provenance (GA-11):** each future task instruction has a durable provenance record and a SHA-256 established at handoff.
+- **Discoverability (K-4, carry-forward):** until GA-01…03 (approved in principle) are implemented, programme task instructions must name `docs/04_ui/ux-master/README.md` and `docs/04_ui/ux-master/HANDOVER.md` ([HANDOVER.md](HANDOVER.md) §0).
 
 ## 5. Related records
 

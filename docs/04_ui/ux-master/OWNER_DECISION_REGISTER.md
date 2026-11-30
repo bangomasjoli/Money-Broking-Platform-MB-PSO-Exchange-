@@ -8,7 +8,7 @@ module: N/A (programme record; PRT-01 UI planning track)
 control: Programme register of owner decisions and missing inputs (master §64A.G)
 owner: Unassigned
 effective_date: N/A
-last_reviewed: 2026-11-29
+last_reviewed: 2026-11-30
 supersedes: none
 baseline_commit: 561f76f
 ---
@@ -34,6 +34,9 @@ These are existing, recorded owner decisions. They are not `OD-UXM` entries and 
 | `V2-SHELL-01` accepted (owner technical acceptance; provisional visual acceptance) | The accepted V2 shell is the provisional starting point (master §48). It is not a permanent brand decision. | [`tasks/V2-SHELL-01/task.json`](../../03_implementation/tasks/V2-SHELL-01/task.json) `acceptance` object (session-relayed, 2026-11-28T19:30:48Z); merged by PR #26 (`561f76f`) |
 | `STATE-006` Product Vision and Development Mandate, APPROVED 2026-10-21 | Direction, not scope. Subordinate to the masters. Its own decisions D-1…D-5 are OPEN (§4 below). | Root `CLAUDE.md` §1A; DOCUMENT_REGISTER §4d |
 | Owner directive in `AIX-UI-MASTER-001-DOC-001` (2026-11-29): GitHub is the comprehensive canonical source of truth for the programme; material work is recorded in version-controlled documentation | Authorises this documentation preservation checkpoint only. It approves no architecture, no regulatory interpretation and no `OD-UXM` recommendation. Recording a proposal is not acceptance. | Session-relayed owner instruction; preserved as [prompts/AIX-UI-MASTER-001-DOC-001_Task_Prompt.md](prompts/AIX-UI-MASTER-001-DOC-001_Task_Prompt.md) |
+| **DOC-001 owner acceptance** ("approve all", 30 Nov 2026, Asia/Kuching), bound to `98f7bc5` | Accepts the DOC-001 documentation migration and its remediation round 1, within the bounded documentation scope only. It does not accept Wave 00, the programme architecture, any UXM specification, any OD-UXM decision or any regulatory interpretation. | [06-acceptance.md](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/06-acceptance.md) §1–§2 (session-relayed; no GitHub comment) |
+| **Governance dispositions GA-01…GA-11, including GA-04R** (30 Nov 2026) | GA-04R (bounded Wave 00 planning-record write authorisation, 8 clauses) OWNER APPROVED; GA-01…03 and GA-07 approved in principle (separate tasks); GA-05, GA-09, GA-10, GA-11 approved; GA-06 deferred; GA-08: STATE-004 retained, no exception, C-03a model Sonnet / High effort if available | [06-acceptance.md](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/06-acceptance.md) §5–§6; [PROPOSED_GOVERNANCE_AMENDMENTS.md](PROPOSED_GOVERNANCE_AMENDMENTS.md) Part 3 |
+| **Planning decisions** (30 Nov 2026) | C-11/C-13 dependency union APPROVED as the proposed planning dependency structure; §64A.F allocation PROVISIONALLY APPROVED, subject to preserving all original source meanings (R2-F01); UXM-01…08 task ownership APPROVED for planning purposes. **Not final architecture acceptance.** | [06-acceptance.md](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/06-acceptance.md) §9; [CONTINUATION_ROADMAP.md](CONTINUATION_ROADMAP.md) §4.1, §9, §10 (unchanged) |
 
 ## 2. Classification matrix (23 entries)
 
@@ -294,3 +297,14 @@ Abbreviations as in C-01: **Plan-blk** / **Impl-blk** = blocks planning / implem
 - The domain tasks named in the last column supply their part as they run. A domain-specific assignment is a proposal, justified by the subject of the entry. No attribute is supplied before its task runs.
 
 **Structural completeness versus substantive resolution.** After DOC-001-R1 the register is **structurally explicit**: every §64A.G attribute of every entry is either recorded from source or marked NSS or UNR with a responsible task. It is **not substantively complete**: 22 decisions remain OPEN, **0 are approved**, and most entries lack rationale and impact analysis. Marking a gap resolves nothing, approves nothing and changes no entry's status.
+
+## 7. Status log (append-only)
+
+### 2026-11-30 — DOC-001 owner acceptance
+
+Evidence: [06-acceptance.md](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/06-acceptance.md) (session-relayed owner instruction).
+- **No OD-UXM status changed.** OD-UXM-01 remains resolved by repository evidence (not an owner approval). **OD-UXM-02…OD-UXM-23 (22) remain OPEN**; 0 are approved. All 23 IDs and subjects are unchanged.
+- **OD-UXM-23.** The owner selected **Sonnet, with High effort if available, for C-03a**, as a per-task ruling under GA-08 (STATE-004 retained without amendment; no standing exception). This does **not** resolve OD-UXM-23, which covers model and effort for later tasks generally. It stays OPEN.
+- **OD-UXM-15** (canonical document IDs and location) stays OPEN. Approving UXM task ownership for planning purposes does not decide it.
+- The planning decisions recorded in §1 (C-11/C-13 union, §64A.F allocation, UXM ownership) are roadmap-structure decisions, not OD-UXM entries, and are not architecture acceptance.
+- §5 item 3 still refers to GA-04. That stale reference is carry-forward `R2-F05`, to be resolved in the governance index update.

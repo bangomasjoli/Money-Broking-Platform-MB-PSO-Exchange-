@@ -8,14 +8,16 @@ module: N/A (programme record; PRT-01 UI planning track)
 control: Proposed programme procedure and proposed amendments to governed files (none applied)
 owner: Unassigned
 effective_date: N/A
-last_reviewed: 2026-11-29
+last_reviewed: 2026-11-30
 supersedes: none
 baseline_commit: 561f76f
 ---
 
 # AIX-UI-MASTER-001 — Proposed Task Documentation Procedure and Governance Amendments
 
-> **Everything in this file is PROPOSED.** Nothing here amends a master, `DECISION_LOG.md`, `DOCUMENT_REGISTER.md`, `OPEN_FINDINGS.md`, `MODULE_STATUS.md`, `CURRENT_STATE.md`, root `CLAUDE.md`, `STATE-004` or the tasks README. Each amendment names the approval it needs. The procedure in Part 1 applies to AIX-UI-MASTER-001 tasks only, and only once the owner accepts `AIX-UI-MASTER-001-DOC-001`.
+> **Update at DOC-001 acceptance (2026-11-30).** The owner has now dispositioned GA-01…GA-11, including GA-04R. The dispositions are in **Part 3** below and in [06-acceptance.md](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/06-acceptance.md) §5–§6, which is the authoritative record. Parts 1 and 2 keep their original proposal wording. No governed file has been amended: the approved-in-principle items need separately authorised tasks.
+>
+> **Original note (DOC-001):** Everything in this file is PROPOSED. Nothing here amends a master, `DECISION_LOG.md`, `DOCUMENT_REGISTER.md`, `OPEN_FINDINGS.md`, `MODULE_STATUS.md`, `CURRENT_STATE.md`, root `CLAUDE.md`, `STATE-004` or the tasks README. Each amendment names the approval it needs. The procedure in Part 1 applies to AIX-UI-MASTER-001 tasks only, and only once the owner accepts `AIX-UI-MASTER-001-DOC-001`.
 
 ## Part 1 — Proposed programme task procedure (DOC-001 §10)
 
@@ -51,3 +53,24 @@ baseline_commit: 561f76f
 | **GA-07** | [`tasks/README.md`](../../03_implementation/tasks/README.md) "What must NOT be stored" | Clarify that the exclusion of prompts and chat transcripts applies to task records, and that an owner-directed programme mandate or task prompt may be preserved under a programme documentation directory, with absolute paths redacted. | DOC-001-F04. | Owner |
 | **GA-08** | [`STATE-004`](../../00_project_state/CLAUDE_CODE_USAGE_RULES.md) model selection | Decide the model for governance-documentation and planning-record tasks (STATE-004 lists doc editing under Sonnet; the owner requested Opus 5.5 for DOC-001). Linked to OD-UXM-23. | DOC-001-F03; N-10. | Owner (STATE-004 is an APPROVED project-state document) |
 | **GA-09** | Masters and UI governance already identified in Wave 00 §V and C-01 | References only, each tracked elsewhere: UI-04 (Role Matrix v1.2 references; workspace model; A/B/C vs §53 classes — Y-7, Y-8); Role Matrix action rows for the 17 roles (Y-1, OD-UXM-07); Role Matrix §27 (OD-UXM-19); Doc 00 §12.3 interpretation (OD-UXM-18); System Rules §30 values (OD-UXM-12); Module Index §17.3 qualifiers (Y-6). | Not amended by DOC-001. | Per item: owner + architecture review; master changes follow promotion-review governance |
+
+## Part 3 — Owner dispositions (DOC-001 acceptance, 2026-11-30)
+
+Recorded by the DOC-001 owner-acceptance checkpoint. The authoritative record is [06-acceptance.md](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/06-acceptance.md) §5 (dispositions) and §6 (the complete GA-04R wording). GA-04R, GA-10 and GA-11 were proposed by the first independent review ([04-review.md](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/04-review.md) §I). **This Part changes no governed file.** STATE-004, the tasks README, `DOCUMENT_REGISTER.md`, `CURRENT_STATE.md`, `docs/04_ui/README.md`, root `CLAUDE.md` and `DECISION_LOG.md` are unchanged.
+
+| GA | Owner disposition | Next step |
+|---|---|---|
+| GA-01 | **APPROVED IN PRINCIPLE** | Separately authorised governance task. `DOCUMENT_REGISTER.md` was not modified at acceptance. |
+| GA-02 | **APPROVED IN PRINCIPLE** | Separately authorised governance task |
+| GA-03 | **APPROVED IN PRINCIPLE** | Separately authorised governance task |
+| GA-04 | **SUPERSEDED by GA-04R** | — |
+| GA-04R | **OWNER APPROVED**: all eight clauses as worded in 04-review §I | Effective through the DOC-001 acceptance record, subject to stricter repository governance. Every future Wave 00 task still needs an owner instruction naming the task ID, a branch created from verified `main`, and the exact output files. Outputs stay NOT_ACCEPTED until independently reviewed and accepted. No application code, tests, dependencies, migrations, CI, runtime-guard or configuration change, deployment, production activation, unauthorised Git operation, final canonical UXM specification or Wave 01 work is authorised. |
+| GA-05 | **APPROVED**: programme-specific status terminology may be used in programme records | No repository-wide status-vocabulary amendment is authorised |
+| GA-06 | **DEFERRED** | The owner's comprehensive GitHub documentation directive remains applicable. A broader formal amendment needs a separate task, review and acceptance. |
+| GA-07 | **APPROVED IN PRINCIPLE** | Any tasks-README amendment is a separate task |
+| GA-08 | **STATE-004 retained without amendment**; no permanent model-use exception | Governance-compliant model selection per task. C-03a: Sonnet, High effort if available. |
+| GA-09 | **APPROVED**: maintain references to existing authoritative findings; no conflicting duplicates | No master document change is authorised |
+| GA-10 | **APPROVED**: no automatic fetch or stored-credential use without explicit owner authorisation; an authorised fetch discloses its effects, including FETCH_HEAD and remote-tracking-ref changes | Applies to programme sessions |
+| GA-11 | **APPROVED**: future task instructions have a durable provenance record and a SHA-256 established at handoff, subject to repository rules | Prospective only. No historical prompt fidelity is claimed, and no missing historical checksum is fabricated. |
+
+`DOC-001-F09` (stale text, including the README §6 start path) and `R2-F05` (stale "GA-04" references in the roadmap and register) remain **open carry-forwards** for the governance index update.

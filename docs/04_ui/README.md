@@ -22,6 +22,10 @@ component rules, responsive rules, navigation architecture, important UX
 decisions, page acceptance records — must eventually be recorded here, not
 only carried in chat memory.
 
+> **Full-platform experience programme:** AIX-UI-MASTER-001 (planning;
+> NOT_ACCEPTED) — see [`ux-master/README.md`](ux-master/README.md) and the
+> [Contents](#contents) entry below.
+
 ## Status
 
 **UI Phase 0A — Design Governance Foundation: COMPLETE.**
@@ -1043,6 +1047,25 @@ claim.** Public homepage unaffected.
   AIX-wrapper classifications, and an A/B/C page-classification register
   checked directly against actual backend route evidence. Architecture/
   governance only — no authenticated page, route, or component exists yet.
+- [`ux-master/README.md`](ux-master/README.md)
+  (`AIX-UI-MASTER-001-IDX`, DRAFT, programme index) — **AIX-UI-MASTER-001,
+  the comprehensive full-platform experience programme**: planning for the
+  complete A-to-Z institutional platform experience (UI design and a
+  connected synthetic demonstration) across every product, actor, workflow
+  and control. Read its README first, then
+  [`ux-master/HANDOVER.md`](ux-master/HANDOVER.md). Status:
+  - `AIX-UI-MASTER-001-DOC-001` (migration of the programme records):
+    **ACCEPTED / MERGED** — owner-accepted at `98f7bc5`, bounded
+    documentation scope only; merged by PR #27 (`9ac9bd9`).
+  - Wave 00 (planning): **IN_PROGRESS / NOT_ACCEPTED**.
+  - Full programme architecture: **NOT_ACCEPTED** (UXM-01…UXM-08 do not
+    exist).
+  - Application implementation under this programme: **NOT_AUTHORISED**.
+
+  The programme does not supersede `UI-01`…`UI-04`, any approved master or
+  any UI phase record above, and it activates no regulated capability.
+  Where it conflicts with them, they win. *(Entry added by
+  `AIX-UI-MASTER-001-GOV-001`, GA-02; review required, not accepted.)*
 
 ## Companion Project Skill
 

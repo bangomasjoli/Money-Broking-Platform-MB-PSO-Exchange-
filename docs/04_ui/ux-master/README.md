@@ -8,20 +8,20 @@ module: N/A (programme record; PRT-01 UI planning track)
 control: Navigation entry point and source provenance for the AIX-UI-MASTER-001 programme records
 owner: Unassigned
 effective_date: N/A
-last_reviewed: 2026-11-29
+last_reviewed: 2026-11-30
 supersedes: none
-baseline_commit: 561f76f
+baseline_commit: 9ac9bd9
 ---
 
 # AIX-UI-MASTER-001 — Complete Institutional Platform Experience Programme
 
-**Programme status: Wave 00 IN_PROGRESS / NOT_ACCEPTED.** Nothing in this directory is accepted architecture, an approved requirement, an implementation or a regulatory position. **Recording a proposal here does not accept it.**
+**Programme status: Wave 00 IN_PROGRESS / NOT_ACCEPTED. Programme architecture NOT_ACCEPTED. Application implementation NOT_AUTHORISED.** `AIX-UI-MASTER-001-DOC-001` (the documentation migration that created these records) is **ACCEPTED / MERGED** (PR #27, `9ac9bd9`). Nothing in this directory is accepted architecture, an approved requirement, an implementation or a regulatory position. **Recording a proposal here does not accept it.**
 
 ## 1. Authority
 
 - This directory holds the programme records of AIX-UI-MASTER-001, the planning programme for the complete A-to-Z institutional platform experience (UI design and connected synthetic demonstration). It is placed under `docs/04_ui/` because its subject is UI design governance (DOCUMENT_REGISTER §4c).
 - It carries **no authority over** the masters (`docs/01_masters/`), `DECISION_LOG.md`, `DOCUMENT_REGISTER.md`, `OPEN_FINDINGS.md`, module records or acceptance records. Where anything here conflicts with them, they win. A UI decision that contradicts an approved backend or regulatory position is a defect in the UI decision ([`../README.md`](../README.md), "Relationship to Backend Governance").
-- The location and these records were established by task `AIX-UI-MASTER-001-DOC-001` under a session-relayed owner directive that GitHub be the comprehensive canonical source of truth for the programme. That directive authorises documentation preservation only. The location itself is PROPOSED until the owner accepts DOC-001. Document IDs `AIX-UI-MASTER-001-*` are provisional and unregistered (GA-01); the ID scheme of the eight UXM deliverables is OPEN (OD-UXM-15).
+- The location and these records were established by task `AIX-UI-MASTER-001-DOC-001` under a session-relayed owner directive that GitHub be the comprehensive canonical source of truth for the programme. That directive authorises documentation preservation only. The owner accepted DOC-001 on 30 Nov 2026 within its bounded documentation scope (at `98f7bc5`), and PR #27 merged it into protected `main` (`9ac9bd9`), so this location is the programme's documentation baseline. That acceptance accepts no content. The living records' document IDs (`AIX-UI-MASTER-001-STS`, `-HND`, `-RDM`, `-ODR`, `-FND`, `-GOV`) are registered as DRAFT programme records in DOCUMENT_REGISTER §4c, and this index (`-IDX`) is listed there as index-only. That registration was made by `AIX-UI-MASTER-001-GOV-001` (GA-01) and is **REVIEW_REQUIRED, not accepted**. The ID scheme of the eight UXM deliverables is still OPEN (OD-UXM-15). *(Previously recorded here, superseded: "The location itself is PROPOSED until the owner accepts DOC-001. Document IDs `AIX-UI-MASTER-001-*` are provisional and unregistered (GA-01)".)*
 - The repository is independently developed software. Nothing here states or implies a licensed entity or a regulatory approval (root `CLAUDE.md` §1).
 
 ## 2. Layout
@@ -44,7 +44,8 @@ docs/04_ui/ux-master/
 │   ├── AIX-UI-MASTER-001_Wave00_Planning_Report.md            Wave 00 report (preserved; redacted)
 │   └── AIX-UI-MASTER-001_C01_Baseline_Reconciliation_Report.md C-01 report (preserved; redacted)
 └── prompts/
-    └── AIX-UI-MASTER-001-DOC-001_Task_Prompt.md               DOC-001 task prompt (transcribed)
+    ├── AIX-UI-MASTER-001-DOC-001_Task_Prompt.md               DOC-001 task prompt (transcribed)
+    └── AIX-UI-MASTER-001-GOV-001.md                           GOV-001 task instruction (as received; GA-11)
 ```
 
 The provisional structure in the DOC-001 prompt also named `research/`, `registries/`, `decisions/`, `reviews/`, `acceptance/` and `handover/`. They are **not created**, because the UI governance index says not to pre-create empty structure ([`../README.md`](../README.md), "Future Structure"), and because decisions, findings and handover each have one living file here. Reviews and acceptance of programme tasks follow the existing convention under `docs/03_implementation/tasks/<TASK-ID>/`. A later task creates a subdirectory when it actually produces its content (for example machine-readable registries).
@@ -57,6 +58,7 @@ The provisional structure in the DOC-001 prompt also named `research/`, `registr
 | [planning/AIX-UI-MASTER-001_Wave00_Planning_Report.md](planning/AIX-UI-MASTER-001_Wave00_Planning_Report.md) | **INCOMPLETE / NOT_ACCEPTED** (historical) |
 | [planning/AIX-UI-MASTER-001_C01_Baseline_Reconciliation_Report.md](planning/AIX-UI-MASTER-001_C01_Baseline_Reconciliation_Report.md) | **REPORTED_COMPLETE / INDEPENDENT_VERIFICATION_PENDING / NOT_ACCEPTED** (historical) |
 | [prompts/AIX-UI-MASTER-001-DOC-001_Task_Prompt.md](prompts/AIX-UI-MASTER-001-DOC-001_Task_Prompt.md) | Owner task instruction (session-relayed), transcribed |
+| [prompts/AIX-UI-MASTER-001-GOV-001.md](prompts/AIX-UI-MASTER-001-GOV-001.md) | Owner task instruction of `AIX-UI-MASTER-001-GOV-001`, as received; owner-confirmed SHA-256 (§4); not edited |
 | Living records (top level) | DRAFT; content PROPOSED unless a cited source says otherwise |
 
 ## 4. Source provenance and integrity
@@ -69,6 +71,7 @@ The three source files were supplied by the owner outside the repository (`~/Dow
 | `planning/AIX-UI-MASTER-001_Wave00_Planning_Report.md` | `~/Downloads/AIX-UI-MASTER-001_Wave00_Planning_Report.md` (mtime 2026-11-29T20:50:52+0800) | 99,726 / 693 | `87c1300a0c9505557500ea8dacb5299ef1eaa0ce6b1083d30a55f393f8542808` | `1fe9c3ecc3f5d6418e98b22af5f2cb022b7484858148543813d513a4ff46428a` | 1 line redacted (§4.1) |
 | `planning/AIX-UI-MASTER-001_C01_Baseline_Reconciliation_Report.md` | `~/Downloads/AIX-UI-MASTER-001_C01_Baseline_Reconciliation_Report.md` (mtime 2026-11-29T21:08:23+0800) | 63,950 / 441 | `02ede2a60e8879526b0998b0b2f47657329ae64df3c15422f2c31d0386f17e09` | `13a86d6a8d761ec1c109a35f2cff958f1b4ee5e2d2edf2f3b32eab1df81043cf` | 2 lines redacted (§4.1) |
 | `prompts/AIX-UI-MASTER-001-DOC-001_Task_Prompt.md` | No file: the owner's session prompt for DOC-001 | — | — (no original exists) | see `SOURCE_MANIFEST.sha256` | Transcribed by the DOC-001 session; only the owner can confirm it (DOC-001-F05) |
+| `prompts/AIX-UI-MASTER-001-GOV-001.md` | `~/Downloads/AIX-UI-MASTER-001-GOV-001.md`, written on 2026-11-30 by the GOV-001 session from the instruction text the owner pasted, at the owner's explicit direction, then confirmed by the owner | 13,182 / 483 | `3a265bd03fbdf190526df1e8019802d1739bfcd030d99aa7ab5d76a622785663` (**owner-confirmed**, GA-11) | identical | **None** (byte-identical). Owner-confirmed instruction-as-received; byte fidelity to the owner's original document is **UNVERIFIED**. Not listed in `SOURCE_MANIFEST.sha256`, which GOV-001 was not authorised to edit; verify with `shasum -a 256` against the hash here. |
 
 The original SHA-256 values above match the values C-01 recorded for the first two files (C-01 §A).
 
@@ -94,4 +97,15 @@ The mandate is preserved in full, so the entire A-to-Z scope remains in force fo
 
 ## 6. Where to start
 
-A fresh session reads root `CLAUDE.md`, then `CURRENT_STATE.md`, then [HANDOVER.md](HANDOVER.md).
+**Entry points into this programme** (added by `AIX-UI-MASTER-001-GOV-001`, GA-01…03; REVIEW_REQUIRED, and effective on protected `main` only after GOV-001 is accepted and merged):
+- [`CURRENT_STATE.md`](../../00_project_state/CURRENT_STATE.md) §3, §4, §8 and §10;
+- the UI governance index [`docs/04_ui/README.md`](../README.md) (Contents);
+- [`DOCUMENT_REGISTER.md`](../../DOCUMENT_REGISTER.md) §4c.
+
+**Reading order for a fresh session:**
+1. root `CLAUDE.md`;
+2. [`CURRENT_STATE.md`](../../00_project_state/CURRENT_STATE.md), which points here;
+3. this README (authority, layout, provenance);
+4. [HANDOVER.md](HANDOVER.md), which leads to the task records, the [roadmap](CONTINUATION_ROADMAP.md) and the registers in its own reading order (§10).
+
+*(Previously recorded here, superseded: "A fresh session reads root `CLAUDE.md`, then `CURRENT_STATE.md`, then HANDOVER.md". At the time `CURRENT_STATE.md` did not point here — K-4, DOC-001-F09.)*

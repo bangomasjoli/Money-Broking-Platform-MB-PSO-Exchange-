@@ -10,53 +10,47 @@ owner: Unassigned
 effective_date: N/A
 last_reviewed: 2026-11-30
 supersedes: none
-baseline_commit: 561f76f
+baseline_commit: 9ac9bd9
 ---
 
 # AIX-UI-MASTER-001 — Programme Continuation Handover
 
 > Written so that a fresh Claude session or an independent reviewer can continue **without any previous conversation**. This handover is a summary: it never overrides its sources (root `CLAUDE.md` §2). It records state; it approves nothing.
 
-**Handover written:** 2026-11-30, at the `AIX-UI-MASTER-001-DOC-001` owner-acceptance checkpoint. It replaces the DOC-001-R1 handover; earlier versions are preserved in Git history (commits `dc79de1`, `98f7bc5`).
+**Handover written:** 2026-11-30, at the `AIX-UI-MASTER-001-GOV-001` implementation checkpoint (governance index update; REVIEW_REQUIRED). It replaces the DOC-001 owner-acceptance handover; earlier versions are preserved in Git history (commits `dc79de1`, `98f7bc5`, `be6dd2f`).
 
 **Continuity rule.** Future sessions continue from these repository programme records, **not** from conversation history or external memory. The owner has rejected external memory as the authoritative method of preserving project continuity (`DOC-001-F08`; [06-acceptance.md](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/06-acceptance.md) §7).
 
-## 0. How to find this programme (discoverability gap — review K-4)
+## 0. How to find this programme (review K-4)
 
-**The programme cannot yet be found from the repository's own reading order.** As of 2026-11-29, VERIFIED by search in DOC-001-R1:
-- `CURRENT_STATE.md`, `docs/04_ui/README.md` and `DOCUMENT_REGISTER.md` contain **no** reference to `docs/04_ui/ux-master/` or to AIX-UI-MASTER-001.
-- [README.md](README.md) §6 ("A fresh session reads root `CLAUDE.md`, then `CURRENT_STATE.md`, then HANDOVER.md") assumes that `CURRENT_STATE.md` leads to this file. It does not. README was outside the R1 write scope (`DOC-001-F09`).
-- These records exist only on a local, unpushed branch.
+**GOV-001 (2026-11-30) implemented GA-01, GA-02 and GA-03** on branch `docs/AIX-UI-MASTER-001-GOV-001`. These entry points now link to [README.md](README.md):
+- `CURRENT_STATE.md` §3, §4, §8 and §10 (GA-03);
+- `docs/04_ui/README.md`, a pointer under its introduction and a Contents entry (GA-02);
+- `DOCUMENT_REGISTER.md` §4c (GA-01).
 
-**Until GA-01, GA-02 and GA-03 are separately approved and implemented, every task instruction for this programme must name these paths explicitly:**
+README §6 now gives the reading order. README links here, and §10 below leads to the task records and the roadmap.
+
+**Limits.** These links reach protected `main` only when GOV-001 is independently reviewed, accepted by the owner and merged. K-4 and `DOC-001-F09` are **addressed but stay open** until an independent review verifies them. **Until then, every task instruction for this programme must still name these paths explicitly:**
 - `docs/04_ui/ux-master/README.md`
 - `docs/04_ui/ux-master/HANDOVER.md`
 
-This task did not edit `CURRENT_STATE.md`, the UI README or the register, and no other record claims that they link to the programme.
-
-**Unchanged at DOC-001 acceptance (2026-11-30).** The owner approved GA-01…GA-03 in principle, but they are **not implemented**: a separately authorised governance index update is required. K-4 is an open carry-forward.
+*(Previously recorded here, superseded: "The programme cannot yet be found from the repository's own reading order"; "These records exist only on a local, unpushed branch"; GA-01…03 "not implemented". The VERIFIED 2026-11-29 search result, that none of the three indexes referred to the programme, was true at `561f76f` and at `9ac9bd9`, before GOV-001.)*
 
 ## 1. Current repository baseline
 
-- **Protected `main`:** `561f76fcc804dd84a7a22c7309246a4987b4632b` — merge of PR #26 (`task/V2-SHELL-01`); parents `df18bb2` and `18abf61`; tree `022573fe667656f2aea20a938c677bf41242fdde`. Re-confirmed locally at DOC-001 acceptance without fetching: local `main` and the cached `origin/main` both point at it.
-- **These records** are on local branch `docs/AIX-UI-MASTER-001-DOC-001` in three documentation-only commits on top of `561f76f`:
-  - `dc79de1` (DOC-001);
-  - `98f7bc5dbecf39fc0eb630675546424a148ac766` (DOC-001-R1), **the accepted target**;
-  - the acceptance-record commit, which is its child and records the acceptance. A commit cannot cite its own hash; see `git log`.
-
-  **Not pushed, no pull request, not merged.** Until the owner authorises publication and a merge, they exist only on that branch.
-- **First action of the next session:** run the root `CLAUDE.md` §6 preflight and compare `main` with `561f76f`. If `main` has moved, read the delta before relying on any count here. **Do not fetch or use stored credentials unless the owner instruction explicitly authorises it** (GA-10, approved). An authorised fetch must disclose its effects, including FETCH_HEAD and remote-tracking-ref changes.
+- **Protected `main`:** `9ac9bd9a3e2548a28e6dcd47180efda23afc9875`, the merge of PR #27 (`docs/AIX-UI-MASTER-001-DOC-001`); parents `561f76f` (PR #26, V2-SHELL-01) and `be6dd2f` (the DOC-001 acceptance-record commit). VERIFIED by GOV-001 after an owner-authorised fetch and fast-forward: local `main` and `origin/main` both point at it. The DOC-001 records (`dc79de1`, `98f7bc5` — the accepted target — and `be6dd2f`) are on `main`.
+- **GOV-001 records** are on local branch `docs/AIX-UI-MASTER-001-GOV-001`, created from verified `main`, in **one documentation-only commit** (a commit cannot cite its own hash; see `git log`). **Not pushed, no pull request, not merged.**
+- **First action of the next session:** run the root `CLAUDE.md` §6 preflight and compare `main` with `9ac9bd9`. If `main` has moved (for example because GOV-001 was merged), read the delta before relying on any count here. **Do not fetch or use stored credentials unless the owner instruction explicitly authorises it** (GA-10, approved). An authorised fetch must disclose its effects, including FETCH_HEAD and remote-tracking-ref changes.
 
 ## 2. Current task
 
-- **Just completed:** the DOC-001 owner-acceptance checkpoint (2026-11-30). Records:
-  - [`04-review-r2.md`](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/04-review-r2.md): the independent delta review, preserved verbatim with the owner's attachment SHA-256 reproduced;
-  - [06-acceptance.md](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/06-acceptance.md): the acceptance record;
-  - [`task.json`](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/task.json): now `ACCEPTED`.
-- **DOC-001 status:** **ACCEPTED (owner, "approve all", 30 Nov 2026, Asia/Kuching), within its bounded documentation-migration scope only**, bound to `98f7bc5dbecf39fc0eb630675546424a148ac766`. It is not acceptance of Wave 00, of the programme architecture, of UXM-01…08, of any OD-UXM decision or of any regulatory interpretation.
-- **Validation at acceptance:** see the acceptance checkpoint's final report and [06-acceptance.md](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/06-acceptance.md) §16 (method). The source manifest, the mandate structure (66 sections, 13 Parts), the 23 OD-UXM IDs and both review block hashes were re-verified.
-- **Next action:** **owner-authorised publication of DOC-001** (push and pull request; merge separately).
-- **No other task is active.** C-03a and C-02 are **NOT_STARTED / NOT_AUTHORISED**. Wave 01 is not authorised. Parallel development stays withdrawn.
+- **Just completed:** `AIX-UI-MASTER-001-GOV-001`, the governance index and state reconciliation (2026-11-30). **IMPLEMENTED / REVIEW_REQUIRED**: not reviewed, not accepted, not published. Records:
+  - task record: [01-plan.md](../../03_implementation/tasks/AIX-UI-MASTER-001-GOV-001/01-plan.md), [02-implementation-report.md](../../03_implementation/tasks/AIX-UI-MASTER-001-GOV-001/02-implementation-report.md), [03-evidence.md](../../03_implementation/tasks/AIX-UI-MASTER-001-GOV-001/03-evidence.md), [task.json](../../03_implementation/tasks/AIX-UI-MASTER-001-GOV-001/task.json);
+  - operative instruction: [prompts/AIX-UI-MASTER-001-GOV-001.md](prompts/AIX-UI-MASTER-001-GOV-001.md) (owner-confirmed SHA-256; README §4).
+- **What GOV-001 did:** implemented GA-01, GA-02 and GA-03 (§0); reconciled the `CURRENT_STATE.md` statements on V2-SHELL-01, `CI-FIND-001` and this programme against the evidence; addressed K-4, F09 and R2-F01…R2-F05; verified F10 and R2-F06…R2-F08. Details: [FINDINGS_REGISTER.md](FINDINGS_REGISTER.md) §6–§8.
+- **DOC-001 status:** **ACCEPTED / MERGED.** Owner-accepted ("approve all", 30 Nov 2026, Asia/Kuching) within its bounded documentation-migration scope only, bound to `98f7bc5dbecf39fc0eb630675546424a148ac766`; published by PR #27 (merge `9ac9bd9`). It is not acceptance of Wave 00, of the programme architecture, of UXM-01…08, of any OD-UXM decision or of any regulatory interpretation.
+- **Next action:** an **independent, fresh-context review of GOV-001**, then owner acceptance, then owner-authorised publication (push, PR; merge separately). See §11.
+- **No other task is active.** C-03a and C-02 are **NOT_STARTED / NOT_AUTHORISED**. Wave 01 is not authorised. Application implementation under this programme is not authorised. Parallel development stays withdrawn.
 
 ## 3. Completed, accepted and unaccepted tasks
 
@@ -64,8 +58,8 @@ This task did not edit `CURRENT_STATE.md`, the UI README or the register, and no
 |---|---|
 | Wave 00 first planning session | Completed as an **INCOMPLETE / NOT_ACCEPTED** report |
 | C-01 Baseline reconciliation | **REPORTED_COMPLETE / INDEPENDENT_VERIFICATION_PENDING / NOT_ACCEPTED** |
-| AIX-UI-MASTER-001-DOC-001 (including remediation round 1) | **ACCEPTED** (owner, 30 Nov 2026) at `98f7bc5`, bounded documentation scope only. Review 1: REMEDIATE. Delta review: ACCEPT — READY FOR OWNER ACCEPTANCE DECISION. **Publication outstanding.** |
-| Governance index update (GA-01…03; K-4, F09, R2-F05) | **NOT STARTED**; separately authorised task required |
+| AIX-UI-MASTER-001-DOC-001 (including remediation round 1) | **ACCEPTED / MERGED** (owner, 30 Nov 2026) at `98f7bc5`, bounded documentation scope only. Review 1: REMEDIATE. Delta review: ACCEPT — READY FOR OWNER ACCEPTANCE DECISION. Published by PR #27 (merge `9ac9bd9`). |
+| AIX-UI-MASTER-001-GOV-001, governance index update (GA-01…03; K-4, F09, R2-F01…R2-F05; OD-UXM-20 index part) | **IMPLEMENTED / REVIEW_REQUIRED**; one local commit; not pushed |
 | Wave 00 overall | **IN_PROGRESS / NOT_ACCEPTED** |
 | AIX-UI-MASTER-001 programme and architecture | **NOT_ACCEPTED** |
 | Accepted programme tasks | `AIX-UI-MASTER-001-DOC-001` only (documentation checkpoint) |
@@ -79,27 +73,27 @@ This task did not edit `CURRENT_STATE.md`, the UI README or the register, and no
   - BLOCKED: `WDR-FIND-001`;
   - LOW OPEN: `FND-FIND-013` (WLT portion), `GOV-FIND-003` (LOW, proposed).
 
-  `CI-FIND-001` is CLOSED in the register although `CURRENT_STATE.md` still calls it a prepared closure.
+  `CI-FIND-001` is CLOSED in the register, canonical since PR #25 merged its closure commit (`5270e8d`) as `df18bb2`. GOV-001 reconciled `CURRENT_STATE.md`, which had still called it a prepared closure. `OPEN_FINDINGS.md` is unchanged (FINDINGS_REGISTER §8, GOV-001-F02).
 - **Programme planning findings:** Y-1…Y-18 (1 RESOLVED, 2 PARTIALLY_RESOLVED, 15 CONFIRMED); N-01…N-15; IR-01…IR-10 (all VALID; IR-07 PARTIALLY_REMEDIATED).
   - The highest-impact ones: **Y-1** (17 roles lack permission rows), **Y-4 / Y-14** (external demonstration blocked), **Y-9** (DEC-015 not accepted), **Y-10** (ACC-01 / AST-01 not accepted), **Y-11** (no Travel Rule implementation; VASP directory has no owner), **Y-12** (35 undefined policy values), **N-01** (Doc 00 §12.3 frontend rules vs the planned simulation).
 - **Review 1 findings K-1…K-10:** K-1…K-3 and K-5…K-10 **CLOSED** by the delta review on reproduced evidence at `98f7bc5`, with the owner's acceptance. K-4 is an **open carry-forward**.
 - **Current carry-forward findings** (owner-approved; full register in [06-acceptance.md](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/06-acceptance.md) §8):
 
-  | Finding | Sev. | Resolution checkpoint |
-  |---|---|---|
-  | R2-F01 | LOW | **Before C-07/C-08**; preserve all original §64A.F meanings across all applicable platform contexts |
-  | R2-F02 | LOW | Next roadmap documentation update |
-  | DOC-001-F09 | LOW | Governance index update |
-  | DOC-001-F10 | LOW | Acceptance record (addressed; provenance limitations retained) |
-  | R2-F03 | INFO | Next roadmap documentation update |
-  | R2-F04 | INFO | C-18 |
-  | R2-F05 | INFO | Governance index update |
-  | R2-F06 | INFO | Acceptance record (addressed; §13 below) |
-  | R2-F07 | INFO | Acceptance record and task-metadata reconciliation (addressed) |
-  | R2-F08 | INFO | Record the counting-method explanation (addressed, 06-acceptance §8) |
-  | K-4 | LOW | Governance index update (GA-01…03); unresolved discoverability gap |
+  | Finding | Sev. | Resolution checkpoint | State after GOV-001 (2026-11-30) |
+  |---|---|---|---|
+  | R2-F01 | LOW | **Before C-07/C-08**; preserve all original §64A.F meanings across all applicable platform contexts | Addressed: roadmap §9 source-term table and row labels |
+  | R2-F02 | LOW | Next roadmap documentation update | Addressed: roadmap §9 and §10 "Contributing" definition; explicit dependencies verified acyclic |
+  | DOC-001-F09 | LOW | Governance index update | Addressed: README §1, §6; PROPOSED_GOVERNANCE_AMENDMENTS |
+  | DOC-001-F10 | LOW | Acceptance record (addressed; provenance limitations retained) | Verified as recorded (FINDINGS_REGISTER §7) |
+  | R2-F03 | INFO | Next roadmap documentation update | Addressed: roadmap §4.1 C-15 disclosure |
+  | R2-F04 | INFO | C-18 | C-18 ownership recorded: roadmap §5, §10 |
+  | R2-F05 | INFO | Governance index update | Addressed: roadmap §2, §7 and PROPOSED_GOVERNANCE_AMENDMENTS Part 2. The register §5 item 3 location could not be reproduced (GOV-001-F01) |
+  | R2-F06 | INFO | Acceptance record (addressed; §13 below) | Verified as recorded |
+  | R2-F07 | INFO | Acceptance record and task-metadata reconciliation (addressed) | Verified as recorded |
+  | R2-F08 | INFO | Record the counting-method explanation (addressed, 06-acceptance §8) | Verified as recorded |
+  | K-4 | LOW | Governance index update (GA-01…03); unresolved discoverability gap | Addressed: GA-01…03 implemented (§0); effective on `main` only after merge |
 
-  "Addressed" items stay open until independently verified.
+  "Addressed" and "verified as recorded" items **stay open** until an independent review verifies them; GOV-001 closes nothing.
 - **Incident dispositions** (owner, 30 Nov 2026):
   - F03 — work accepted with the disclosed model-use deviations; no STATE-004 exception;
   - F05 — intended scope confirmed; fidelity UNVERIFIED;
@@ -107,11 +101,13 @@ This task did not edit `CURRENT_STATE.md`, the UI README or the register, and no
   - F08 — memory write **not ratified**; external memory is not a continuation source;
   - F10 — R1 scope and review basis confirmed; fidelity UNVERIFIED.
 - **Other DOC-001 findings:** F01, F02, F04 and F06 are unchanged and open. F02's handling decision is made (GA-04R approved); F04 awaits the GA-07 implementation.
-- Full list: [FINDINGS_REGISTER.md](FINDINGS_REGISTER.md) (§5 DOC-001-F…, §6 K-1…K-10, §7 R2-F01…R2-F08).
+- **GOV-001 findings** (proposed severities; [FINDINGS_REGISTER.md](FINDINGS_REGISTER.md) §8): GOV-001-F01…F06, all INFO or LOW, none blocking.
+- Full list: [FINDINGS_REGISTER.md](FINDINGS_REGISTER.md) (§5 DOC-001-F…, §6 K-1…K-10, §7 R2-F01…R2-F08, §8 GOV-001-F…).
 
 ## 5. Open owner decisions
 
-23 programme decisions: **1 resolved by repository evidence (OD-UXM-01; owner approval authority, no owner approval recorded), 22 OPEN (OD-UXM-02…23), 0 approved.** Unchanged by DOC-001 acceptance.
+23 programme decisions: **1 resolved by repository evidence (OD-UXM-01; owner approval authority, no owner approval recorded), 22 OPEN (OD-UXM-02…23), 0 approved.** Unchanged by DOC-001 acceptance and by GOV-001.
+- **OD-UXM-20** (post-merge governance reconciliation of V2-SHELL-01) stays **OPEN**. GOV-001 reconciled only the `CURRENT_STATE.md` index statements (GA-03). `DOCUMENT_REGISTER.md`, `MODULE_STATUS.md`, `docs/04_ui/README.md` and the tasks README carry no V2-SHELL-01 reconciliation, and the substantive decision is not made.
 - C-01 recommends early decisions on **OD-UXM-02, -05, -07, -08, -09 and -18**. OD-UXM-02 needs compliance input; OD-UXM-18 needs architecture review.
 - OD-UXM-05 blocks C-11; OD-UXM-18 blocks finalising C-13 and C-15.
 - **OD-UXM-23** stays OPEN. The owner's C-03a model selection (Sonnet, High effort if available) is a per-task ruling, not a resolution of the entry.
@@ -196,24 +192,29 @@ See [PROGRAMME_STATUS.md](PROGRAMME_STATUS.md) §3. In short:
 | C-01 report (preserved) | [`docs/04_ui/ux-master/planning/AIX-UI-MASTER-001_C01_Baseline_Reconciliation_Report.md`](planning/AIX-UI-MASTER-001_C01_Baseline_Reconciliation_Report.md) |
 | DOC-001 task prompt (transcribed) | [`docs/04_ui/ux-master/prompts/AIX-UI-MASTER-001-DOC-001_Task_Prompt.md`](prompts/AIX-UI-MASTER-001-DOC-001_Task_Prompt.md) |
 | DOC-001 task record | [`02-implementation-report.md`](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/02-implementation-report.md) · [`03-evidence.md`](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/03-evidence.md) · [`04-review.md`](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/04-review.md) · [`04-review-r2.md`](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/04-review-r2.md) · [`05-remediation.md`](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/05-remediation.md) · [`06-acceptance.md`](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/06-acceptance.md) · [`task.json`](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/task.json) |
+| GOV-001 task instruction (as received; GA-11) | [`docs/04_ui/ux-master/prompts/AIX-UI-MASTER-001-GOV-001.md`](prompts/AIX-UI-MASTER-001-GOV-001.md) |
+| GOV-001 task record | [`01-plan.md`](../../03_implementation/tasks/AIX-UI-MASTER-001-GOV-001/01-plan.md) · [`02-implementation-report.md`](../../03_implementation/tasks/AIX-UI-MASTER-001-GOV-001/02-implementation-report.md) · [`03-evidence.md`](../../03_implementation/tasks/AIX-UI-MASTER-001-GOV-001/03-evidence.md) · [`task.json`](../../03_implementation/tasks/AIX-UI-MASTER-001-GOV-001/task.json) |
 
 **Recommended reading order for a fresh session:**
 1. root `CLAUDE.md`;
-2. `CURRENT_STATE.md` (which does not yet point here; §0);
-3. this handover;
-4. [PROGRAMME_STATUS.md](PROGRAMME_STATUS.md);
-5. [CONTINUATION_ROADMAP.md](CONTINUATION_ROADMAP.md);
-6. [OWNER_DECISION_REGISTER.md](OWNER_DECISION_REGISTER.md);
-7. [FINDINGS_REGISTER.md](FINDINGS_REGISTER.md);
-8. the DOC-001 task record;
-9. the C-01 report;
-10. the mandate sections the task needs.
+2. `CURRENT_STATE.md`, which points to [README.md](README.md) (§0; on `main` once GOV-001 is merged);
+3. [README.md](README.md): authority, layout and provenance;
+4. this handover;
+5. [PROGRAMME_STATUS.md](PROGRAMME_STATUS.md);
+6. [CONTINUATION_ROADMAP.md](CONTINUATION_ROADMAP.md);
+7. [OWNER_DECISION_REGISTER.md](OWNER_DECISION_REGISTER.md);
+8. [FINDINGS_REGISTER.md](FINDINGS_REGISTER.md);
+9. the latest task records: GOV-001, then DOC-001 (table above);
+10. the C-01 report;
+11. the mandate sections the task needs.
 
 ## 11. Recommended next task
 
-1. **Owner-authorised publication of DOC-001**: push `docs/AIX-UI-MASTER-001-DOC-001` and open a pull request. Merge is a further, separate authorisation. GA-04R clause 2 requires later Wave 00 branches to be created from verified `main`, so the merge should precede C-03a unless the owner directs otherwise (INFERRED).
-2. **Separately authorised governance index update**: GA-01, GA-02 and GA-03 (approved in principle). It resolves K-4, F09 and R2-F05, and should be combined with the V2-SHELL-01 / `CI-FIND-001` reconciliation (OD-UXM-20) if the owner wishes. Its instruction must name the exact files.
-3. **Then C-03a**: Doc 00 v1.6 and Charter v1.6 read in full, with requirements and rules extraction. It starts only on a separate owner instruction that names:
+*Completed since the previous handover:* DOC-001 publication (PR #27, merge `9ac9bd9`) and the governance index update (GOV-001, implemented; review required).
+
+1. **Independent, fresh-context review of GOV-001** (a separate session with declared model and effort). Suggested scope is in the GOV-001 implementation report: the three index edits, the `CURRENT_STATE.md` reconciliation against the acceptance records and Git, the carry-forward dispositions, the GOV-001 findings, and path scope.
+2. **Owner acceptance of GOV-001**, then **owner-authorised publication** (push, pull request; merge separately). The entry points reach protected `main` only on merge.
+3. **Then C-03a**, the next intended programme discovery task: Doc 00 v1.6 and Charter v1.6 read in full, with requirements and rules extraction. It starts only on a separate owner instruction that names:
    - the task ID, a branch `docs/AIX-UI-MASTER-001-<TASK>` created from verified `main`, and the exact output files (GA-04R clause 2);
    - its model: **Sonnet, High effort if available** (owner selection, GA-08);
    - the README and HANDOVER paths (§0);
@@ -249,6 +250,7 @@ STATE-004 "Guardrails" also says: "No code during architecture/security reviews 
 | DOC-001-R1 (remediation) | Requested as "Sonnet, subject to STATE-004"; run on Sonnet 5.5 (`claude-sonnet-5-5`); effort UNVERIFIED. It is documentation remediation, which falls under STATE-004's Sonnet "doc editing" (INFERRED). | No exception claimed or introduced. |
 | Delta review of R1 (review round 2) | Run on Sonnet 5.5; effort UNVERIFIED (the reviewer saw a signal suggesting lower than High). Whether a documentation-governance delta review falls under Sonnet "doc editing" is an open interpretation (04-review-r2 §A). | **Not ratified**; owner accepts the review as the basis for acceptance (F03). |
 | DOC-001 acceptance record (2026-11-30) | Sonnet 5.5 ("doc editing"); effort UNVERIFIED (High requested). | No exception claimed. |
+| GOV-001 (2026-11-30) | Requested "Sonnet, subject to STATE-004"; run on Sonnet 5.5 (`claude-sonnet-5-5`); effort UNVERIFIED (High requested). Documentation and index editing (STATE-004 "doc editing", INFERRED). **The session was not fresh:** the instruction asked for a fresh session, and the owner explicitly authorised continuation in the session that had verified the instruction's checksum (GOV-001-F03). | No exception claimed. |
 | GA-08 | Model for governance-record and planning tasks. | **Decided (owner, 30 Nov 2026): STATE-004 retained without amendment; no permanent model-use exception;** a governance-compliant model selection for each task. |
 | OD-UXM-23 | Model and effort for later tasks. C-01 recommended C-tasks on Opus "per STATE-004"; STATE-004's text does not support that as written (register entry note). | **OPEN** (the C-03a selection does not resolve it) |
 
@@ -266,7 +268,9 @@ STATE-004 "Guardrails" also says: "No code during architecture/security reviews 
 | Independent fresh-context delta review of DOC-001-R1 | Owner acceptance of DOC-001 | **Met**: ACCEPT — READY FOR OWNER ACCEPTANCE DECISION ([04-review-r2.md](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/04-review-r2.md)) |
 | Owner rulings on F03, F05, F07, F08, **F10** and the review-model interpretation | Owner acceptance of DOC-001 | **Met** ([06-acceptance.md](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/06-acceptance.md) §7) |
 | Owner acceptance of DOC-001 | Treating these records as the programme's canonical location; GA adoption | **Met**: ACCEPTED at `98f7bc5`; GA dispositions recorded |
-| Explicit owner authorisation | Push, PR or merge of `docs/AIX-UI-MASTER-001-DOC-001` | **Outstanding** |
+| Explicit owner authorisation | Push, PR or merge of `docs/AIX-UI-MASTER-001-DOC-001` | **Met**: PR #27 merged as `9ac9bd9` (2026-11-30; merge commit VERIFIED from Git; owner merge authorisation owner-relayed) |
+| Independent fresh-context review of GOV-001 | Owner acceptance of GOV-001; closure of K-4, F09, R2-F01…R2-F05 | **Outstanding** |
+| Owner acceptance of GOV-001, then explicit publication authorisation | GA-01…03 entry points on protected `main` | **Outstanding** |
 | GA-04R in `06-acceptance.md`, or a governance-amendment task | Any C-03a repository write | **Met**: GA-04R owner-approved (06-acceptance §6) |
 | Explicit owner model selection for C-03a (§12) | Starting C-03a | **Met**: Sonnet, High effort if available |
 | Separate owner instruction naming the task ID, a branch from verified `main`, the exact output files, the README and HANDOVER paths, and a handoff SHA-256 (GA-04R, GA-11) | Starting C-03a | **Outstanding** |
@@ -275,9 +279,9 @@ STATE-004 "Guardrails" also says: "No code during architecture/security reviews 
 
 ## 14. Governance amendments GA-01…GA-11 (including GA-04R) — status (review K-10)
 
-**Owner dispositions of 30 Nov 2026.** Authoritative record: [06-acceptance.md](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/06-acceptance.md) §5, with the complete GA-04R wording in §6. Mirrored in [PROPOSED_GOVERNANCE_AMENDMENTS.md](PROPOSED_GOVERNANCE_AMENDMENTS.md) Part 3. **No governed file has been amended.**
+**Owner dispositions of 30 Nov 2026.** Authoritative record: [06-acceptance.md](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/06-acceptance.md) §5, with the complete GA-04R wording in §6. Mirrored in [PROPOSED_GOVERNANCE_AMENDMENTS.md](PROPOSED_GOVERNANCE_AMENDMENTS.md) Part 3. **GOV-001 (2026-11-30, REVIEW_REQUIRED) implemented GA-01…GA-03** in `DOCUMENT_REGISTER.md`, `docs/04_ui/README.md` and `CURRENT_STATE.md`, under its own owner instruction. No other governed file has been amended. GA-07 still needs its own governance amendment; GA-06 stays deferred; STATE-004 is unchanged.
 
-**Existing approved governance these amendments would touch** (unchanged):
+**Existing approved governance these amendments would touch** (unchanged except as just stated):
 - root `CLAUDE.md`;
 - `STATE-004` (APPROVED);
 - `DECISION_LOG.md` (`DEC-001`);
@@ -290,9 +294,9 @@ The master mandate is not approved governance: it is a PROPOSED execution mandat
 
 | GA | Subject | Owner disposition | Separate implementation task needed |
 |---|---|---|---|
-| GA-01 | DOCUMENT_REGISTER §4c note or rows | **APPROVED IN PRINCIPLE** | **Yes** (governance index update) |
-| GA-02 | UI README pointer | **APPROVED IN PRINCIPLE** | **Yes** (same) |
-| GA-03 | CURRENT_STATE pointer | **APPROVED IN PRINCIPLE** | **Yes** (same) |
+| GA-01 | DOCUMENT_REGISTER §4c note or rows | **APPROVED IN PRINCIPLE** | **Implemented by GOV-001** (REVIEW_REQUIRED) |
+| GA-02 | UI README pointer | **APPROVED IN PRINCIPLE** | **Implemented by GOV-001** (REVIEW_REQUIRED) |
+| GA-03 | CURRENT_STATE pointer | **APPROVED IN PRINCIPLE** | **Implemented by GOV-001** (REVIEW_REQUIRED) |
 | GA-04 | Original programme write authorisation | **SUPERSEDED by GA-04R** | — |
 | **GA-04R** | Bounded Wave 00 planning-record write authorisation (8 clauses) | **OWNER APPROVED**; effective through the acceptance record, subject to stricter governance | No |
 | GA-05 | Status vocabulary | **APPROVED**: programme terminology in programme records only | No; no repository-wide vocabulary change |
@@ -324,10 +328,12 @@ It may not write anything excluded by clause 3. It may not touch application cod
 
 None of these is decided. Recording them here approves nothing.
 
-1. **Publication of DOC-001:** push and pull request; then, separately, the merge.
-2. **Governance index update:** authorise the GA-01…03 task (exact files named); optionally bundle OD-UXM-20 (V2-SHELL-01 / `CI-FIND-001` reconciliation) and the F09 / R2-F05 corrections.
+*Done since the previous handover:* item 1, publication of DOC-001 (PR #27); item 2, the governance index update (GOV-001 implemented, under review).
+
+1. **GOV-001:** independent review, owner acceptance and publication (push, PR; merge separately).
+2. **Remaining V2-SHELL-01 index reconciliation (OD-UXM-20):** whether `DOCUMENT_REGISTER.md`, `MODULE_STATUS.md`, `docs/04_ui/README.md` and the tasks README should record V2-SHELL-01 (GOV-001-F05). Also whether `CURRENT_STATE.md` `baseline_commit` should move past `f35ae84` (recorded, not resolved; GOV-001-F06).
 3. **C-03a instruction:** task ID, branch from verified `main`, exact output files, README and HANDOVER paths, handoff SHA-256 (GA-04R, GA-11). Model: Sonnet, High effort if available (already selected).
-4. **GA-06** (deferred), **GA-07** tasks-README amendment and any further roadmap corrections (R2-F01 before C-07/C-08; R2-F02, R2-F03 at the next roadmap update).
+4. **GA-06** (deferred), **GA-07** tasks-README amendment and any further roadmap corrections. R2-F01, R2-F02 and R2-F03 were addressed by GOV-001 and await independent verification.
 5. **Programme decisions:** OD-UXM-02…23 (22 OPEN). C-01 recommends early decisions on 02, 05, 07, 08, 09 and 18. Also OD-UXM-17 (the independent reviewer for C-01).
 
 ## 17. Full A-to-Z experience mandate (unchanged)

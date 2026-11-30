@@ -10,7 +10,7 @@ owner: Unassigned
 effective_date: N/A
 last_reviewed: 2026-11-30
 supersedes: none
-baseline_commit: 561f76f
+baseline_commit: 9ac9bd9
 ---
 
 # AIX-UI-MASTER-001 — Owner Decision and Missing-Input Register
@@ -37,6 +37,8 @@ These are existing, recorded owner decisions. They are not `OD-UXM` entries and 
 | **DOC-001 owner acceptance** ("approve all", 30 Nov 2026, Asia/Kuching), bound to `98f7bc5` | Accepts the DOC-001 documentation migration and its remediation round 1, within the bounded documentation scope only. It does not accept Wave 00, the programme architecture, any UXM specification, any OD-UXM decision or any regulatory interpretation. | [06-acceptance.md](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/06-acceptance.md) §1–§2 (session-relayed; no GitHub comment) |
 | **Governance dispositions GA-01…GA-11, including GA-04R** (30 Nov 2026) | GA-04R (bounded Wave 00 planning-record write authorisation, 8 clauses) OWNER APPROVED; GA-01…03 and GA-07 approved in principle (separate tasks); GA-05, GA-09, GA-10, GA-11 approved; GA-06 deferred; GA-08: STATE-004 retained, no exception, C-03a model Sonnet / High effort if available | [06-acceptance.md](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/06-acceptance.md) §5–§6; [PROPOSED_GOVERNANCE_AMENDMENTS.md](PROPOSED_GOVERNANCE_AMENDMENTS.md) Part 3 |
 | **Planning decisions** (30 Nov 2026) | C-11/C-13 dependency union APPROVED as the proposed planning dependency structure; §64A.F allocation PROVISIONALLY APPROVED, subject to preserving all original source meanings (R2-F01); UXM-01…08 task ownership APPROVED for planning purposes. **Not final architecture acceptance.** | [06-acceptance.md](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/06-acceptance.md) §9; [CONTINUATION_ROADMAP.md](CONTINUATION_ROADMAP.md) §4.1, §9, §10 (unchanged) |
+| **DOC-001 publication** (30 Nov 2026) | PR #27 merged into protected `main` (merge commit, `9ac9bd9`) under explicit owner merge authorisation | Merge commit and parents VERIFIED from Git (GOV-001). The authorisation, CI run `46364350105` and ruleset `26356065` are as relayed in the GOV-001 instruction, not re-verified |
+| **GOV-001 authorisation** (30 Nov 2026) | Implement GA-01, GA-02 and GA-03; bounded reconciliation of stale programme references and current-state discrepancies; one local documentation-only commit. **Authorises no application implementation, architecture promotion or publication, and resolves no OD-UXM entry.** | [prompts/AIX-UI-MASTER-001-GOV-001.md](prompts/AIX-UI-MASTER-001-GOV-001.md) §1 (owner-confirmed SHA-256 `3a265bd0…785663`; session-relayed) |
 
 ## 2. Classification matrix (23 entries)
 
@@ -216,6 +218,7 @@ Abbreviations as in C-01: **Plan-blk** / **Impl-blk** = blocks planning / implem
 - **Recommended (PROPOSED):** a separate documentation-only governance task (outside the UI C-series), owner-authorised.
 - **Plan-blk:** no. **Authority:** owner. **Status:** OPEN — deferrable. **Source:** C-01 §F.2 N-07, §I.
 - **Note (DOC-001):** this checkpoint does **not** perform that reconciliation. The four governed indexes are unchanged.
+- **Note (GOV-001, 2026-11-30; REVIEW_REQUIRED).** GOV-001 completed the **GA-03 index reconciliation** of `CURRENT_STATE.md` only: its V2-SHELL-01 and `CI-FIND-001` statements now match the acceptance records, the register and Git. That is **not** a substantive resolution of this entry. `DOCUMENT_REGISTER.md`, `MODULE_STATUS.md`, the tasks README and the V2-SHELL-01 content of the 04_ui README are not reconciled (GOV-001 was not authorised to edit `MODULE_STATUS.md` or the tasks README), and no owner decision on the entry is recorded. **Status unchanged: OPEN — deferrable.**
 
 ### OD-UXM-21 — Mandate D-3 status given Doc 00 v1.6 (N-03)
 - **Recommended (PROPOSED):** the owner records whether the v1.6 §8.1/§12.1 qualifications close D-3.
@@ -308,3 +311,11 @@ Evidence: [06-acceptance.md](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC
 - **OD-UXM-15** (canonical document IDs and location) stays OPEN. Approving UXM task ownership for planning purposes does not decide it.
 - The planning decisions recorded in §1 (C-11/C-13 union, §64A.F allocation, UXM ownership) are roadmap-structure decisions, not OD-UXM entries, and are not architecture acceptance.
 - §5 item 3 still refers to GA-04. That stale reference is carry-forward `R2-F05`, to be resolved in the governance index update.
+
+### 2026-11-30 — AIX-UI-MASTER-001-GOV-001 implementation (REVIEW_REQUIRED)
+
+Evidence: [prompts/AIX-UI-MASTER-001-GOV-001.md](prompts/AIX-UI-MASTER-001-GOV-001.md) (owner instruction) and [tasks/AIX-UI-MASTER-001-GOV-001/03-evidence.md](../../03_implementation/tasks/AIX-UI-MASTER-001-GOV-001/03-evidence.md).
+- **No OD-UXM status changed.** All 23 IDs and subjects are preserved. OD-UXM-01 remains resolved by repository evidence (not an owner approval). OD-UXM-02…OD-UXM-23 (22) remain OPEN; 0 are approved. No additional approval is recorded.
+- **OD-UXM-20:** the GA-03 index reconciliation is complete only for `CURRENT_STATE.md` and is distinct from a substantive resolution, which has not been made (entry note above). It stays OPEN.
+- **OD-UXM-01:** its "Re-confirmed" line in §3 refers to `561f76f`, true at DOC-001. Protected `main` is now `9ac9bd9` (PR #27). The entry's resolution is unaffected: it concerned the availability of the planning baseline.
+- **Correction to the previous log entry (R2-F05 verification).** The 2026-11-30 DOC-001 entry above says "§5 item 3 still refers to GA-04". That is **not reproducible**: §5 item 3 contains no "GA-04" text at `dc79de1`, `98f7bc5`, `be6dd2f` or `9ac9bd9`, and, apart from that log line itself, this register's GA references at `9ac9bd9` are only to GA-05 (header note), GA-08 (§3, §6, §7) and the GA dispositions in §1. Item 3 points to [PROPOSED_GOVERNANCE_AMENDMENTS.md](PROPOSED_GOVERNANCE_AMENDMENTS.md) generically, which needs no change. The earlier line is preserved (append-only); this entry corrects it. The stale operative GA-04 reference in roadmap §2 was corrected (GOV-001-F01).

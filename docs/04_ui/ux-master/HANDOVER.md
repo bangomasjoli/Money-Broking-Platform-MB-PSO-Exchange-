@@ -10,14 +10,14 @@ owner: Unassigned
 effective_date: N/A
 last_reviewed: 2026-11-30
 supersedes: none
-baseline_commit: 9ac9bd9
+baseline_commit: 2b582da
 ---
 
 # AIX-UI-MASTER-001 — Programme Continuation Handover
 
 > Written so that a fresh Claude session or an independent reviewer can continue **without any previous conversation**. This handover is a summary: it never overrides its sources (root `CLAUDE.md` §2). It records state; it approves nothing.
 
-**Handover written:** 2026-11-30, at the `AIX-UI-MASTER-001-GOV-001` owner-acceptance recording checkpoint (governance index update **OWNER ACCEPTED / PUBLICATION PENDING**). It updates the GOV-001 implementation handover (`edebc64`); earlier versions are preserved in Git history (commits `dc79de1`, `98f7bc5`, `be6dd2f`, `edebc64`).
+**Handover written:** 2026-11-30, at the `AIX-UI-MASTER-001-C03A` discovery checkpoint (C-03a **REPORTED_COMPLETE within its source scope / REVIEW_REQUIRED / NOT_ACCEPTED**). It updates the GOV-001 acceptance handover; earlier versions are preserved in Git history (commits `dc79de1`, `98f7bc5`, `be6dd2f`, `edebc64`, `39babc0`).
 
 **Continuity rule.** Future sessions continue from these repository programme records, **not** from conversation history or external memory. The owner has rejected external memory as the authoritative method of preserving project continuity (`DOC-001-F08`; [06-acceptance.md](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/06-acceptance.md) §7).
 
@@ -30,27 +30,32 @@ baseline_commit: 9ac9bd9
 
 README §6 now gives the reading order. README links here, and §10 below leads to the task records and the roadmap.
 
-**Limits.** GOV-001 was independently reviewed (ACCEPT) and **owner-accepted on 30 Nov 2026** at `edebc64`; K-4 and `DOC-001-F09` are **CLOSED** by owner disposition ([06-acceptance.md](../../03_implementation/tasks/AIX-UI-MASTER-001-GOV-001/06-acceptance.md) §6). The links reach protected `main` only from the **separately authorised merge, still pending**: K-4's closure is effective on `main` only upon that merge. **Until then, every task instruction for this programme must still name these paths explicitly:**
+**State (C-03a, 2026-11-30).** GOV-001 was independently reviewed (ACCEPT), **owner-accepted on 30 Nov 2026** at `edebc64` and **merged into protected `main` by PR #28 as `2b582da`** (merge commit and parents VERIFIED from Git; hosted CI `46385499249`, ruleset `26356065` and the merge authorisation are owner-relayed). The entry points are therefore **on protected `main`**, and K-4's closure is **effective**. Naming these paths in task instructions remains good practice:
 - `docs/04_ui/ux-master/README.md`
 - `docs/04_ui/ux-master/HANDOVER.md`
+
+*(Previously recorded here, superseded: "The links reach protected `main` only from the separately authorised merge, still pending … Until then, every task instruction … must still name these paths".)*
 
 *(Previously recorded here, superseded: "The programme cannot yet be found from the repository's own reading order"; "These records exist only on a local, unpushed branch"; GA-01…03 "not implemented". The VERIFIED 2026-11-29 search result, that none of the three indexes referred to the programme, was true at `561f76f` and at `9ac9bd9`, before GOV-001.)*
 
 ## 1. Current repository baseline
 
-- **Protected `main`:** `9ac9bd9a3e2548a28e6dcd47180efda23afc9875`, the merge of PR #27 (`docs/AIX-UI-MASTER-001-DOC-001`); parents `561f76f` (PR #26, V2-SHELL-01) and `be6dd2f` (the DOC-001 acceptance-record commit). VERIFIED by GOV-001 after an owner-authorised fetch and fast-forward: local `main` and `origin/main` both point at it. The DOC-001 records (`dc79de1`, `98f7bc5` — the accepted target — and `be6dd2f`) are on `main`.
-- **GOV-001 records** are on local branch `docs/AIX-UI-MASTER-001-GOV-001`, created from verified `main`: the implementation commit `edebc649b0f877de0ac20a5627749cec831a1e30` (the **accepted target**) and its child, the acceptance-record commit (a commit cannot cite its own hash; see `git log`). **Not pushed, no pull request, not merged.**
-- **First action of the next session:** run the root `CLAUDE.md` §6 preflight and compare `main` with `9ac9bd9`. If `main` has moved (for example because GOV-001 was merged), read the delta before relying on any count here. **Do not fetch or use stored credentials unless the owner instruction explicitly authorises it** (GA-10, approved). An authorised fetch must disclose its effects, including FETCH_HEAD and remote-tracking-ref changes.
+- **Protected `main`:** `2b582da67798fe21d6ae80b03fd29c6b7323101a`, the merge of PR #28 (`docs/AIX-UI-MASTER-001-GOV-001`); parents `9ac9bd9` (PR #27, DOC-001) and `39babc0` (the GOV-001 acceptance-record commit, child of the accepted implementation `edebc64`). VERIFIED by C-03a after an owner-authorised fetch and fast-forward: local `main` and `origin/main` both point at it. DOC-001 and GOV-001 records are both on `main`.
+- **C-03a records** are on local branch `docs/AIX-UI-MASTER-001-C03A`, created from verified `main` `2b582da`: **one local documentation commit** (see `git log`; a commit cannot cite its own hash). **Not pushed, no pull request, not merged.**
+- **Programme baseline vs implementation baseline:** this handover's baseline is protected `main` `2b582da`. `CURRENT_STATE.md` keeps `baseline_commit: f35ae84` as the retained accepted non-governance baseline (owner direction). They are different concepts.
+- **First action of the next session:** run the root `CLAUDE.md` §6 preflight and compare `main` with `2b582da`. If `main` has moved (for example because C-03a was merged), read the delta before relying on any count here. **Do not fetch or use stored credentials unless the owner instruction explicitly authorises it** (GA-10). An authorised fetch must disclose its effects, including FETCH_HEAD and remote-tracking-ref changes.
 
 ## 2. Current task
 
-- **Just completed:** `AIX-UI-MASTER-001-GOV-001`, the governance index and state reconciliation (2026-11-30). **OWNER ACCEPTED / PUBLICATION PENDING**: independent review ACCEPT — READY FOR OWNER ACCEPTANCE DECISION; owner acceptance bound to `edebc649b0f877de0ac20a5627749cec831a1e30`; not pushed, not merged. Records:
-  - task record: [01-plan.md](../../03_implementation/tasks/AIX-UI-MASTER-001-GOV-001/01-plan.md), [02-implementation-report.md](../../03_implementation/tasks/AIX-UI-MASTER-001-GOV-001/02-implementation-report.md), [03-evidence.md](../../03_implementation/tasks/AIX-UI-MASTER-001-GOV-001/03-evidence.md), [04-review.md](../../03_implementation/tasks/AIX-UI-MASTER-001-GOV-001/04-review.md) (independent review, preserved), [06-acceptance.md](../../03_implementation/tasks/AIX-UI-MASTER-001-GOV-001/06-acceptance.md) (acceptance record), [task.json](../../03_implementation/tasks/AIX-UI-MASTER-001-GOV-001/task.json);
-  - operative instruction: [prompts/AIX-UI-MASTER-001-GOV-001.md](prompts/AIX-UI-MASTER-001-GOV-001.md) (owner-confirmed SHA-256; README §4).
-- **What GOV-001 did:** implemented GA-01, GA-02 and GA-03 (§0); reconciled the `CURRENT_STATE.md` statements on V2-SHELL-01, `CI-FIND-001` and this programme against the evidence; addressed K-4, F09 and R2-F01…R2-F05; verified F10 and R2-F06…R2-F08. Details: [FINDINGS_REGISTER.md](FINDINGS_REGISTER.md) §6–§8.
-- **DOC-001 status:** **ACCEPTED / MERGED.** Owner-accepted ("approve all", 30 Nov 2026, Asia/Kuching) within its bounded documentation-migration scope only, bound to `98f7bc5dbecf39fc0eb630675546424a148ac766`; published by PR #27 (merge `9ac9bd9`). It is not acceptance of Wave 00, of the programme architecture, of UXM-01…08, of any OD-UXM decision or of any regulatory interpretation.
-- **Next action:** **separately authorised publication of GOV-001** (push and pull request), hosted CI verification, then a separately authorised merge. See §11. *(Previously: independent review, then owner acceptance; both done.)*
-- **No other task is active.** C-03a and C-02 are **NOT_STARTED / NOT_AUTHORISED**. Wave 01 is not authorised. Application implementation under this programme is not authorised. Parallel development stays withdrawn.
+- **Just completed:** `AIX-UI-MASTER-001-C03A`, Licence Scope and Charter requirements discovery (2026-11-30). **REPORTED_COMPLETE within its source scope / REVIEW_REQUIRED / NOT_ACCEPTED.** Records:
+  - report: [planning/AIX-UI-MASTER-001_C03A_Licence_and_Charter_Discovery_Report.md](planning/AIX-UI-MASTER-001_C03A_Licence_and_Charter_Discovery_Report.md) (sections A–Z);
+  - registries: [registries/C03A_LICENCE_REQUIREMENTS_REGISTER.md](registries/C03A_LICENCE_REQUIREMENTS_REGISTER.md) (572 records, `C03A-LIC-0001…0572`) and [registries/C03A_CHARTER_REQUIREMENTS_REGISTER.md](registries/C03A_CHARTER_REQUIREMENTS_REGISTER.md) (197 records, `C03A-CHT-0001…0197`);
+  - task record: [01-plan.md](../../03_implementation/tasks/AIX-UI-MASTER-001-C03A/01-plan.md), [02-implementation-report.md](../../03_implementation/tasks/AIX-UI-MASTER-001-C03A/02-implementation-report.md), [03-evidence.md](../../03_implementation/tasks/AIX-UI-MASTER-001-C03A/03-evidence.md), [task.json](../../03_implementation/tasks/AIX-UI-MASTER-001-C03A/task.json);
+  - operative instruction: session-pasted, saved in the session scratchpad only (not under `prompts/`, which GA-04R excludes); owner-confirmed SHA-256 `f1884209c81efdd47de064b14836e0ef935c492e6f7961f5d2993641c97fa49d` (47,514 bytes, 1,663 lines, 45 sections). Byte fidelity to the original is UNVERIFIED. Provenance: `02-implementation-report.md`.
+- **What C-03a did:** read ARC-00 v1.6 and ARC-01 v1.6 in full; extracted every material requirement as atomic records, with script-verified quotations and line coverage; reassessed N-01…N-04 and the related Y and IR findings; recorded findings F01…F19; appended source notes to ten OD-UXM entries and proposed OD-UXM-24…26.
+- **DOC-001:** ACCEPTED / MERGED (PR #27, `9ac9bd9`). **GOV-001:** ACCEPTED / MERGED (PR #28, `2b582da`); GA-01…03 and K-4's closure effective on `main`.
+- **Next action:** an **independent fresh-context review of C-03a**, then owner acceptance, then separately authorised publication. See §11.
+- **No other task is active.** C-03b, C-02a/b and C-04…C-18 are **NOT_STARTED / NOT_AUTHORISED**. Wave 01 is not authorised. Application implementation under this programme is not authorised. Parallel development stays withdrawn.
 
 ## 3. Completed, accepted and unaccepted tasks
 
@@ -59,10 +64,11 @@ README §6 now gives the reading order. README links here, and §10 below leads 
 | Wave 00 first planning session | Completed as an **INCOMPLETE / NOT_ACCEPTED** report |
 | C-01 Baseline reconciliation | **REPORTED_COMPLETE / INDEPENDENT_VERIFICATION_PENDING / NOT_ACCEPTED** |
 | AIX-UI-MASTER-001-DOC-001 (including remediation round 1) | **ACCEPTED / MERGED** (owner, 30 Nov 2026) at `98f7bc5`, bounded documentation scope only. Review 1: REMEDIATE. Delta review: ACCEPT — READY FOR OWNER ACCEPTANCE DECISION. Published by PR #27 (merge `9ac9bd9`). |
-| AIX-UI-MASTER-001-GOV-001, governance index update (GA-01…03; K-4, F09, R2-F01…R2-F05; OD-UXM-20 index part) | **OWNER ACCEPTED / PUBLICATION PENDING** (owner, 30 Nov 2026) at `edebc64`. Independent review: ACCEPT. Not pushed, not merged; GA-01…03 effective on `main` only after merge |
+| AIX-UI-MASTER-001-GOV-001, governance index update (GA-01…03; K-4, F09, R2-F01…R2-F05; OD-UXM-20 index part) | **ACCEPTED / MERGED** (owner, 30 Nov 2026) at `edebc64`; merged by PR #28 (`2b582da`). GA-01…03 effective on `main`. *(Previously: "OWNER ACCEPTED / PUBLICATION PENDING".)* |
+| AIX-UI-MASTER-001-C03A, Licence Scope and Charter requirements discovery | **REPORTED_COMPLETE within its source scope / REVIEW_REQUIRED / NOT_ACCEPTED**; one local commit on `docs/AIX-UI-MASTER-001-C03A`; not pushed, not merged |
 | Wave 00 overall | **IN_PROGRESS / NOT_ACCEPTED** |
 | AIX-UI-MASTER-001 programme and architecture | **NOT_ACCEPTED** |
-| Accepted programme tasks | `AIX-UI-MASTER-001-DOC-001` (documentation checkpoint; merged) and `AIX-UI-MASTER-001-GOV-001` (governance index update; publication pending) |
+| Accepted programme tasks | `AIX-UI-MASTER-001-DOC-001` (documentation checkpoint; merged) and `AIX-UI-MASTER-001-GOV-001` (governance index update; merged) |
 | Pre-programme foundation | `V2-SHELL-01` ACCEPTED (provisional visual), merged via PR #26 |
 
 ## 4. Current findings
@@ -75,6 +81,12 @@ README §6 now gives the reading order. README links here, and §10 below leads 
 
   `CI-FIND-001` is CLOSED in the register, canonical since PR #25 merged its closure commit (`5270e8d`) as `df18bb2`. GOV-001 reconciled `CURRENT_STATE.md`, which had still called it a prepared closure. `OPEN_FINDINGS.md` is unchanged (FINDINGS_REGISTER §8, GOV-001-F02).
 - **Programme planning findings:** Y-1…Y-18 (1 RESOLVED, 2 PARTIALLY_RESOLVED, 15 CONFIRMED); N-01…N-15; IR-01…IR-10 (all VALID; IR-07 PARTIALLY_REMEDIATED).
+- **C-03a reassessment (2026-11-30; not independently reviewed; [FINDINGS_REGISTER.md](FINDINGS_REGISTER.md) §10–§11):**
+  - **N-01** (Doc 00 §12.3 vs the synthetic design) **VERIFIED**; §12.3 item 13 adds open point F08.
+  - **N-03** (D-3) **VERIFIED**: v1.6 carve-outs exist; no closure record.
+  - **N-02** and **N-04** PARTIALLY_VERIFIED.
+  - **IR-01** PARTIALLY_REMEDIATED (the ARC-00/ARC-01 portion; not closed).
+  - New findings **`AIX-UI-MASTER-001-C03A-F01…F19`** (0 BLOCKER, 0 HIGH; MEDIUM: F01 provider named in the Charter, F02 "in MVP" qualifier on permanent prohibitions, F08 depth-execution environment scope, F12 unnamed approval authorities).
   - The highest-impact ones: **Y-1** (17 roles lack permission rows), **Y-4 / Y-14** (external demonstration blocked), **Y-9** (DEC-015 not accepted), **Y-10** (ACC-01 / AST-01 not accepted), **Y-11** (no Travel Rule implementation; VASP directory has no owner), **Y-12** (35 undefined policy values), **N-01** (Doc 00 §12.3 frontend rules vs the planned simulation).
 - **Review 1 findings K-1…K-10:** K-1…K-3 and K-5…K-10 **CLOSED** by the delta review on reproduced evidence at `98f7bc5`, with the owner's acceptance. K-4 is **CLOSED** by owner disposition at GOV-001 acceptance (effective on `main` only upon merge).
 - **Current carry-forward findings** (owner-approved; full register in [06-acceptance.md](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/06-acceptance.md) §8):
@@ -107,7 +119,10 @@ README §6 now gives the reading order. README links here, and §10 below leads 
 
 ## 5. Open owner decisions
 
-23 programme decisions: **1 resolved by repository evidence (OD-UXM-01; owner approval authority, no owner approval recorded), 22 OPEN (OD-UXM-02…23), 0 approved.** Unchanged by DOC-001 acceptance, by GOV-001 and by its acceptance.
+**26 programme decisions** (C-03a, 2026-11-30): **1 resolved by repository evidence (OD-UXM-01; owner approval authority, no owner approval recorded), 25 OPEN (OD-UXM-02…26), 0 approved.**
+- No existing status changed. C-03a appended source notes to OD-UXM-02, -03, -04, -08, -10, -11, -12, -13, -18, -19, -21, -22 and -23.
+- C-03a added **OD-UXM-24** (whether Charter delivery gates apply to frontend-only synthetic implementation), **OD-UXM-25** (functional approval authorities for programme deliverables) and **OD-UXM-26** (a controlled joint ARC-00/ARC-01 wording revision for the C-03a conflicts).
+- *(Previously: "23 programme decisions … 22 OPEN"; unchanged by DOC-001 and GOV-001.)*
 - **OD-UXM-20** (post-merge governance reconciliation of V2-SHELL-01) stays **OPEN**. GOV-001 reconciled only the `CURRENT_STATE.md` index statements (GA-03). `DOCUMENT_REGISTER.md`, `MODULE_STATUS.md`, `docs/04_ui/README.md` and the tasks README carry no V2-SHELL-01 reconciliation, and the substantive decision is not made.
 - C-01 recommends early decisions on **OD-UXM-02, -05, -07, -08, -09 and -18**. OD-UXM-02 needs compliance input; OD-UXM-18 needs architecture review.
 - OD-UXM-05 blocks C-11; OD-UXM-18 blocks finalising C-13 and C-15.
@@ -140,7 +155,7 @@ Doc 00 v1.6 §23 lists 20 open regulatory questions, plus R-MODEL-C as a standin
 - R3-Q2b / R3-Q3: Spot ladder and order types;
 - R4-Q1…Q7: RWA.
 
-The Labuan FSA Travel Rule Guidelines (15 Dec 2023) were located but not read (Wave 00 R-01). The Travel Rule threshold is undefined (System Rules §30 item 3).
+The Labuan FSA Travel Rule Guidelines (15 Dec 2023) were located but not read (Wave 00 R-01). The Travel Rule threshold is undefined (System Rules §30 item 3). **C-03a confirmed from source** that the count is 20 plus R-MODEL-C (records LIC-0550…0563). Doc 00 §26 says these questions may be closed **only** by external regulatory or legal confirmation recorded in `DECISION_LOG.md` (LIC-0571). Doc 00 cites ten LFSA regulatory areas (LIC-0055), of which only three are recorded as verified, by STR-02 (LIC-0058). C-02a must read them.
 
 ## 7. Current dependencies
 
@@ -175,7 +190,8 @@ See [PROGRAMME_STATUS.md](PROGRAMME_STATUS.md) §3. In short:
 - journey specification: 0 of 77;
 - workflow transitions: UNKNOWN;
 - research: 0 of about 40 benchmarks read at primary-page level;
-- §64A.F items: 40 allocated (provisionally approved), 0 with applicability determined.
+- §64A.F items: 40 allocated (provisionally approved), 0 with applicability determined. C-03a recorded only the source-level anchors in Doc 00 and the Charter, with all meanings preserved (RV-05; report §R).
+- **Masters read in full for requirements: 2 of 12** (Doc 00 v1.6: 572 atomic records; Charter v1.6: 197; C-03a). Masters 02–11 are not yet extracted (C-03b…f).
 
 ## 10. Relevant document paths
 
@@ -195,6 +211,9 @@ See [PROGRAMME_STATUS.md](PROGRAMME_STATUS.md) §3. In short:
 | DOC-001 task record | [`02-implementation-report.md`](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/02-implementation-report.md) · [`03-evidence.md`](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/03-evidence.md) · [`04-review.md`](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/04-review.md) · [`04-review-r2.md`](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/04-review-r2.md) · [`05-remediation.md`](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/05-remediation.md) · [`06-acceptance.md`](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/06-acceptance.md) · [`task.json`](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/task.json) |
 | GOV-001 task instruction (as received; GA-11) | [`docs/04_ui/ux-master/prompts/AIX-UI-MASTER-001-GOV-001.md`](prompts/AIX-UI-MASTER-001-GOV-001.md) |
 | GOV-001 task record | [`01-plan.md`](../../03_implementation/tasks/AIX-UI-MASTER-001-GOV-001/01-plan.md) · [`02-implementation-report.md`](../../03_implementation/tasks/AIX-UI-MASTER-001-GOV-001/02-implementation-report.md) · [`03-evidence.md`](../../03_implementation/tasks/AIX-UI-MASTER-001-GOV-001/03-evidence.md) · [`04-review.md`](../../03_implementation/tasks/AIX-UI-MASTER-001-GOV-001/04-review.md) · [`06-acceptance.md`](../../03_implementation/tasks/AIX-UI-MASTER-001-GOV-001/06-acceptance.md) · [`task.json`](../../03_implementation/tasks/AIX-UI-MASTER-001-GOV-001/task.json) |
+| C-03a report | [`planning/AIX-UI-MASTER-001_C03A_Licence_and_Charter_Discovery_Report.md`](planning/AIX-UI-MASTER-001_C03A_Licence_and_Charter_Discovery_Report.md) |
+| C-03a registries | [`registries/C03A_LICENCE_REQUIREMENTS_REGISTER.md`](registries/C03A_LICENCE_REQUIREMENTS_REGISTER.md) · [`registries/C03A_CHARTER_REQUIREMENTS_REGISTER.md`](registries/C03A_CHARTER_REQUIREMENTS_REGISTER.md) |
+| C-03a task record | [`01-plan.md`](../../03_implementation/tasks/AIX-UI-MASTER-001-C03A/01-plan.md) · [`02-implementation-report.md`](../../03_implementation/tasks/AIX-UI-MASTER-001-C03A/02-implementation-report.md) · [`03-evidence.md`](../../03_implementation/tasks/AIX-UI-MASTER-001-C03A/03-evidence.md) · [`task.json`](../../03_implementation/tasks/AIX-UI-MASTER-001-C03A/task.json) |
 
 **Recommended reading order for a fresh session:**
 1. root `CLAUDE.md`;
@@ -205,27 +224,33 @@ See [PROGRAMME_STATUS.md](PROGRAMME_STATUS.md) §3. In short:
 6. [CONTINUATION_ROADMAP.md](CONTINUATION_ROADMAP.md);
 7. [OWNER_DECISION_REGISTER.md](OWNER_DECISION_REGISTER.md);
 8. [FINDINGS_REGISTER.md](FINDINGS_REGISTER.md);
-9. the latest task records: GOV-001, then DOC-001 (table above);
-10. the C-01 report;
-11. the mandate sections the task needs.
+9. the latest task records: C-03a, then GOV-001, then DOC-001 (table above);
+10. the C-03a report and the registry sections the task needs (do not load the registries whole: the ARC-00 register is about 1.7 MB);
+11. the C-01 report;
+12. the mandate sections the task needs.
 
 ## 11. Recommended next task
 
-*Completed since the previous handover:* DOC-001 publication (PR #27, merge `9ac9bd9`); the governance index update GOV-001 (implemented at `edebc64`); its independent review (ACCEPT, [04-review.md](../../03_implementation/tasks/AIX-UI-MASTER-001-GOV-001/04-review.md)); and its owner acceptance (30 Nov 2026, [06-acceptance.md](../../03_implementation/tasks/AIX-UI-MASTER-001-GOV-001/06-acceptance.md)).
+*Completed since the previous handover:* GOV-001 publication and merge (PR #28, `2b582da`; owner-relayed CI `46385499249`); **C-03a** (one local commit on `docs/AIX-UI-MASTER-001-C03A`).
 
-1. **Separately authorised publication of GOV-001** (push `docs/AIX-UI-MASTER-001-GOV-001` and open a pull request), then hosted CI verification.
-2. **Separately authorised merge.** The entry points, and K-4's closure, become effective on protected `main` only on merge.
-3. **Then C-03a**, the next intended programme discovery task: Doc 00 v1.6 and Charter v1.6 read in full, with requirements and rules extraction. It starts only on a separate owner instruction that names:
-   - the task ID, a branch `docs/AIX-UI-MASTER-001-<TASK>` created from verified `main`, and the exact output files (GA-04R clause 2);
-   - its model: **Sonnet, High effort if available** (owner selection, GA-08);
-   - the README and HANDOVER paths (§0);
-   - a durable provenance record and a SHA-256 established at handoff (GA-11).
+1. **Independent fresh-context review of C-03a** (separate session, declared model and effort). Recommended scope (report §Z):
+   - reconstruct the source denominators;
+   - sample-verify quotations, attributes and readiness profiles in both registries;
+   - verify report §N (N-01), §O (N-02…N-04) and §T (F01…F19) against the masters;
+   - check the list-grouping choices (report §F);
+   - confirm that no requirement exceeds its source and that no value is invented.
+2. **Owner acceptance decision** on C-03a, with dispositions of F01…F19 and OD-UXM-24…26 as the owner chooses.
+3. **Separately authorised publication** (push and PR), hosted CI, then a separately authorised merge.
+4. **Then C-03b (SRS v1.3 requirements extraction)**, only on a separate owner instruction that names:
+   - the task ID, a branch created from verified `main` and the exact output files (GA-04R clause 2);
+   - the model;
+   - a handoff SHA-256 (GA-11).
 
-   C-03a remains **NOT_STARTED / NOT_AUTHORISED** until then.
+   C-03b should reuse the C-03a register format and cross-reference `C03A-LIC-…` / `C03A-CHT-…` records rather than duplicate them. C-03b remains **NOT_STARTED / NOT_AUTHORISED**.
 
 **Not next:**
-- C-02 (its binding part is better done after C-03 identifies the cited provisions);
-- any Wave 01 work;
+- C-02a (still best after C-03 identifies the cited provisions; C-03a has listed the ten LFSA areas and the paragraphs Doc 00 cites);
+- any Wave 01 work (see OD-UXM-24);
 - activating parallel development.
 
 ## 12. Required model and effort (corrected by DOC-001-R1, review K-3)
@@ -255,6 +280,7 @@ STATE-004 "Guardrails" also says: "No code during architecture/security reviews 
 | GOV-001 acceptance recording (2026-11-30) | Sonnet 5.5; effort UNVERIFIED (High requested). Ran in the same session as the independent review, with explicit owner permission, as a mechanical recording checkpoint; it is **not** a further independent review. | No exception claimed. |
 | GOV-001 (2026-11-30) | Requested "Sonnet, subject to STATE-004"; run on Sonnet 5.5 (`claude-sonnet-5-5`); effort UNVERIFIED (High requested). Documentation and index editing (STATE-004 "doc editing", INFERRED). **The session was not fresh:** the instruction asked for a fresh session, and the owner explicitly authorised continuation in the session that had verified the instruction's checksum (GOV-001-F03). | No exception claimed. |
 | GA-08 | Model for governance-record and planning tasks. | **Decided (owner, 30 Nov 2026): STATE-004 retained without amendment; no permanent model-use exception;** a governance-compliant model selection for each task. |
+| C-03a (2026-11-30) | Run on Sonnet 5.5 (`claude-sonnet-5-5`), the owner's per-task selection; effort UNVERIFIED (High requested); new conversation; serial; no sub-agents. Doc 00 §18 ("Do not use Claude Sonnet yet") and Charter §28 give model guidance that differs from STATE-004; C-03a recorded this as stale or differing guidance (finding F11), not as governing rules. | Per-task ruling; no exception claimed; OD-UXM-23 OPEN |
 | OD-UXM-23 | Model and effort for later tasks. C-01 recommended C-tasks on Opus "per STATE-004"; STATE-004's text does not support that as written (register entry note). | **OPEN** (the C-03a selection does not resolve it) |
 
 **C-03a model — selected by the owner (30 Nov 2026; [06-acceptance.md](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/06-acceptance.md) §5): Sonnet, with High effort if available.** C-03a is a requirements-extraction and documentation-planning task. The selection should be repeated in the C-03a instruction. Background, as recorded before the selection:
@@ -274,10 +300,12 @@ STATE-004 "Guardrails" also says: "No code during architecture/security reviews 
 | Explicit owner authorisation | Push, PR or merge of `docs/AIX-UI-MASTER-001-DOC-001` | **Met**: PR #27 merged as `9ac9bd9` (2026-11-30; merge commit VERIFIED from Git; owner merge authorisation owner-relayed) |
 | Independent fresh-context review of GOV-001 | Owner acceptance of GOV-001; closure of K-4, F09, R2-F01…R2-F05 | **Met**: ACCEPT — READY FOR OWNER ACCEPTANCE DECISION ([04-review.md](../../03_implementation/tasks/AIX-UI-MASTER-001-GOV-001/04-review.md)) |
 | Owner acceptance of GOV-001 | Publication of GOV-001 | **Met**: OWNER ACCEPTED 30 Nov 2026 at `edebc64` ([06-acceptance.md](../../03_implementation/tasks/AIX-UI-MASTER-001-GOV-001/06-acceptance.md)) |
-| Explicit owner publication authorisation, hosted CI, then explicit merge authorisation | GA-01…03 entry points (and K-4's closure) effective on protected `main` | **Outstanding** |
+| Explicit owner publication authorisation, hosted CI, then explicit merge authorisation | GA-01…03 entry points (and K-4's closure) effective on protected `main` | **Met**: PR #28 merged as `2b582da` (VERIFIED from Git; CI and authorisation owner-relayed) |
 | GA-04R in `06-acceptance.md`, or a governance-amendment task | Any C-03a repository write | **Met**: GA-04R owner-approved (06-acceptance §6) |
 | Explicit owner model selection for C-03a (§12) | Starting C-03a | **Met**: Sonnet, High effort if available |
-| Separate owner instruction naming the task ID, a branch from verified `main`, the exact output files, the README and HANDOVER paths, and a handoff SHA-256 (GA-04R, GA-11) | Starting C-03a | **Outstanding** |
+| Separate owner instruction naming the task ID, a branch from verified `main`, the exact output files, the README and HANDOVER paths, and a handoff SHA-256 (GA-04R, GA-11) | Starting C-03a | **Met**: owner instruction confirmed in-session (SHA-256 `f1884209…7fa49d`) |
+| Independent fresh-context review of C-03a | Owner acceptance of C-03a | **Outstanding** |
+| Owner acceptance of C-03a; then explicit publication and merge authorisations | Treating C-03a registries as the programme's accepted requirement baseline for Doc 00 / Charter; starting C-03b | **Outstanding** |
 | Independent verification of C-01 (OD-UXM-17) | Acceptance of C-01 conclusions | Outstanding |
 | C-02a…C-18, owner review, decisions, canonical documentation, independent architecture and coverage review, remediation, owner acceptance (master §62) | Any claim that Wave 00 or AIX-UI-MASTER-001 is complete or accepted; any Wave 01 implementation | Outstanding |
 
@@ -334,11 +362,12 @@ It may not write anything excluded by clause 3. It may not touch application cod
 
 None of these is decided, except the baseline retention noted under item 2, which the owner directed at GOV-001 acceptance. Recording them here approves nothing.
 
-*Done since the previous handover:* item 1, publication of DOC-001 (PR #27); item 2, the governance index update (GOV-001 implemented, independently reviewed and owner-accepted 30 Nov 2026).
+*Done since the previous handover:* GOV-001 publication and merge (PR #28, `2b582da`); the C-03a instruction (item 3 below) was given and executed.
 
-1. **GOV-001 publication:** push and PR, hosted CI verification, then merge (each separately authorised).
+1. **C-03a:** independent review, owner acceptance (including dispositions of `AIX-UI-MASTER-001-C03A-F01…F19`), publication and merge, each separately authorised. *(Previously item 1: "GOV-001 publication", now done.)*
+1a. **New C-03a decisions:** OD-UXM-24 (Charter delivery gates vs frontend-only synthetic implementation; needed before any Wave 01 authorisation), OD-UXM-25 (functional approval authorities) and OD-UXM-26 (a controlled joint Doc 00 / Charter wording revision for F01…F06, F09, F10 and recording D-3 closure).
 2. **Remaining V2-SHELL-01 index reconciliation (OD-UXM-20; `AIX-UI-MASTER-001-GOV-001-F05`, RV-09):** whether `DOCUMENT_REGISTER.md`, `MODULE_STATUS.md`, `docs/04_ui/README.md` and the tasks README should record V2-SHELL-01, distinguishing Git-verified history, hosted-CI evidence and owner-authorisation evidence. **Baseline:** the owner directed retention of `baseline_commit` `f35ae84` until a separately authorised re-verification of the whole of `CURRENT_STATE.md` (GOV-001-F06). These are not prerequisites to C-03a unless a material dependency is established.
-3. **C-03a instruction:** task ID, branch from verified `main`, exact output files, README and HANDOVER paths, handoff SHA-256 (GA-04R, GA-11). Model: Sonnet, High effort if available (already selected).
+3. **C-03a instruction:** *done* (given and confirmed 2026-11-30). **Next: a C-03b instruction**, after C-03a acceptance and publication (task ID, branch from verified `main`, exact output files, handoff SHA-256, model).
 4. **GA-06** (deferred), **GA-07** tasks-README amendment and any further roadmap corrections. R2-F01, R2-F02 and R2-F03 are CLOSED (GOV-001 acceptance); RV-05 (imports and exports, business days, contractual fees, interrupted sessions) is residual coverage work for verification before C-07/C-08 and in C-17.
 5. **Programme decisions:** OD-UXM-02…23 (22 OPEN). C-01 recommends early decisions on 02, 05, 07, 08, 09 and 18. Also OD-UXM-17 (the independent reviewer for C-01).
 

@@ -10,7 +10,7 @@ owner: Unassigned
 effective_date: N/A
 last_reviewed: 2026-11-30
 supersedes: none
-baseline_commit: 9ac9bd9
+baseline_commit: 2b582da
 ---
 
 # AIX-UI-MASTER-001 — Wave 00 Continuation Roadmap and Delivery Waves
@@ -320,3 +320,44 @@ Model selection for implementation waves follows `STATE-004` unless the owner de
 - §57 also says "Identify existing documents that may eventually require an approved update". **C-18 owns this inventory** (§5; R2-F04). It identifies candidates only and amends no document.
 - §57's machine-readable supporting artefacts follow their producing tasks: the traceability matrix from C-17, scenario and acceptance-test matrices from C-16, and the other registries from C-04…C-15.
 - With this mapping, every UXM deliverable has a proposed primary task.
+
+## 11. C-03a completion record and continuation notes (appended by `AIX-UI-MASTER-001-C03A`, 2026-11-30)
+
+**Status:** C-03a (sub-slice **a** of C-03: Doc 00 v1.6 and Charter v1.6) is **REPORTED_COMPLETE within its source scope / REVIEW_REQUIRED / NOT_ACCEPTED**. Outputs:
+- [report](planning/AIX-UI-MASTER-001_C03A_Licence_and_Charter_Discovery_Report.md);
+- [Licence register](registries/C03A_LICENCE_REQUIREMENTS_REGISTER.md) (572 records);
+- [Charter register](registries/C03A_CHARTER_REQUIREMENTS_REGISTER.md) (197 records);
+- task record `docs/03_implementation/tasks/AIX-UI-MASTER-001-C03A/`.
+
+**Superseded markers above, not rewritten (append-only):**
+- §6 order 1b "GOV-001 … IMPLEMENTED / REVIEW_REQUIRED" is superseded: GOV-001 is **ACCEPTED / MERGED** (PR #28, `2b582da`).
+- §2 row C-03 and §7 ("C-03a … NOT_STARTED / NOT_AUTHORISED"; "Do not start C-03a from this file") are superseded for sub-slice a only. C-03a was started under its own owner instruction and is reported complete. Sub-slices **b–f remain PROPOSED — not started**.
+
+**Slice allocation recorded by C-03a.** §7 noted that the allocation was "not stated in source". It was resolved by the C-03a instruction, not by this file:
+- **Prohibition and exclusion register:** produced for Doc 00 and the Charter (report §L, P1–P40). The Module Index §17, Role Matrix §22/§27 and WF-29 parts remain for C-03f, C-03e and C-03d.
+- **Frontend-rule register:** produced for Doc 00 §11.1–§11.3 and §12.3, plus other frontend-relevant rules (report §M).
+- **DECISION_LOG reading:** DEC-010…014 statuses and limits were verified for C-03a's purposes (report §D). A full DEC-001…014 extraction is not done; it is proposed for C-03b or C-03c, owner to decide.
+
+**Inputs handed to later tasks** (report §W lists per-task record counts):
+- **C-02a:** the ten LFSA regulatory areas Doc 00 cites (`C03A-LIC-0055`). Only three are recorded as verified by STR-02 (`C03A-LIC-0058`). Doc 00 cites LFSA-MB-2024 ¶1.1, fn 1 to ¶1.2, ¶7.5, ¶9.2, ¶9.3, ¶9.5 and ¶9.7(i), and LFSA-DMB-2025 ¶2.1, ¶5.2, ¶5.5, ¶5.9, ¶5.12, ¶6.4(i) and ¶6.4(ii) (effective 1 Jan 2027). Also the Travel Rule and AML/CFT/CPF/TFS guidelines, outsourcing notification (`C03A-CHT-0149`) and the 20 open questions plus R-MODEL-C.
+- **C-03b (SRS):** Charter §9 SRS preconditions (custody, banking partner, account model, DvP, FX; `C03A-CHT-0043…0075`). Check whether SRS v1.3 respects them (UNVERIFIED).
+- **C-03c (System Rules):** §30 undefined values against Doc 00 §16 `to_be_defined` (`C03A-LIC-0507`).
+- **C-03d (Workflow Map):** compare WF-11, WF-17 and WF-30…35 with the Doc 00 flows; Model A vs the stale Charter §14 flow (F06).
+- **C-03e (Role Matrix):** §27 (N-02, F13); Charter user groups and negative permissions (`C03A-CHT-0091…0098`).
+- **C-05/C-08:** reconcile the Doc 00 balance states (pending/available/frozen) with the Charter posting states (pending/held/cleared/settled/failed/reversed/disputed).
+- **C-08:** the calculations in report §Q; no value invented.
+- **C-13/C-15:** report §N (N-01) and F08.
+
+**C-03a findings and decisions:**
+- `AIX-UI-MASTER-001-C03A-F01…F19` ([FINDINGS_REGISTER.md](FINDINGS_REGISTER.md) §10);
+- OD-UXM-24…26 ([OWNER_DECISION_REGISTER.md](OWNER_DECISION_REGISTER.md) §8). **OD-UXM-24 is a precondition for any Wave 01 authorisation (PROPOSED).**
+
+**Dependencies unchanged.** The approved dependency union (§4.1) and the §6 serial order are unchanged. No task is reordered.
+
+**Next:** **C-03b (SRS)** is the next intended discovery task. It starts only after:
+1. an independent fresh-context review of C-03a;
+2. owner acceptance;
+3. separately authorised publication;
+4. a separate C-03b owner instruction (task ID, branch from verified `main`, exact output files, handoff SHA-256, model).
+
+**Do not start C-03b from this file.**

@@ -10,7 +10,7 @@ owner: Unassigned
 effective_date: N/A
 last_reviewed: 2026-11-30
 supersedes: none
-baseline_commit: 9ac9bd9
+baseline_commit: 2b582da
 ---
 
 # AIX-UI-MASTER-001 — Programme Findings Register
@@ -188,3 +188,63 @@ Raised by the independent review of `edebc64`; severities are the reviewer's. No
 | RV-07 | INFO | GOV-001 REVIEW_REQUIRED markers would go stale | **Corrected** in the authorised files: owner accepted; publication and merge pending; not yet effective on protected `main`. Wave 00 and programme architecture statuses unchanged. |
 | RV-08 | INFO | PROPOSED_GOVERNANCE_AMENDMENTS metadata said "(none applied)" | **Corrected**: front matter and Part 3 record GA-01…03 implementation accepted, effective on `main` only after merge; historical proposals preserved. |
 | RV-09 | INFO | No repository record of the PR #26 publication authorisation or hosted CI | **CARRY FORWARD** under OD-UXM-20. V2-SHELL-01 acceptance records are not rewritten. Future reconciliation distinguishes Git-verified history, hosted-CI evidence and owner-authorisation evidence. |
+
+## 10. Findings raised by C-03a (`AIX-UI-MASTER-001-C03A-F01…F19`)
+
+Raised by task `AIX-UI-MASTER-001-C03A` (Licence Scope and Charter requirements discovery, 2026-11-30). Severities are planner-proposed. None is an `OPEN_FINDINGS.md` row; promotion is a human decision. All are **OPEN** pending independent review and owner disposition. Full analysis, options and authorities: [C-03a report](planning/AIX-UI-MASTER-001_C03A_Licence_and_Charter_Discovery_Report.md) §T. Record IDs refer to the [Licence](registries/C03A_LICENCE_REQUIREMENTS_REGISTER.md) and [Charter](registries/C03A_CHARTER_REQUIREMENTS_REGISTER.md) registries.
+
+| ID | Sev. (proposed) | Finding (short) | Evidence | Blocks | Proposed handling / owner |
+|---|---|---|---|---|---|
+| C03A-F01 | MEDIUM | Charter names a liquidity provider ("Binance") in §13, §20.1, §21 item 5 and §23. Doc 00 §7, §7.5 and §7A say no provider is named, approved or assumed | CHT-0121, 0147, 0151, 0165 vs LIC-0117, 0158, 0166 | Copy; venue screens | Apply Doc 00 for planning; OD-UXM-26 |
+| C03A-F02 | MEDIUM | Charter §21 item 9 and §22 item 5 qualify internal-matching and client-to-client matching prohibitions with "in MVP". They are permanent in every environment (Doc 00 §7.7, §1.D.4; Charter §6.3, §10.2A) | CHT-0153, 0157 vs LIC-0035, 0162; CHT-0033, 0083 | Misreading risk | Apply the permanent prohibition; OD-UXM-26 |
+| C03A-F03 | LOW | Charter §22 items 6 and 8 state MYR pairs and algorithmic stablecoins as "disabled" without the "where currently prohibited" qualifier that Doc 00 §8.1/§20.6 and Charter §6.5/§10.2B carry | CHT-0158 vs LIC-0184, 0187, 0529 | Registry wording | Use Doc 00 wording exactly; OD-UXM-26 |
+| C03A-F04 | LOW | Charter §22 item 10 "Self-custody wallet is disabled unless separately approved" vs Doc 00 §20.6 NO BUILD with no path | CHT-0160 vs LIC-0192, 0529, 0107 | None | Treat as product-scope prohibition; OD-UXM-26 |
+| C03A-F05 | LOW | Charter §10.2C classes "Executable price target request" under production-gated, build authorised; Doc 00 §9.2 classes it as STANDING / PROHIBITED_PERMANENT. An alert-only PTR is permitted (Doc 00 §10.6 item 18) | CHT-0087 vs LIC-0224, 0191, 0324 | Planning | Treat executable PTR as standing; OD-UXM-26 |
+| C03A-F06 | LOW | Charter §6.1 item 3 and §14 keep the v1.3 quote-and-confirm Spot flow without a "superseded" note; Doc 00 §7.3, §10.1 item 6 and §15 make Model A normative | CHT-0030, 0122 vs LIC-0129, 0253, 0314 | C-05, C-12 | Follow Model A; OD-UXM-26 |
+| C03A-F07 | INFO | Doc 00 §1.E permits non-mock DEMO execution "unless the applicable environment design explicitly permits otherwise"; Charter §26.1 is mock/synthetic/non-live only | LIC-0043 vs CHT-0171 | None | Apply the stricter reading |
+| C03A-F08 | MEDIUM | Environment scope of "disabled" depth execution: Doc 00 §7.2, §7.4, §10.6 and §12.3 item 13 say non-clickable; Doc 00 §20.1 and Charter §10.2C say BUILD behind a product gate / AVAILABLE in non-production | LIC-0128, 0135, 0321, 0438 vs LIC-0517, CHT-0086 | C-13; synthetic UI | Non-clickable in all programme UI until interpreted; appended to OD-UXM-18 |
+| C03A-F09 | LOW | Doc 00 §8 lead-in "must not be developed or activated unless separately approved by management and regulator" reads as an approval path, which the standing and product-scope classes do not have | LIC-0172 vs LIC-0107, 0162 | None | Standing classes govern; OD-UXM-26 |
+| C03A-F10 | LOW | Source of funds: Doc 00 §10.2 item 9 "where required" vs §16 `source_of_funds_required = true` (Charter §8 rule 4) | LIC-0265 vs LIC-0506; CHT-0042 | C-07 | C-07 records both; owner/compliance clarify |
+| C03A-F11 | INFO | Stale references: Doc 00 §17 "Charter v1.5"; §25.1 v1.5-era targets; §18 "Do not use Claude Sonnet yet"; Charter §16.2 milestone statuses; Charter §28 model roles vs STATE-004; DEC-013 clause 3 "thirteen" activation conditions (Doc 00 v1.6 §21 lists 14) | LIC-0509, 0565, 0511; CHT-0136, 0185, 0186 | None | C-18 inventory (R2-F04); OD-UXM-23 |
+| C03A-F12 | MEDIUM | Charter approval authorities unnamed or outstanding: governance roles "To be named" (incl. Product Owner "user journey approval"); RACI not located; six §16.4 sign-offs outstanding; §16.5 "formal approval" authority not named; MLRO review of AI-generated licence-gate/Travel Rule logic | CHT-0134, 0138, 0140, 0141, 0188; LIC-0234 | Acceptance of C-12/C-15 outputs | OD-UXM-25 |
+| C03A-F13 | INFO | Role Matrix §27 lead-in "must not exist in MVP" vs rule 1 "must not exist in any environment" (supporting evidence for N-02) | Role Matrix v1.3 L1112, L1171 | Exchange permissions | C-03e; OD-UXM-19 |
+| C03A-F14 | INFO | Charter §15.0 item 3 places session handovers in `00_project_state/`; the programme handover lives in `docs/04_ui/ux-master/HANDOVER.md` under GA-04R | CHT-0125 | None | Record; C-18 |
+| C03A-F15 | INFO | Records written before PR #28 still say GOV-001 publication is pending (`CURRENT_STATE.md` §8; DOCUMENT_REGISTER §4c, UI README and programme README markers). C-03a is not authorised to edit them | `CURRENT_STATE.md` L99 | None | Next authorised governance checkpoint |
+| C03A-F16 | INFO | `feature_public_market_pair_listing` appears only in the Doc 00 §9.2 value list (L1006), not in its class table (L993–999) | ARC-00 L993–1025 | None | C-06 |
+| C03A-F17 | INFO | Charter §12A.6 lists SUR-01 both as extending into the Exchange domain and as an MB-domain module barred from calling EXO-01 | CHT-0117, 0119 | None | C-06 boundary detail |
+| C03A-F18 | LOW | Charter §20.3 "confirm whether LFSA notification or approval is required" vs §29 `outsourcing_cloud_regulatory_notification = required` | CHT-0149 vs CHT-0192 | None | C-02a |
+| C03A-F19 | LOW | Whether Charter §15.3 (no coding before a reviewed blueprint), §16.2 (budget/timeline before implementation), §16.3 (RACI) and §28.5 (MLRO review) apply to frontend-only synthetic implementation waves is NOT_STATED_IN_SOURCE | CHT-0133, 0135, 0138, 0188; LIC-0510 | Wave 01 authorisation | OD-UXM-24 |
+
+**Counts (19):** 0 BLOCKER; 0 HIGH; 4 MEDIUM (F01, F02, F08, F12); 8 LOW (F03, F04, F05, F06, F09, F10, F18, F19); 7 INFO (F07, F11, F13, F14, F15, F16, F17).
+
+## 11. Prior findings reassessed by C-03a (2026-11-30; not independently reviewed)
+
+Earlier rows in §2–§4 keep their C-01 status text. This section adds the C-03a assessment; it changes no earlier row. Details: [C-03a report](planning/AIX-UI-MASTER-001_C03A_Licence_and_Charter_Discovery_Report.md) §U.
+
+| Finding | C-03a assessment | Basis (records) | Remaining gap / owner |
+|---|---|---|---|
+| N-01 | **VERIFIED** (literal conflict: §12.3 items 1, 9, 14; item 13 open, F08) | LIC-0426, 0434, 0439, 0438, 0517 | Interpretation; OD-UXM-18 |
+| N-02 | **PARTIALLY_VERIFIED** (literal tension exists inside the Role Matrix; Doc 00 gives an MB-boundary meaning to the equivalent flags and identifiers only) | LIC-0223, 0240, 0241, 0541 | C-03e, C-04; OD-UXM-19 |
+| N-03 | **VERIFIED** (v1.6 carve-outs present; D-3 closure "left to the owner's own decision record"; none exists) | LIC-0177…0179, 0184, 0187, 0403, 0404 | Owner record; OD-UXM-21, OD-UXM-26 |
+| N-04 | **PARTIALLY_VERIFIED** (v1.6 adds express independent-ownership wording; D-1 open) | LIC-0019…0024; CHT-0008, 0009 | D-1; OD-UXM-22 |
+| N-06 | Consistent: Doc 00 §21A rule 3 uses "Exchange Trader" illustratively | LIC-0541 | C-03e |
+| N-09 | **VERIFIED** | LIC-0547 | — |
+| N-10 | **VERIFIED and extended** (Charter §28 and Doc 00 §18 give differing model guidance; F11) | CHT-0185, 0186; LIC-0511 | OD-UXM-23 |
+| N-15 | **VERIFIED** | LIC-0008, 0053 | — |
+| Y-4 | **VERIFIED** | LIC-0053, 0562; CHT-0177 | C-02a, C-15 |
+| Y-5 | **VERIFIED** | LIC-0553 | C-02a |
+| Y-6 | **PARTIALLY_VERIFIED** (Doc 00 qualifiers verified; Module Index not read) | LIC-0184, 0187 | C-03f/C-06 |
+| Y-9 | **VERIFIED** (Charter §9 blocking dependency) | CHT-0043…0075 | DEC-015 Round-4 |
+| Y-11 | **PARTIALLY_VERIFIED** (source part: threshold `to_be_defined`; VASP owner not stated) | LIC-0289…0303, 0507 | C-02a, C-06 |
+| Y-12 | **PARTIALLY_VERIFIED** (Doc 00 and Charter undefined values; System Rules §30 not read) | LIC-0161, 0507; CHT-0068, 0075 | C-03c, C-08 |
+| Y-14 | **PARTIALLY_VERIFIED** (Doc 00 gate 10 and checkout exposure; IMP-02 not read) | LIC-0524, 0564 | C-06 |
+| Y-15 | **PARTIALLY_VERIFIED** (R5-Q1/Q2 open; WF-30 not read) | LIC-0481, 0523, 0560 | C-03d, C-08 |
+| Y-16 | **PARTIALLY_VERIFIED** (temporal rule verified; newer guideline UNVERIFIED) | LIC-0547…0549 | C-02a |
+| Y-18 | **VERIFIED** (still unread) | LIC-0565; CHT-0169 | C-03f |
+| IR-01 | **PARTIALLY_REMEDIATED** (ARC-00 and ARC-01 read in full); **not closed** (masters 02–11, blueprints, UI documents) | report §E | C-03b…f, C-06, C-10 |
+| IR-07 | Remains PARTIALLY_REMEDIATED (C-03a supplied source positions for 13 entries and full attributes for OD-UXM-24…26) | ODR §7, §8 | C-03b…f, C-18 |
+| IR-08 | **VERIFIED** as supported by source | LIC-0060; CHT-0126 | C-08, C-15 |
+| IR-09 | **VERIFIED** as supported by source | LIC-0053, 0536 | C-15 |
+| GOV-001 carry-forwards (F02, F04, F05, F06, RV-05, RV-09, R2-F04) | Unchanged. RV-05 meanings preserved (report §R) | — | As recorded |
+
+`OPEN_FINDINGS.md` is unchanged and no entry in it is closed.

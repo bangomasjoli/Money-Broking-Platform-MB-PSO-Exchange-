@@ -8,9 +8,9 @@ module: N/A (programme record; PRT-01 UI planning track)
 control: Programme roadmap — Wave 00 continuation tasks, dependencies, delivery waves and acceptance pipeline
 owner: Unassigned
 effective_date: N/A
-last_reviewed: 2026-11-29
+last_reviewed: 2026-11-30
 supersedes: none
-baseline_commit: 561f76f
+baseline_commit: 9ac9bd9
 ---
 
 # AIX-UI-MASTER-001 — Wave 00 Continuation Roadmap and Delivery Waves
@@ -38,14 +38,14 @@ baseline_commit: 561f76f
 
 ## 2. Continuation task register (owner-directed list, DOC-001 §9)
 
-Proposed output location for every task: `docs/04_ui/ux-master/planning/` (subject to owner acceptance of DOC-001 and to each task's own write authorisation, GA-04). Scope, inputs and sub-slices are from C-01 §J.3.
+Proposed output location for every task: `docs/04_ui/ux-master/planning/`. DOC-001 is owner-accepted and merged (PR #27), and each task still needs its own write authorisation under **GA-04R**, owner-approved 30 Nov 2026 ([06-acceptance.md](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/06-acceptance.md) §5–§6). Scope, inputs and sub-slices are from C-01 §J.3. *(Previously recorded here, superseded: "subject to owner acceptance of DOC-001 and to each task's own write authorisation, GA-04". GA-04 is SUPERSEDED by GA-04R; R2-F05, corrected by GOV-001.)*
 
 | Task | Title | Scope (C-01 §J.3) | Depends on (C-01 §J.1, §J.3) | Sub-slices | Status |
 |---|---|---|---|---|---|
 | C-01 | Baseline reconciliation | Baseline, tree and source-status reconciliation; denominators; Y/IR reassessment; decision register | — | — | **REPORTED_COMPLETE / INDEPENDENT_VERIFICATION_PENDING / NOT_ACCEPTED** |
 | C-02a | Applicable regulatory source research | Binding regulatory primary sources, read in full: Labuan FSA Travel Rule Guidelines, the DMB guidelines, the admissibility framework; binding vs non-binding register | Better after C-03 identifies which provisions the masters cite (C-01 §L); must precede C-07, C-08 | — | PROPOSED — not started |
 | C-02b | Institutional benchmark research | Benchmark research (about 28 unresearched benchmarks plus primary-page reading of R-01…R-12) | Any time before C-14 | — | PROPOSED — not started |
-| C-03 | Authoritative requirements and system rules | Masters 00–11 in full (Charter, SRS 185 requirements, System Rules 85, WF Map step tables, Role Matrix cells), DECISION_LOG DEC-001…014, the prohibition and exclusion register, the frontend-rule register | C-01 | **a** Doc 00 + Charter · **b** SRS · **c** System Rules · **d** WF Map · **e** Role Matrix · **f** masters 07–11 | PROPOSED — not started. **C-03a is the next substantive task** (§7). |
+| C-03 | Authoritative requirements and system rules | Masters 00–11 in full (Charter, SRS 185 requirements, System Rules 85, WF Map step tables, Role Matrix cells), DECISION_LOG DEC-001…014, the prohibition and exclusion register, the frontend-rule register | C-01 | **a** Doc 00 + Charter · **b** SRS · **c** System Rules · **d** WF Map · **e** Role Matrix · **f** masters 07–11 | PROPOSED — not started. **C-03a is the next intended programme discovery task** (§7): NOT_STARTED / NOT_AUTHORISED; it follows GOV-001 review, acceptance and publication. |
 | C-04 | Roles and permissions | 40 roles × 14 attributes; the 177 action rows + 111 control rows; provisional cells for the 17 roles (OD-UXM-07); sensitive-data classification and masking register | C-03, C-06 | Client · staff · system | PROPOSED — not started |
 | C-05 | Workflow states and transitions | 35 lifecycles / 386 state entries; transitions derived from step tables and blueprint state machines; actors and blocking conditions | C-03, C-06 | By workflow cluster | PROPOSED — not started |
 | C-06 | Module architecture and dependencies | All 37 modules: 17 blueprint packs on `main`, 2 branch-only, 18 "no blueprint" records; STR-01…04C; STR-03; IMP-01/02; acceptance and review records | C-03 | By capability group (about 6 slices) | PROPOSED — not started |
@@ -112,6 +112,24 @@ Why:
 
 The §2 table keeps the §J.1 values and points here. It changes only if the owner confirms this interpretation.
 
+**Owner decision (30 Nov 2026):** the union above is **APPROVED** as the planning dependency structure ([06-acceptance.md](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/06-acceptance.md) §9). It is not architecture acceptance, and GOV-001 does not change it.
+
+**C-15: an additional disclosed difference (GOV-001; review R2-F03).** The preserved C-01 report also differs on C-15. The difference concerns a decision input, not a task:
+
+| Task | C-01 §J.1 item 4 | C-01 §J.3 "Inputs" | Difference |
+|---|---|---|---|
+| C-15 | C-05, C-06, C-08 and OD-UXM-18 | C-05, C-06, C-08, OD-18, OD-04 | §J.3 also lists **OD-UXM-04** (demo hosting and audience boundary) |
+
+The §2 table already uses the wider set (C-05, C-06, C-08; OD-UXM-18, OD-UXM-04), and so does §6 order 16. The approved dependency union is preserved; no task dependency changes. OD-UXM-04 is a decision input, not a task edge, so it adds no ordering constraint between C-tasks.
+
+**Acyclicity (GOV-001, VERIFIED by script).** The explicit task dependencies have 19 tasks and 74 edges. They comprise:
+- the §2 "Depends on" column, with the §4.1 union for C-11 and C-13 and the C-15 set above;
+- §4 items 1–4;
+- C-02a after C-03 (C-01 §L, included as the stricter reading);
+- C-16 on C-11…C-15, C-17 on every other task, and C-18 last.
+
+They form an acyclic graph, and no edge runs against the §6 serial order. The "Contributing" columns of §9 and §10 are **not** dependencies (§9 definition) and are excluded.
+
 ## 5. Missing deliverables added by C-01 (§J.2, preserved) and by DOC-001-R1
 
 The "Source requirement" column and the labels **G-01** and **R-01** were omitted by DOC-001; they are restored from C-01 §J.2 (review K-8).
@@ -137,6 +155,14 @@ The "Source requirement" column and the labels **G-01** and **R-01** were omitte
 | Tasks named in §9 | §64A.F advanced operational coverage: applicability determination and allocation of all 40 items | §64A.F; review K-2 |
 | C-17 | Reverse audit also verifies the §9 allocation and the §10 UXM mapping | §64A.H; review K-2, K-9 |
 
+**Recorded by GOV-001 (confirming an approved carry-forward; not a new scope decision):**
+
+| Added to | Deliverable | Source requirement |
+|---|---|---|
+| C-18 | **Inventory of existing documents that may eventually require an approved update.** Master §57 says: "Identify existing documents that may eventually require an approved update." C-18 owns the inventory. It lists candidate documents and the reasons; it amends none of them. Each amendment needs its own approval under the governance of the document concerned. | Master §57; review R2-F04 (carry-forward to C-18, owner-approved in [06-acceptance.md](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/06-acceptance.md) §8) |
+
+**G-01 (V2-SHELL-01 governance reconciliation, OD-UXM-20) — partial progress.** GOV-001 reconciled the `CURRENT_STATE.md` statements on V2-SHELL-01 and `CI-FIND-001` (GA-03). It did not change `DOCUMENT_REGISTER.md`, `MODULE_STATUS.md`, the tasks README or the V2-SHELL-01 content of `docs/04_ui/README.md`. OD-UXM-20 stays OPEN.
+
 ## 6. Execution order (serial; one session each; sub-slices where marked)
 
 From C-01 §J.3, with this checkpoint inserted after C-01.
@@ -144,7 +170,8 @@ From C-01 §J.3, with this checkpoint inserted after C-01.
 | Order | Task | Note |
 |---:|---|---|
 | 1 | C-01 | REPORTED_COMPLETE / INDEPENDENT_VERIFICATION_PENDING |
-| 1a | **AIX-UI-MASTER-001-DOC-001** | This documentation checkpoint. REVIEW_REQUIRED / NOT_ACCEPTED. |
+| 1a | **AIX-UI-MASTER-001-DOC-001** | Documentation checkpoint. **ACCEPTED / MERGED** (owner-accepted at `98f7bc5`; PR #27, `9ac9bd9`). *(Previously recorded here: "REVIEW_REQUIRED / NOT_ACCEPTED".)* |
+| 1b | **AIX-UI-MASTER-001-GOV-001** | Governance index update (GA-01…03), outside the C-series. **IMPLEMENTED / REVIEW_REQUIRED.** |
 | 2 | **C-03** (a → f) | Next substantive task: C-03a |
 | 3 | C-06 (about 6 slices) | |
 | 4 | C-02a | |
@@ -173,6 +200,13 @@ From C-01 §J.3, with this checkpoint inserted after C-01.
 - **Added by DOC-001-R1 (review K-3, §N):**
   - Write authorisation for C-03a: mandate §63 forbids repository writes in Wave 00. Either GA-04R must be recorded in DOC-001 `06-acceptance.md`, or a separate governance-amendment task must authorise the write first.
   - **An explicit, governance-compliant model selection for C-03a** must be made by the owner. C-01 §L's recommendation of Opus is PROPOSED and is not supported by STATE-004's text as written ([HANDOVER.md](HANDOVER.md) §12). GA-08 and OD-UXM-23 are OPEN.
+- **State of these preconditions (GOV-001, 2026-11-30):**
+  - DOC-001 is independently reviewed, owner-accepted and merged (PR #27, `9ac9bd9`).
+  - **GA-04R** is recorded in DOC-001 `06-acceptance.md` §6 and is the operative write authorisation. GA-04 is superseded.
+  - The owner selected the C-03a model: Sonnet, High effort if available (GA-08 decided: STATE-004 retained, no exception). OD-UXM-23 stays OPEN.
+  - Still outstanding: GOV-001 review, acceptance and publication (intended to precede C-03a); a separate C-03a owner instruction naming the task ID, a branch from verified `main`, the exact output files, the README and HANDOVER paths, and a handoff SHA-256 (GA-04R clause 2, GA-11).
+
+  The two bullets above are kept as written at DOC-001-R1.
 - **Do not start C-03a from this file.**
 
 ## 8. Delivery waves (master §56; PROPOSED; not authorised)
@@ -203,7 +237,20 @@ Model selection for implementation waves follows `STATE-004` unless the owner de
 
 **Status: PROPOSED allocation only.** Master §64A.F says "Determine applicability; unsupported capabilities are proposals." No item below has had its applicability determined, been designed or been implemented. This section allocates responsibility so that no item is silently lost. It does not implement or approve any capability.
 
-- **Columns.** *Applicability by* = the task whose source reading establishes whether the authoritative sources require the item. *Primary* = the task that owns the item's registry or specification output. *Contributing* = tasks that supply inputs.
+- **Columns.** *Applicability by* = the task whose source reading establishes whether the authoritative sources require the item. *Primary* = the task that owns the item's registry or specification output. *Contributing* = tasks that **contribute to the item in either direction**: they may supply upstream inputs, or downstream elaboration, verification and integration (for example, a later task that applies or checks the primary task's output). **A contributing task is not automatically a prerequisite.** Task dependencies come only from §2, §4 and §4.1, which are acyclic. The same definition applies to the "Contributing" column of §10. *(Corrected by GOV-001, review R2-F02. Previously: "Contributing = tasks that supply inputs", which 31 of 40 rows contradicted.)*
+- **Source terms are preserved in full (GOV-001, review R2-F01).** The *Requirement* column is a **proposed decomposition**, not the source requirement. The source is the 11 bullets of master §64A.F, unchanged in the preserved mandate. Where a row label names one context (trading, settlement, client, financial, operational, market, transaction), that context is **an example, not an exclusion**: the source term covers every applicable platform context. The seven terms the review found narrowed:
+
+  | Source term (master §64A.F, exact) | §64A.F line | Rows (proposed decomposition) | Covers every applicable context, for example |
+  |---|---:|---|---|
+  | "cut-offs" ("Scheduled processing, trading/settlement calendars, business days, public holidays and cut-offs") | 3 | 13, 14 | settlement and trading, and also payment, withdrawal, deposit, fiat-banking, conversion, Exchange and RWA cut-offs |
+  | "Large histories" | 9 | 30 | transaction, audit, activity, approval, configuration, pricing and document histories |
+  | "datasets" | 9 | 31 | client, account, transaction, instrument, market and operational datasets |
+  | "queues" | 9 | 32 | operational, compliance, approval, exception, support and settlement queues |
+  | "high-density tables" | 9 | 33 | financial, market-data, ledger, reconciliation, operational and administrative tables |
+  | "simulated real-time data" | 10 | 35 | market data, prices and quotes, order and execution status, balances, notifications and operational events |
+  | "controlled asset return" | 6 | 24 | return of client assets (fiat and digital), and other controlled asset returns the sources establish (for example on product discontinuation, provider replacement or wind-down) |
+
+  The "for example" lists are illustrative (INFERRED from the wider mandate). They neither add nor remove scope; whether each context applies is decided by the *Applicability by* task. Primary and contributing allocations are unchanged. The figure of 40 rows is a counting convention: the source has 39 separately counted terms, or 36 if slash-pairs are kept whole (04-review-r2 §F).
 - **Applies to every row.** C-16 maps acceptance tests and scenarios. C-17 verifies the allocation in the reverse audit and the 20-dimension check (§64A.H).
 - **Constraints carried to every row.** No policy value, fee, calendar date or cut-off time is invented: undefined values follow IR-08 / OD-UXM-12 ("SYNTHETIC PARAMETER — NO APPROVED POLICY"). Synthetic demonstration only: no provider call, real data or production activation (master §52).
 
@@ -221,8 +268,8 @@ Model selection for implementation waves follows `STATE-004` unless the owner de
 | 10 | Settlement calendars | 3 | C-03, C-02a | C-08 | C-15 | As row 9 |
 | 11 | Business-day calculations | 3 | C-03 | C-08 | C-15 | Calculation registry (§64A.C) |
 | 12 | Public holidays | 3 | C-03, C-02a | C-08 | C-15 | Calendar data synthetic and marked where undefined |
-| 13 | Settlement cut-off times | 3 | C-03 | C-08 | C-13 | Missed-cut-off exceptions in C-13 |
-| 14 | Trading cut-off times | 3 | C-03 | C-08 | C-13 | As row 13 |
+| 13 | Cut-offs: settlement cut-off times (example context; all applicable cut-offs, see source-term table) | 3 | C-03 | C-08 | C-13 | Missed-cut-off exceptions in C-13 |
+| 14 | Cut-offs: trading cut-off times (example context; all applicable cut-offs, see source-term table) | 3 | C-03 | C-08 | C-13 | As row 13 |
 | 15 | Historical record reconstruction | 4 | C-06 | C-15 | C-13 | Point-in-time views; audit-event evidence map (C-13) |
 | 16 | Historical configuration versions | 4 | C-06 | C-15 | C-06, C-11 | CFG-01 versioning. The simulation must never touch CFG-01 (Y-13) |
 | 17 | Historical pricing versions | 4 | C-06 | C-08 | C-15 | Pricing and valuation versions. FEE-01 and MKD-01 have no blueprint |
@@ -232,18 +279,18 @@ Model selection for implementation waves follows `STATE-004` unless the owner de
 | 21 | Product discontinuation | 6 | C-03, C-02a | C-05 | C-09, C-12 | Client notices and documents |
 | 22 | Provider replacement | 6 | C-06 | C-09 | C-06, C-15 | External stakeholders (§64A.E); synthetic providers only |
 | 23 | Business wind-down | 6 | C-03, C-02a | C-12 | C-08, C-09, C-13 | Regulatory scope is not answerable by this programme |
-| 24 | Controlled return of client assets | 6 | C-03, C-02a, C-06 | C-12 | C-05, C-08, C-13 | Custody and safeguarding: DEC-015 NOT_ACCEPTED (OD-UXM-08) |
+| 24 | Controlled asset return (for example, return of client assets) | 6 | C-03, C-02a, C-06 | C-12 | C-05, C-08, C-13 | Custody and safeguarding: DEC-015 NOT_ACCEPTED (OD-UXM-08) |
 | 25 | Regulatory change management | 7 | C-02a | C-12 | C-05, C-09 | Staff journey; no regulatory interpretation by the programme |
 | 26 | Regulatory impact assessments | 7 | C-02a | C-09 | C-12 | Assessment-document lifecycle |
 | 27 | Data migration | 8 | C-06 | C-13 | C-06, C-15 | Controlled run, verification and recovery states |
 | 28 | Data correction | 8 | C-06 | C-13 | C-04, C-08 | Maker-checker; financial reversals (§64A.C) |
 | 29 | Controlled administrative intervention | 8 | C-03e, C-06 | C-04 | C-05, C-13 | Permissions, SoD and audit |
-| 30 | Large transaction histories | 9 | C-06 | C-11 | C-14, C-15 | Pagination, filtering and export patterns; synthetic volume |
-| 31 | Large client datasets | 9 | C-06 | C-11 | C-15 | — |
-| 32 | Large operational queues | 9 | C-06 | C-11 | C-13, C-15 | Workbench queues |
-| 33 | High-density financial tables | 9 | C-10 | C-14 | C-08, C-11 | Financial presentation and precision (UXM-06) |
+| 30 | Large histories (for example, transaction histories) | 9 | C-06 | C-11 | C-14, C-15 | Pagination, filtering and export patterns; synthetic volume |
+| 31 | Large datasets (for example, client datasets) | 9 | C-06 | C-11 | C-15 | — |
+| 32 | Large queues (for example, operational queues) | 9 | C-06 | C-11 | C-13, C-15 | Workbench queues |
+| 33 | High-density tables (for example, financial tables) | 9 | C-10 | C-14 | C-08, C-11 | Financial presentation and precision (UXM-06) |
 | 34 | Long-running processes | 10 | C-06 | C-13 | C-15 | Progress, resume and timeout states |
-| 35 | Simulated real-time market data | 10 | C-15 | C-15 | C-14 | Synthetic only; OD-UXM-18; MKD-01 has no blueprint |
+| 35 | Simulated real-time data (for example, market data) | 10 | C-15 | C-15 | C-14 | Synthetic only; OD-UXM-18; MKD-01 has no blueprint |
 | 36 | Interrupted user sessions | 10 | C-03, C-06 | C-13 | C-15 | Recovery |
 | 37 | Demonstration scenario selection | 11 | C-15 | C-15 | C-16 | — |
 | 38 | Simulated time advancement | 11 | C-15 | C-15 | C-08 | OD-UXM-18 (client-side clock) |
@@ -254,7 +301,7 @@ Model selection for implementation waves follows `STATE-004` unless the owner de
 
 ## 10. UXM-01…UXM-08 deliverable ownership (DOC-001-R1, review K-9)
 
-**Status: PROPOSED mapping.** The UXM IDs and titles are provisional (master §57), and the canonical ID scheme is OPEN (OD-UXM-15). The C-tasks produce **planning inputs** to these deliverables. Creating the canonical UXM documents is master §62 step 4: a separately authorised task after C-18 and the owner planning review. **This checkpoint creates none of them.** C-03 (requirements) and C-06 (module architecture) are cross-cutting inputs to all eight.
+**Status: PROPOSED mapping; ownership APPROVED for planning purposes (owner, 30 Nov 2026), not architecture acceptance.** The "Contributing" column uses the §9 definition: upstream inputs or downstream elaboration, verification and integration, not automatically a prerequisite (R2-F02). The UXM IDs and titles are provisional (master §57), and the canonical ID scheme is OPEN (OD-UXM-15). The C-tasks produce **planning inputs** to these deliverables. Creating the canonical UXM documents is master §62 step 4: a separately authorised task after C-18 and the owner planning review. **This checkpoint creates none of them.** C-03 (requirements) and C-06 (module architecture) are cross-cutting inputs to all eight.
 
 | UXM | Primary (PROPOSED) | Contributing | Required inputs | Dependencies | Expected outputs | Acceptance requirements |
 |---|---|---|---|---|---|---|
@@ -270,5 +317,6 @@ Model selection for implementation waves follows `STATE-004` unless the owner de
 **Unassigned or partly assigned:**
 - **Authoring the canonical UXM documents** (§62 step 4) has no task ID. That is by design: it needs separate owner authorisation after C-18, and OD-UXM-15 must be decided first.
 - §57 also asks for a coordinated document plan with "canonical filenames and locations". Wave 00 §V and OD-UXM-15 cover it in part; C-18 is the proposed owner.
+- §57 also says "Identify existing documents that may eventually require an approved update". **C-18 owns this inventory** (§5; R2-F04). It identifies candidates only and amends no document.
 - §57's machine-readable supporting artefacts follow their producing tasks: the traceability matrix from C-17, scenario and acceptance-test matrices from C-16, and the other registries from C-04…C-15.
 - With this mapping, every UXM deliverable has a proposed primary task.

@@ -1,0 +1,310 @@
+---
+document_id: AIX-UI-MASTER-001-ODR
+title: AIX-UI-MASTER-001 — Owner Decision and Missing-Input Register
+version: 0.1
+document_status: DRAFT
+implementation_status: N/A
+module: N/A (programme record; PRT-01 UI planning track)
+control: Programme register of owner decisions and missing inputs (master §64A.G)
+owner: Unassigned
+effective_date: N/A
+last_reviewed: 2026-11-30
+supersedes: none
+baseline_commit: 561f76f
+---
+
+# AIX-UI-MASTER-001 — Owner Decision and Missing-Input Register
+
+> **Programme status labels.** This file uses the owner-directed programme labels (task `AIX-UI-MASTER-001-DOC-001` §6). They are not additions to the repository's controlled `document_status` vocabulary or to the conductor `state` vocabulary (see [PROPOSED_GOVERNANCE_AMENDMENTS.md](PROPOSED_GOVERNANCE_AMENDMENTS.md) GA-05).
+
+## 0. What this register is and is not
+
+- It is the programme's planning register of the decisions and missing inputs identified by Wave 00 and C-01. It is **not** [`DECISION_LOG.md`](../../DECISION_LOG.md). No entry here is a governance or architecture decision of the repository. Adding an entry to `DECISION_LOG.md` needs separate human approval (root `CLAUDE.md` §5).
+- **No outstanding decision in this register is approved.** Every recommendation is **PROPOSED**. The owner directive behind `AIX-UI-MASTER-001-DOC-001` authorises *bounded documentation preservation only*. It does not approve any underlying architecture, regulatory interpretation or recommendation recorded here.
+- **Source.** The 23 entries are imported from the C-01 report §I ([planning/AIX-UI-MASTER-001_C01_Baseline_Reconciliation_Report.md](planning/AIX-UI-MASTER-001_C01_Baseline_Reconciliation_Report.md)), which supplied the §64A.G attributes. The first 17 originate in the Wave 00 report §Z.2 ([planning/AIX-UI-MASTER-001_Wave00_Planning_Report.md](planning/AIX-UI-MASTER-001_Wave00_Planning_Report.md)). Where C-01 does not state an attribute, this file does not supply one. *Correction (DOC-001-R1, review K-1):* the original text said such attributes were marked "not stated in source" in §3, but that marker was applied in only a few places. **§6 is now the authoritative per-attribute completeness record.** It marks every absent §64A.G attribute of every entry explicitly. C-01 is **REPORTED_COMPLETE / INDEPENDENT_VERIFICATION_PENDING**, so these attributes are not independently verified.
+- **Maintenance rule (PROPOSED; C-01 §J.1 item 5).** Append-only. Each later task adds new entries and records status changes with a dated evidence reference. A status changes to an approved state only when the owner decision, and the required compliance or architecture confirmation, is recorded with evidence (an Issue comment, an acceptance record or a session-relayed instruction recorded in a repository file).
+
+## 1. Approved owner decisions and directives that bear on the programme
+
+These are existing, recorded owner decisions. They are not `OD-UXM` entries and are listed for context. Each is VERIFIED only to the extent stated.
+
+| Decision / directive | Effect on this programme | Evidence (as read 2026-11-29) |
+|---|---|---|
+| Serial development restored; `AIX-PAR-001` pilot withdrawn; `AIX-PAR-002` activation discontinued (2026-11-28) | One controlled repository writer, one task per session. The parallel programme must not be activated. | Issue #18 comment `7235586939`, as recorded in [`CURRENT_STATE.md`](../../00_project_state/CURRENT_STATE.md) §4 and §8 and [`tasks/AIX-PAR-003/`](../../03_implementation/tasks/AIX-PAR-003/). The GitHub comment was not re-read in this session. |
+| `V2-SHELL-01` accepted (owner technical acceptance; provisional visual acceptance) | The accepted V2 shell is the provisional starting point (master §48). It is not a permanent brand decision. | [`tasks/V2-SHELL-01/task.json`](../../03_implementation/tasks/V2-SHELL-01/task.json) `acceptance` object (session-relayed, 2026-11-28T19:30:48Z); merged by PR #26 (`561f76f`) |
+| `STATE-006` Product Vision and Development Mandate, APPROVED 2026-10-21 | Direction, not scope. Subordinate to the masters. Its own decisions D-1…D-5 are OPEN (§4 below). | Root `CLAUDE.md` §1A; DOCUMENT_REGISTER §4d |
+| Owner directive in `AIX-UI-MASTER-001-DOC-001` (2026-11-29): GitHub is the comprehensive canonical source of truth for the programme; material work is recorded in version-controlled documentation | Authorises this documentation preservation checkpoint only. It approves no architecture, no regulatory interpretation and no `OD-UXM` recommendation. Recording a proposal is not acceptance. | Session-relayed owner instruction; preserved as [prompts/AIX-UI-MASTER-001-DOC-001_Task_Prompt.md](prompts/AIX-UI-MASTER-001-DOC-001_Task_Prompt.md) |
+| **DOC-001 owner acceptance** ("approve all", 30 Nov 2026, Asia/Kuching), bound to `98f7bc5` | Accepts the DOC-001 documentation migration and its remediation round 1, within the bounded documentation scope only. It does not accept Wave 00, the programme architecture, any UXM specification, any OD-UXM decision or any regulatory interpretation. | [06-acceptance.md](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/06-acceptance.md) §1–§2 (session-relayed; no GitHub comment) |
+| **Governance dispositions GA-01…GA-11, including GA-04R** (30 Nov 2026) | GA-04R (bounded Wave 00 planning-record write authorisation, 8 clauses) OWNER APPROVED; GA-01…03 and GA-07 approved in principle (separate tasks); GA-05, GA-09, GA-10, GA-11 approved; GA-06 deferred; GA-08: STATE-004 retained, no exception, C-03a model Sonnet / High effort if available | [06-acceptance.md](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/06-acceptance.md) §5–§6; [PROPOSED_GOVERNANCE_AMENDMENTS.md](PROPOSED_GOVERNANCE_AMENDMENTS.md) Part 3 |
+| **Planning decisions** (30 Nov 2026) | C-11/C-13 dependency union APPROVED as the proposed planning dependency structure; §64A.F allocation PROVISIONALLY APPROVED, subject to preserving all original source meanings (R2-F01); UXM-01…08 task ownership APPROVED for planning purposes. **Not final architecture acceptance.** | [06-acceptance.md](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/06-acceptance.md) §9; [CONTINUATION_ROADMAP.md](CONTINUATION_ROADMAP.md) §4.1, §9, §10 (unchanged) |
+
+## 2. Classification matrix (23 entries)
+
+Columns: **Owner** = owner approval required · **Reg** = regulatory / compliance confirmation required · **Arch** = architecture review required · **Material** = C-01 lists it as materially affecting subsequent work · **Defer** = C-01 lists it as deferrable without blocking planning · **Plan-blk / Impl-blk** = blocks planning / implementation, as C-01 states.
+
+Approval requirements follow each entry's own "Authority" attribute in C-01 §I. Where C-01's summary paragraph differs from an entry, the entry is used and the difference is listed in §5.
+
+| ID | Subject | Owner | Reg | Arch | Material | Defer | Plan-blk | Impl-blk | Status |
+|---|---|:-:|:-:|:-:|:-:|:-:|---|---|---|
+| OD-UXM-01 | Baseline synchronisation | ✓ (authority only; see note) | — | — | | | No | No | **RESOLVED by repository evidence** (not an owner approval) |
+| OD-UXM-02 | External demonstration of Exchange/RWA (R6-Q1) | ✓ | ✓ | | ✓ | | No | Yes for any external exposure | OPEN — compliance confirmation required |
+| OD-UXM-03 | Public naming (R1-Q3) | ✓ | ✓ | | | | No | Wave 02 public copy | OPEN — compliance confirmation required |
+| OD-UXM-04 | Demo hosting and audience boundary | ✓ | | ✓ (hosting only) | | | No | Yes (hosted); no (local) | OPEN — owner approval |
+| OD-UXM-05 | Workspace model | ✓ | | | ✓ | | **Yes for C-11** | Wave 01 | OPEN — owner approval |
+| OD-UXM-06 | Securities route prefix | ✓ | | ✓ | | ✓ | No | Wave 10 | OPEN — architecture review; deferrable until C-11 |
+| OD-UXM-07 | Permissions for the 17 v1.3-added roles (Y-1) | ✓ | | ✓ | ✓ | | No (if option a) | Yes for those workbenches | OPEN — architecture review and owner approval |
+| OD-UXM-08 | DEC-015 dependency | ✓ | (Y-15, Pay) | ✓ | ✓ | | No | Yes for acceptance of money waves | OPEN — architecture review |
+| OD-UXM-09 | ACC-01 / AST-01 provisional use | ✓ | | | ✓ | | No | Yes for architecture acceptance of Waves 04, 09 | OPEN — owner approval |
+| OD-UXM-10 | Travel Rule parameters | ✓ | ✓ | | | | No | Yes for Wave 05/06 acceptance | OPEN — compliance confirmation |
+| OD-UXM-11 | Counterparty VASP directory ownership | ✓ | | ✓ | | | No | Wave 05 | OPEN — architecture review |
+| OD-UXM-12 | Undefined policy values (35) | ✓ | per value (finance/compliance) | | | | No | No (synthetic demo); yes (any readiness claim) | OPEN — owner approval of handling rule; per-item values deferrable |
+| OD-UXM-13 | Simulation persistence | ✓ | | ✓ | | | No | Wave 01 | OPEN — depends on OD-UXM-18 |
+| OD-UXM-14 | Legacy `/app`, `/ops`, `/admin` | ✓ | | | | ✓ | No | No | OPEN — deferrable |
+| OD-UXM-15 | Canonical document IDs and location | ✓ | | | | ✓ | No (until canonical documentation step) | Not stated in source | OPEN — deferrable until after C-18 |
+| OD-UXM-16 | Palette corrections | ✓ | | | | ✓ | No | Wave 01 | OPEN — deferrable until C-14 |
+| OD-UXM-17 | Independent reviewer | ✓ | | | | | No | Not stated in source | OPEN |
+| OD-UXM-18 | Doc 00 §12.3 Frontend Rules interpretation for a synthetic demonstration | ✓ | | ✓ | ✓ | | **Yes for C-13/C-15 finalisation** | Yes | OPEN — materially affects subsequent work |
+| OD-UXM-19 | Role Matrix §27 `ENABLE_MATCHING_ENGINE` / `ENABLE_PUBLIC_EXCHANGE_TRADING` vs EXO-01 build authorisation | ✓ | | ✓ | | | No | Exchange permission design | OPEN |
+| OD-UXM-20 | Post-merge governance reconciliation of V2-SHELL-01 | ✓ | | | | ✓ | No | Not stated in source | OPEN — deferrable |
+| OD-UXM-21 | Mandate D-3 status given Doc 00 v1.6 | ✓ | | | | | No | Exchange-domain build tasks | OPEN |
+| OD-UXM-22 | Public copy and the licence relationship (Mandate D-1) | ✓ | ✓ | | | | No | Wave 02 public copy | OPEN |
+| OD-UXM-23 | Model and effort for later tasks | ✓ | | | | ✓ | No | Not stated in source | OPEN — deferrable until Wave 01 |
+
+**OD-UXM-01 note (DOC-001-R1, review K-6).** The original matrix showed "—" under Owner, which contradicted the entry's own "Authority: owner" (C-01 §I) and this register's rule that the matrix follows each entry's authority. The row now keeps three facts apart:
+- **Resolution through repository evidence:** VERIFIED (C-01 §B, §C; `main` = `origin/main` = `561f76f`, re-confirmed in DOC-001 and DOC-001-R1). This is how the entry is resolved.
+- **Owner approval authority:** owner, as the entry states.
+- **Actual owner approval:** **none recorded.** The resolution is a matter of fact, not an owner approval, and it accepts no architecture. It is not counted as approved.
+
+**Counts.** 23 entries: 1 resolved by repository evidence; **22 OPEN**; **0 approved**. Regulatory / compliance confirmation: OD-UXM-02, -03, -10, -22 (plus the Y-15 Pay question attached to OD-UXM-08, and per-value confirmation under OD-UXM-12). Architecture review: OD-UXM-04 (hosting only), -06, -07, -08, -11, -13, -18, -19. Materially affecting subsequent work (C-01 §I summary): OD-UXM-02, -05, -07, -08, -09, -18. Early decisions recommended by C-01 §L: OD-UXM-02, -05, -07, -08, -09 and -18.
+
+## 3. Entries (§64A.G attributes, imported from C-01 §I)
+
+Abbreviations as in C-01: **Plan-blk** / **Impl-blk** = blocks planning / implementation; **Authority** = required approval authority. "Source" gives the originating report section.
+
+> **Completeness (DOC-001-R1).** The entries below reproduce what C-01 §I states and nothing more. An attribute missing from an entry is **not** implied to be "none". §6 lists every absent attribute, entry by entry, with the task responsible for supplying it.
+
+### OD-UXM-01 — Baseline synchronisation
+- **Affected:** all. **Existing position:** master §5 requires the `561f76f` baseline. **Missing:** none. **Options:** —. **Recommended:** done.
+- **Impact:** provisional counts become verifiable. **Dependencies:** none. **Plan-blk:** no. **Impl-blk:** no. **Authority:** owner.
+- **Status:** **RESOLVED by repository evidence** (C-01 §B, §C). Re-confirmed in this checkpoint: `main` = `origin/main` = `561f76fcc804dd84a7a22c7309246a4987b4632b`.
+- **Source:** Wave 00 §Z.2, §B; C-01 §I.
+
+### OD-UXM-02 — External demonstration of Exchange/RWA (R6-Q1)
+- **Affected:** Exchange, RWA; EXM/EXO/EXC/EXP-01, RWA-01…04; WF-31…33; public pages.
+- **Existing position:** fails closed until R6-Q1 is answered (Doc 00 §1.E.6, §23; DEC-013; Mandate D-5).
+- **Missing:** a regulatory view on holding out.
+- **Options:** (a) internal-only behind an enforced boundary; (b) external after a recorded regulatory/legal answer plus an authorised deployment; (c) exclude from the demo.
+- **Recommended (PROPOSED):** (a), as the only option consistent with the source today.
+- **Impact:** regulatory HIGH; UX (an external audience cannot see two products); operational (deployment boundary).
+- **Dependencies:** OD-UXM-04, IR-09, Y-14. **Plan-blk:** no (design may proceed). **Impl-blk:** no for internal builds; yes for any external exposure.
+- **Authority:** owner + compliance/legal (a regulatory question this programme cannot answer). **Status:** OPEN — compliance confirmation required.
+- **Source:** Wave 00 §Z.2, Y-4; C-01 §I, Y-4.
+
+### OD-UXM-03 — Public naming (R1-Q3)
+- **Affected:** Exchange; public site; routes. **Existing position:** public product naming held (Doc 00 §23); "AIX Exchange" reserved for securities (§2A).
+- **Missing:** a regulatory answer. **Options:** neutral public name / internal-only use of "AIX Exchange".
+- **Recommended (PROPOSED):** neutral public naming until R1-Q3 is answered.
+- **Impact:** regulatory MED; UX copy. **Dependencies:** OD-UXM-02, N-04. **Plan-blk:** no. **Impl-blk:** Wave 02 public copy only.
+- **Authority:** owner + compliance. **Status:** OPEN — compliance confirmation required. **Source:** Wave 00 §Z.2, Y-5; C-01 §I.
+
+### OD-UXM-04 — Demo hosting and audience boundary
+- **Affected:** all; FND-01, WLT-01; IMP-02. **Existing position:** internet exposure PROHIBITED; `FND-FIND-001` OPEN.
+- **Missing:** where and to whom the demonstration runs.
+- **Options:** local / controlled internal only; a separately authorised private hosted DEMO under IMP-02.
+- **Recommended (PROPOSED):** local/internal only; any hosted option is a separate authorised task.
+- **Impact:** security HIGH; operational. **Dependencies:** IR-09, Y-14, OD-UXM-02. **Plan-blk:** no. **Impl-blk:** no (local); yes (hosted).
+- **Authority:** owner (+ security architecture review for hosting). **Status:** OPEN — owner approval. **Source:** Wave 00 §Z.2; C-01 §I. *See §5 item 1.*
+
+### OD-UXM-05 — Workspace model
+- **Affected:** PRT-01; all roles. **Existing position:** V2 has client/ops/admin (accepted, provisional); Role Matrix §6 names 8 portals/workspaces.
+- **Missing:** the target workspace set. **Options:** keep three plus add domain workspaces / three only.
+- **Recommended (PROPOSED):** keep three plus add domain workspaces aligned to Role Matrix §6.
+- **Impact:** UX HIGH; technical MED. **Dependencies:** C-04, C-10. **Plan-blk:** **yes for C-11**. **Impl-blk:** Wave 01.
+- **Authority:** owner. **Status:** OPEN — owner approval; materially affects subsequent work. **Source:** Wave 00 §Z.2, §K; C-01 §I.
+
+### OD-UXM-06 — Securities route prefix
+- **Affected:** EXM/EXO/EXC/EXP-01; routes. **Existing position:** the `exchange.*` capability namespace is frozen and `securities_market.*` reserved; Exchange routes "mount under a prefix that avoids the frozen boot-guard fragments" (Module Index §16A.3), which applies to backend routes and only by analogy to frontend routes.
+- **Missing:** whether frontend route naming falls under this rule. **Options:** `/v2/securities` / other.
+- **Recommended (PROPOSED):** `/v2/securities`, pending architecture review.
+- **Impact:** technical LOW–MED; regulatory naming (OD-UXM-03). **Plan-blk:** no. **Impl-blk:** Wave 10.
+- **Authority:** owner + architecture review. **Status:** OPEN — architecture review; deferrable until C-11. **Source:** Wave 00 §Z.2, §J.9; C-01 §I.
+
+### OD-UXM-07 — Permissions for the 17 v1.3-added roles (Y-1)
+- **Affected:** Pay, RWA, Exchange, surveillance and client functional roles. **Existing position:** no action-level permission rows.
+- **Missing:** authoritative permissions.
+- **Options:** (a) PROPOSED provisional mapping in UXM-04 plus a separate Role Matrix update task; (b) block those workbenches.
+- **Recommended (PROPOSED):** (a), with every provisional cell labelled PROPOSED and sourced to Role Matrix §5, §5.4 and §22.2.
+- **Impact:** security HIGH; UX HIGH. **Dependencies:** C-04; IAM-02 (`IAM2-FIND-005`). **Plan-blk:** no (if (a)). **Impl-blk:** yes for those workbenches until a master update is accepted, or the owner accepts provisional demo use.
+- **Authority:** owner + architecture review (a master change needs governance). **Status:** OPEN — architecture review and owner approval. **Source:** Wave 00 §Z.2, Y-1; C-01 §I, Y-1.
+
+### OD-UXM-08 — DEC-015 dependency
+- **Affected:** banking, virtual accounts, custody, settlement, safeguarding, Pay; DEP/WDR/WLT/LED/TRE/REC/PAY; WF-07…09, 12, 14, 15, 30.
+- **Existing position:** DEC-015 NOT_ACCEPTED; Round-4 review pending. **Missing:** accepted architecture.
+- **Options:** design the UI against `STR-04` v0.4 marked PROPOSED / wait.
+- **Recommended (PROPOSED):** design against v0.4 marked PROPOSED for **UI planning only**; no architecture acceptance of those screens until DEC-015 is accepted.
+- **Impact:** financial HIGH; regulatory HIGH. **Dependencies:** the DEC-015 Round-4 task (separately authorised). **Plan-blk:** no. **Impl-blk:** yes for acceptance of the money waves.
+- **Authority:** owner + independent architecture review (Round-4). **Status:** OPEN — architecture review. **Source:** Wave 00 §Z.2, Y-9; C-01 §I, Y-9.
+
+### OD-UXM-09 — ACC-01 / AST-01 provisional use
+- **Affected:** accounts, classification and eligibility across all products. **Existing position:** blueprint-review ACCEPT, no human acceptance, not merged.
+- **Missing:** human acceptance and merge. **Options:** provisional use marked PROVISIONAL / wait. **Recommended (PROPOSED):** provisional use.
+- **Impact:** financial and compliance HIGH. **Plan-blk:** no. **Impl-blk:** yes for architecture acceptance of Waves 04 and 09.
+- **Authority:** owner (acceptance and merge are human decisions). **Status:** OPEN — owner approval. **Source:** Wave 00 §Z.2, Y-10; C-01 §I.
+
+### OD-UXM-10 — Travel Rule parameters
+- **Affected:** AML-01, WLT-01, DEP/WDR; WF-17. **Existing position:** threshold "must be configured before production"; undefined (System Rules §30 item 3).
+- **Missing:** a primary-source compliance reading of the Labuan FSA Travel Rule Guidelines (15 Dec 2023). **Options:** —.
+- **Recommended (PROPOSED):** compliance review in C-02a; until then the IR-08 rule applies.
+- **Impact:** regulatory HIGH. **Plan-blk:** no. **Impl-blk:** yes for Wave 05/06 acceptance.
+- **Authority:** compliance, then owner. **Status:** OPEN — compliance confirmation. **Source:** Wave 00 §Z.2, §N; C-01 §I. *(C-01 wrote "C-02"; under the C-01 §J.1 split the binding-source reading is C-02a.)*
+
+### OD-UXM-11 — Counterparty VASP directory ownership
+- **Affected:** AML-01, WLT-01, LQD-01/VND; WF-06/08/09/17/19. **Existing position:** no module owns it (VERIFIED in C-01).
+- **Missing:** an ownership decision. **Options:** AML-01 / WLT-01 / a vendor registry / a new module (a new module needs a Module Index change).
+- **Recommended:** none until C-06 reads the AML-01 and WLT-01 blueprints in full.
+- **Impact:** compliance and technical. **Plan-blk:** no. **Impl-blk:** Wave 05.
+- **Authority:** architecture review + owner. **Status:** OPEN — architecture review. **Source:** Wave 00 §Z.2, §N; C-01 §I, Y-11.
+
+### OD-UXM-12 — Undefined policy values (35)
+- **Affected:** all money and compliance flows. **Existing position:** System Rules §30. **Missing:** policy values. **Options:** —.
+- **Recommended (PROPOSED):** the IR-08 rule: every undefined value is a named, versioned, visibly marked "SYNTHETIC PARAMETER — NO APPROVED POLICY" item, which never satisfies a control.
+- **Impact:** financial, regulatory, UX. **Plan-blk:** no. **Impl-blk:** no for the synthetic demo; yes for any readiness claim.
+- **Authority:** owner + finance/compliance per item. **Status:** OPEN — owner approval of the handling rule; per-item values deferrable. **Source:** Wave 00 §Z.2, Y-12; C-01 §I, IR-08.
+
+### OD-UXM-13 — Simulation persistence
+- **Affected:** the simulation. **Existing position:** non-production must not use real PII (Doc 00 §1.E.2); N-01 (§12.3 item 9).
+- **Options:** in-memory / browser-local / server. **Recommended (PROPOSED):** in-memory plus optional browser-local; never server.
+- **Impact:** not stated in source. **Plan-blk:** no. **Impl-blk:** Wave 01.
+- **Authority:** owner + architecture review (tied to OD-UXM-18). **Status:** OPEN; depends on OD-UXM-18. **Source:** Wave 00 §Z.2, §R; C-01 §I.
+
+### OD-UXM-14 — Legacy `/app`, `/ops`, `/admin`
+- **Existing position:** implemented; visual QA deferred. **Recommended (PROPOSED):** retain until V2 parity, then a separate decision.
+- **Impact / dependencies:** not stated in source. **Plan-blk:** no. **Impl-blk:** no.
+- **Authority:** owner. **Status:** OPEN — deferrable without blocking planning. **Source:** Wave 00 §Z.2; C-01 §I.
+
+### OD-UXM-15 — Canonical document IDs and location
+- **Existing position:** UI governance is registered as `UI-0n` in DOCUMENT_REGISTER §4c. **Options:** `UI-05…12` / a `UXM-01…08` sub-series.
+- **Recommended (PROPOSED):** `UI-05…12` (no parallel scheme), titled with the UXM names.
+- **Plan-blk:** no (until the canonical documentation step). **Authority:** owner. **Status:** OPEN — deferrable until after C-18. **Source:** Wave 00 §Z.2, §V; C-01 §I.
+- **Note (DOC-001):** this checkpoint places the programme's *records* under `docs/04_ui/ux-master/`, the location both reports recommended. That location is PROPOSED with this checkpoint and takes effect only if the owner accepts it. It does **not** decide the ID scheme for the eight UXM deliverables, which stays OPEN. The programme records use provisional `AIX-UI-MASTER-001-*` document IDs so that neither option is pre-empted.
+
+### OD-UXM-16 — Palette corrections
+- **Existing position:** owner preference, provisional. **Evidence:** `#737373` on `#F7F7F8` = 4.43:1 (fails WCAG 1.4.3); `#E5E5E5` on white = 1.26:1 (fails 1.4.11 as a sole boundary) — arithmetic computed in the Wave 00 session.
+- **Recommended (PROPOSED):** the corrections in Wave 00 §Q, re-validated in C-14. **Plan-blk:** no. **Impl-blk:** Wave 01.
+- **Authority:** owner. **Status:** OPEN — deferrable until C-14. **Source:** Wave 00 §Q, §Z.2; C-01 §I.
+
+### OD-UXM-17 — Independent reviewer
+- **Existing position:** master §62; user-level accuracy protocol §9. **Recommended (PROPOSED):** a separate session with a declared model and effort that reconstructs the denominators from source. N-12: C-01 is not independent.
+- **Plan-blk:** no. **Authority:** owner. **Status:** OPEN. **Source:** Wave 00 §Z.2; C-01 §I.
+
+### OD-UXM-18 — Interpretation of Doc 00 §12.3 Frontend Rules for a synthetic demonstration (N-01)
+- **Affected:** all UI; the simulation; CFG-01 display. **Existing position:** binding rules 1–14.
+- **Missing:** whether a synthetic, client-side simulation layer counts as "frontend" for items 1, 9 and 14, and whether "hide disabled features" permits a visible, explained disabled state.
+- **Options:** (a) architect the simulation as a separate synthetic service boundary (UI components never compute balances or expiry; the simulation engine plays the backend role), with disabled-feature visibility following an explicit, documented interpretation; (b) follow §12.3 literally (hide disabled features; no client clock), which constrains demonstration content; (c) seek a controlled master clarification.
+- **Recommended (PROPOSED):** (a) plus (c) for item 1, with no implementation before the interpretation is recorded.
+- **Impact:** technical HIGH; UX HIGH; regulatory MED. **Dependencies:** C-10, C-15. **Plan-blk:** yes for C-13/C-15 finalisation. **Impl-blk:** yes.
+- **Authority:** architecture review + owner (a master clarification needs governance). **Status:** OPEN — materially affects subsequent work. **Source:** C-01 §F.2 N-01, §I.
+
+### OD-UXM-19 — Role Matrix §27 `ENABLE_MATCHING_ENGINE` / `ENABLE_PUBLIC_EXCHANGE_TRADING` vs EXO-01 build authorisation (N-02)
+- **Affected:** Exchange; IAM-02/CFG-01 vocabulary. **Existing position:** unqualified prohibition "in any environment"; DEC-013 authorises the EXO-01 build.
+- **Options:** interpret as MB-domain only, by analogy to the Doc 00 v1.6 §12.1 carve-out / a controlled master clarification.
+- **Recommended (PROPOSED):** a controlled clarification task, with no reliance on interpretation alone.
+- **Plan-blk:** no. **Impl-blk:** Exchange permission design. **Authority:** architecture review + owner. **Status:** OPEN. **Source:** C-01 §F.2 N-02, §I.
+
+### OD-UXM-20 — Post-merge governance reconciliation of V2-SHELL-01 (N-07, Y-3)
+- **Affected:** CURRENT_STATE, DOCUMENT_REGISTER, MODULE_STATUS, the 04_ui README and the tasks README.
+- **Recommended (PROPOSED):** a separate documentation-only governance task (outside the UI C-series), owner-authorised.
+- **Plan-blk:** no. **Authority:** owner. **Status:** OPEN — deferrable. **Source:** C-01 §F.2 N-07, §I.
+- **Note (DOC-001):** this checkpoint does **not** perform that reconciliation. The four governed indexes are unchanged.
+
+### OD-UXM-21 — Mandate D-3 status given Doc 00 v1.6 (N-03)
+- **Recommended (PROPOSED):** the owner records whether the v1.6 §8.1/§12.1 qualifications close D-3.
+- **Plan-blk:** no. **Impl-blk:** Exchange-domain build tasks. **Authority:** owner. **Status:** OPEN. **Source:** C-01 §F.2 N-03, §I.
+
+### OD-UXM-22 — Public copy and the licence relationship (Mandate D-1, N-04)
+- **Affected:** the public site; legal, disclosure and demo-disclosure pages. **Existing position:** root `CLAUDE.md` §1 (independent software); D-1 OPEN.
+- **Recommended (PROPOSED):** governed copy that states independent software and makes no licensing claim, reviewed by compliance before Wave 02.
+- **Plan-blk:** no. **Impl-blk:** Wave 02 public copy. **Authority:** owner + compliance. **Status:** OPEN. **Source:** C-01 §F.2 N-04, §I.
+
+### OD-UXM-23 — Model and effort for later tasks (N-10)
+- **Existing position:** `STATE-004` (Opus for architecture, security, compliance and fund-flow review; Sonnet for coding and doc editing; Fable for UX copy).
+- **Recommended (PROPOSED):** C-tasks on Opus (architecture/compliance planning); implementation waves on Sonnet with Opus review, per STATE-004.
+- **Authority:** owner. **Status:** OPEN — deferrable until Wave 01. **Source:** C-01 §F.2 N-10, §I.
+- **Note (DOC-001-R1, review K-3).** The "existing position" above is C-01's paraphrase. The exact STATE-004 rule (`docs/00_project_state/CLAUDE_CODE_USAGE_RULES.md`, "Model selection") reads: "**Sonnet** | Normal coding, testing, refactoring, doc editing, mechanical fixes"; "**Opus** | Architecture, security, compliance, and fund-flow review only"; "**Fable** | UX copy, help text, error/notification wording only". STATE-004 does not mention planning, requirements extraction or governance work. The C-01 recommendation that C-tasks run on Opus "per STATE-004" is therefore **not supported by STATE-004's text as written** (INFERRED). It remains a PROPOSED recommendation, not an approved rule. The timing "deferrable until Wave 01" is also overtaken: an explicit, governance-compliant model selection is required **before C-03a** ([HANDOVER.md](HANDOVER.md) §12; GA-08). This note changes neither the entry's ID nor its OPEN status.
+
+## 4. Related open decisions recorded elsewhere (references, not programme entries)
+
+| Source | Open items | Note |
+|---|---|---|
+| Doc 00 v1.6 §23 regulatory open questions | R1-Q1b, R1-Q2, R1-Q3, R1-Q4, R3-Q1b, R3-Q2b, R3-Q3, R3-Q6, R4-Q1…R4-Q7, R5-Q1, R5-Q2, A2-Q1, A2-Q2, R6-Q1 (20 questions) plus R-MODEL-C, a standing prohibition listed for completeness | As counted in C-01 §E.1 row 22. **Not answerable by this programme**; preserved unanswered. |
+| `STATE-006` §16 | D-1…D-5 OPEN; D-6 closed | As reported in C-01 §E.1 row 24 |
+| DEC-015 task record | `HD-DEC015-01`, `HD-DEC015-02` OPEN / SAFE TO DEFER | [`CURRENT_STATE.md`](../../00_project_state/CURRENT_STATE.md) §7 |
+| System Rules v1.3 §30 | 35 undefined policy values | Handling: OD-UXM-12 |
+
+## 5. Discrepancies noted during import (DOC-001)
+
+1. **OD-UXM-04 is missing from C-01's §I summary paragraph.** Its entry states "Authority: owner (+ security architecture review for hosting)" and "Status: OPEN — owner approval", yet the summary's owner-approval list (05, 07, 09, 12, 13, 14, 15, 16, 17, 20, 21, 23) and architecture-review list omit it. This register follows the entry. Recorded as finding `AIX-UI-MASTER-001-DOC-001-F01` in [FINDINGS_REGISTER.md](FINDINGS_REGISTER.md).
+2. **Summary lists versus entry authorities.** C-01's summary groups entries by their principal pending step (for example 02, 03, 10 and 22 under compliance only), while each entry also names the owner. The matrix in §2 shows every authority an entry names. No entry's status was changed.
+3. **No new owner decision was added by DOC-001.** Governance amendments that need approval are recorded separately in [PROPOSED_GOVERNANCE_AMENDMENTS.md](PROPOSED_GOVERNANCE_AMENDMENTS.md).
+4. **OD-UXM-01 matrix row (DOC-001-R1, K-6).** The row was corrected to follow the entry's authority (§2 note). Status unchanged.
+5. **OD-UXM-23 existing position (DOC-001-R1, K-3).** C-01's paraphrase of STATE-004 omits "only" and generalises the rule. The exact text is quoted in the entry note. Status unchanged.
+6. **No new owner decision, recommendation, rationale, impact, authority or dependency was added by DOC-001-R1.** §6 only records which attributes the source does not state.
+
+## 6. §64A.G attribute completeness audit (DOC-001-R1, review K-1)
+
+**Method.** Each entry in C-01 §I (the source) was checked against every attribute that master §64A.G requires: decision ID and subject; affected product, module and workflow; existing authoritative position; missing information and the reason it is required; options, recommended option and rationale; financial, regulatory, technical, UX and operational impact; dependencies; planning and implementation blockers, separately; required approval authority and current status. The check was manual and by attribute, against the C-01 text. It is not a script. The independent review reported "16 of 23 entries lack at least one §64A.G attribute" from a script whose method was not supplied, so that figure could not be reproduced. The finer, per-attribute method used here finds a gap in **all 23** entries (see the counts below).
+
+**Legend.** ✓ = stated in C-01 §I · **NSS** = NOT_STATED_IN_SOURCE (C-01 does not state it; this register does not supply it) · **UNR** = UNRESOLVED (C-01 explicitly withholds it pending a named task) · *gen* = stated only generically ("all", "all UI", "all money and compliance flows") · *impl* = present only implicitly (an evidence or note is cited, but not as a rationale) · *sum* = stated only in C-01's §I summary paragraph, not in the entry. Impact letters: **F** financial · **R** regulatory/compliance · **T** technical · **U** UX · **O** operational. "Security" impacts that C-01 records (OD-UXM-04, -07) are outside the five §64A.G dimensions and are kept as recorded.
+
+**All 23 entries:** ID and subject ✓; approval authority ✓; current status ✓. **"Reason required" is NSS for all 23.** C-01 never states it as a separate attribute; for some entries it can be inferred from the existing position, but it is not stated.
+
+| ID | Product / module / workflow | Existing position | Missing info | Options | Recommended | Rationale | Impact stated · NSS | Deps | Plan-blk | Impl-blk | Responsible for supplying the gaps |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| OD-UXM-01 | *gen* / *gen* / *gen* | ✓ | ✓ ("none") | NSS ("—") | ✓ ("done") | NSS | none classified (impact given as a sentence) · F R T U O NSS | ✓ ("none") | ✓ | ✓ | No substantive resolution needed (RESOLVED by evidence). C-18 records the documentary gaps. |
+| OD-UXM-02 | ✓ / ✓ / ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | R U O · F T NSS | ✓ | ✓ | ✓ | C-02a (regulatory reading), C-15 (access boundary), C-18 |
+| OD-UXM-03 | ✓ / NSS / NSS | ✓ | ✓ | ✓ | ✓ | NSS | R U · F T O NSS | ✓ | ✓ | ✓ | C-02a, C-10, C-11, C-18 |
+| OD-UXM-04 | *gen* / ✓ / NSS | ✓ | ✓ | ✓ | ✓ | NSS | O (+ security) · F R T U NSS | ✓ | ✓ | ✓ | C-15, C-18 |
+| OD-UXM-05 | NSS / ✓ / NSS | ✓ | ✓ | ✓ | ✓ | NSS | U T · F R O NSS | ✓ | ✓ | ✓ | C-10, C-11, C-18 |
+| OD-UXM-06 | NSS / ✓ / NSS | ✓ | ✓ | ✓ | ✓ | NSS | T R · F U O NSS | NSS | ✓ | ✓ | C-06, C-11, C-18 |
+| OD-UXM-07 | ✓ / NSS / NSS | ✓ | ✓ | ✓ | ✓ | NSS | U (+ security) · F R T O NSS | ✓ | ✓ | ✓ | C-04, C-06, C-18 |
+| OD-UXM-08 | ✓ / ✓ / ✓ | ✓ | ✓ | ✓ | ✓ | NSS | F R · T U O NSS | ✓ | ✓ | ✓ | C-06, C-08, C-18 (architecture itself: the separately authorised DEC-015 Round-4 task) |
+| OD-UXM-09 | ✓ / ✓ / NSS | ✓ | ✓ | ✓ | ✓ | NSS | F R · T U O NSS | NSS | ✓ | ✓ | C-06, C-18 |
+| OD-UXM-10 | NSS / ✓ / ✓ | ✓ | ✓ | NSS ("—") | ✓ | NSS | R · F T U O NSS | NSS | ✓ | ✓ | C-02a, C-07, C-08, C-18 |
+| OD-UXM-11 | NSS / ✓ / ✓ | ✓ | ✓ | ✓ | **UNR** (withheld until C-06) | *impl* (reason for withholding only) | R T (unrated) · F U O NSS | NSS | ✓ | ✓ | C-06 (recommendation), C-18 |
+| OD-UXM-12 | *gen* / NSS / NSS | ✓ | ✓ | NSS ("—") | ✓ | NSS | F R U (unrated) · T O NSS | NSS | ✓ | ✓ | C-08, C-15, C-18 |
+| OD-UXM-13 | NSS / NSS / NSS | ✓ | NSS | ✓ | ✓ | NSS | F R T U O NSS | ✓ (OD-UXM-18, via status) | ✓ | ✓ | C-15, C-18 |
+| OD-UXM-14 | NSS / NSS / NSS | ✓ | NSS | NSS | ✓ | NSS | F R T U O NSS | NSS | ✓ | ✓ | C-10, C-18 |
+| OD-UXM-15 | NSS / NSS / NSS | ✓ | NSS | ✓ | ✓ | *impl* ("no parallel scheme") | F R T U O NSS | NSS | ✓ | NSS | C-18 |
+| OD-UXM-16 | NSS / NSS / NSS | ✓ | NSS | NSS | ✓ | *impl* (contrast evidence) | F R T U O NSS | NSS | ✓ | ✓ | C-14, C-18 |
+| OD-UXM-17 | NSS / NSS / NSS | ✓ | NSS | NSS | ✓ | *impl* (N-12) | F R T U O NSS | NSS | ✓ | NSS | C-18 |
+| OD-UXM-18 | *gen* / ✓ / NSS | ✓ | ✓ | ✓ | ✓ | NSS | T U R · F O NSS | ✓ | ✓ | ✓ | C-03a (Doc 00 §12.3), C-10, C-15, C-18 |
+| OD-UXM-19 | ✓ / ✓ / NSS | ✓ | NSS | ✓ | ✓ | NSS | F R T U O NSS | NSS | ✓ | ✓ | C-03e (Role Matrix), C-04, C-18 |
+| OD-UXM-20 | NSS / NSS / NSS (affected governance records listed instead) | NSS | NSS | NSS | ✓ | NSS | F R T U O NSS | NSS | ✓ | NSS | Separate governance task (G-01, outside the C-series), C-18 |
+| OD-UXM-21 | NSS / NSS / NSS | NSS | NSS | NSS | ✓ | NSS | F R T U O NSS | NSS | ✓ | ✓ | C-03a (Doc 00 v1.6 §8.1, §12.1), C-18 |
+| OD-UXM-22 | ✓ / NSS / NSS | ✓ | NSS | NSS | ✓ | NSS | F R T U O NSS | NSS | ✓ | ✓ | C-02a, C-03a, C-18 |
+| OD-UXM-23 | NSS / NSS / NSS | ✓ (paraphrase; see entry note) | NSS | NSS | ✓ | NSS | F R T U O NSS | NSS | *sum* | NSS | **Owner ruling before C-03a** (GA-08; HANDOVER §12); C-18 |
+
+**Counts (this audit).**
+- Entries with at least one NSS or UNR attribute: **23 of 23**. "Reason required" alone is NSS everywhere.
+- Rationale: stated explicitly for **1** entry (OD-UXM-02); implicit only for 4 (OD-UXM-11, -15, -16, -17); NSS for 18.
+- Impact: no entry states all five dimensions. **11** entries state no classified dimension at all: OD-UXM-01, -13, -14, -15, -16, -17, -19, -20, -21, -22 and -23.
+- Excluding "reason required", rationale and impact: 21 of 23 entries still lack at least one attribute; only OD-UXM-02 and -08 have every other attribute.
+- One recommendation is UNRESOLVED (OD-UXM-11).
+
+**Carry-forward (PROPOSED).** Under C-01 §J.1 item 5, every task maintains this register. The gaps above are carried as follows:
+- **C-03** (all sub-slices): check each entry's existing authoritative position against the masters it reads; supply missing information, the reason required and the regulatory impact where the masters establish them. It also supplies the existing position for OD-UXM-21 (C-03a). Recorded as a C-03 deliverable in [CONTINUATION_ROADMAP.md](CONTINUATION_ROADMAP.md) §5.
+- **C-18**: consolidate every remaining NSS or UNR attribute, so that each entry carries options, recommendation, rationale and all five impact dimensions, or an explicit statement of why one does not apply, before the master §62 step-2 owner planning review. Recorded as a C-18 deliverable in roadmap §5.
+- The domain tasks named in the last column supply their part as they run. A domain-specific assignment is a proposal, justified by the subject of the entry. No attribute is supplied before its task runs.
+
+**Structural completeness versus substantive resolution.** After DOC-001-R1 the register is **structurally explicit**: every §64A.G attribute of every entry is either recorded from source or marked NSS or UNR with a responsible task. It is **not substantively complete**: 22 decisions remain OPEN, **0 are approved**, and most entries lack rationale and impact analysis. Marking a gap resolves nothing, approves nothing and changes no entry's status.
+
+## 7. Status log (append-only)
+
+### 2026-11-30 — DOC-001 owner acceptance
+
+Evidence: [06-acceptance.md](../../03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/06-acceptance.md) (session-relayed owner instruction).
+- **No OD-UXM status changed.** OD-UXM-01 remains resolved by repository evidence (not an owner approval). **OD-UXM-02…OD-UXM-23 (22) remain OPEN**; 0 are approved. All 23 IDs and subjects are unchanged.
+- **OD-UXM-23.** The owner selected **Sonnet, with High effort if available, for C-03a**, as a per-task ruling under GA-08 (STATE-004 retained without amendment; no standing exception). This does **not** resolve OD-UXM-23, which covers model and effort for later tasks generally. It stays OPEN.
+- **OD-UXM-15** (canonical document IDs and location) stays OPEN. Approving UXM task ownership for planning purposes does not decide it.
+- The planning decisions recorded in §1 (C-11/C-13 union, §64A.F allocation, UXM ownership) are roadmap-structure decisions, not OD-UXM entries, and are not architecture acceptance.
+- §5 item 3 still refers to GA-04. That stale reference is carry-forward `R2-F05`, to be resolved in the governance index update.

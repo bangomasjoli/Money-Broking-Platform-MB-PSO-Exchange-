@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "taskId": "AIX-UI-MASTER-001-DOC-001",
+  "title": "AIX-UI-MASTER-001 canonical documentation establishment and planning-record migration - documentation-only checkpoint; review 1 REMEDIATE, remediation round 1, delta review ACCEPT; owner-accepted 2026-11-30 (Asia/Kuching) within bounded documentation scope, bound to 98f7bc5; approves no architecture, Wave 00 completion or regulatory interpretation",
+  "state": "ACCEPTED",
+  "risk": "MODERATE",
+  "category": "Governance records / documentation migration (UI programme)",
+  "baselineCommit": "561f76fcc804dd84a7a22c7309246a4987b4632b",
+  "resultingCommit": "98f7bc5dbecf39fc0eb630675546424a148ac766",
+  "planner": null,
+  "implementer": null,
+  "reviewer": null,
+  "selectedEfforts": {},
+  "roundCounts": {
+    "planning": 0,
+    "architecture": 0,
+    "review": 2,
+    "remediation": 1,
+    "escalation": 0
+  },
+  "findingsSummary": {
+    "open": {
+      "BLOCKER": 0,
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "LOW": 8
+    },
+    "openFindingIds": [
+      "AIX-UI-MASTER-001-DOC-001-F01",
+      "AIX-UI-MASTER-001-DOC-001-F02",
+      "AIX-UI-MASTER-001-DOC-001-F04",
+      "AIX-UI-MASTER-001-DOC-001-F06",
+      "AIX-UI-MASTER-001-DOC-001-F09",
+      "AIX-UI-MASTER-001-DOC-001-F10",
+      "AIX-UI-MASTER-001-DOC-001-K-4",
+      "AIX-UI-MASTER-001-DOC-001-R2-F01",
+      "AIX-UI-MASTER-001-DOC-001-R2-F02",
+      "AIX-UI-MASTER-001-DOC-001-R2-F03",
+      "AIX-UI-MASTER-001-DOC-001-R2-F04",
+      "AIX-UI-MASTER-001-DOC-001-R2-F05",
+      "AIX-UI-MASTER-001-DOC-001-R2-F06",
+      "AIX-UI-MASTER-001-DOC-001-R2-F07",
+      "AIX-UI-MASTER-001-DOC-001-R2-F08"
+    ],
+    "carryForwardIds": [
+      "AIX-UI-MASTER-001-DOC-001-R2-F01",
+      "AIX-UI-MASTER-001-DOC-001-R2-F02",
+      "AIX-UI-MASTER-001-DOC-001-F09",
+      "AIX-UI-MASTER-001-DOC-001-F10",
+      "AIX-UI-MASTER-001-DOC-001-R2-F03",
+      "AIX-UI-MASTER-001-DOC-001-R2-F04",
+      "AIX-UI-MASTER-001-DOC-001-R2-F05",
+      "AIX-UI-MASTER-001-DOC-001-R2-F06",
+      "AIX-UI-MASTER-001-DOC-001-R2-F07",
+      "AIX-UI-MASTER-001-DOC-001-R2-F08",
+      "AIX-UI-MASTER-001-DOC-001-K-4"
+    ]
+  },
+  "acceptanceStatus": "ACCEPTED",
+  "acceptance": {
+    "acceptedBy": "Aiman (project owner; session-relayed owner instruction 'approve all', decision date 2026-11-30 Asia/Kuching; no GitHub comment)",
+    "acceptedAt": "2026-11-30T05:47:07Z",
+    "acceptedCommit": "98f7bc5dbecf39fc0eb630675546424a148ac766",
+    "reviewExecutionId": null
+  },
+  "relevantRecordPaths": [
+    "docs/03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/02-implementation-report.md",
+    "docs/03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/03-evidence.md",
+    "docs/03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/04-review.md",
+    "docs/03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/04-review-r2.md",
+    "docs/03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/05-remediation.md",
+    "docs/03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/06-acceptance.md",
+    "docs/03_implementation/tasks/AIX-UI-MASTER-001-DOC-001/task.json",
+    "docs/04_ui/ux-master/README.md",
+    "docs/04_ui/ux-master/PROGRAMME_STATUS.md",
+    "docs/04_ui/ux-master/HANDOVER.md",
+    "docs/04_ui/ux-master/OWNER_DECISION_REGISTER.md",
+    "docs/04_ui/ux-master/FINDINGS_REGISTER.md",
+    "docs/04_ui/ux-master/CONTINUATION_ROADMAP.md",
+    "docs/04_ui/ux-master/PROPOSED_GOVERNANCE_AMENDMENTS.md",
+    "docs/04_ui/ux-master/prompts/AIX-UI-MASTER-001-DOC-001_Task_Prompt.md"
+  ],
+  "createdAt": "2026-11-29T13:26:44Z",
+  "updatedAt": "2026-11-30T05:47:07Z"
+}

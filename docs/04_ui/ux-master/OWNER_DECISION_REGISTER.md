@@ -10,7 +10,7 @@ owner: Unassigned
 effective_date: N/A
 last_reviewed: 2026-11-30
 supersedes: none
-baseline_commit: 2b582da
+baseline_commit: 9ac9bd9
 ---
 
 # AIX-UI-MASTER-001 — Owner Decision and Missing-Input Register
@@ -440,3 +440,22 @@ Evidence: [C-03a report](planning/AIX-UI-MASTER-001_C03A_Licence_and_Charter_Dis
 - **Authority:** owner (joint promotion with independent review).
 - **Status:** **OPEN.**
 - **Source:** C-03a report §T, §V.
+
+## 9. Entries appended by `AIX-UI-MASTER-001-C03A` remediation round R1 (2026-12-01; append-only)
+
+### 2026-12-01 — C-03a independent review (REMEDIATE) and remediation round R1 (REMEDIATED / REVIEW_REQUIRED / NOT_ACCEPTED)
+- **Review:** independent review of implementation `6e77106` (Claude Opus 5.5; verdict REMEDIATE; findings `AIX-UI-MASTER-001-C03A-RV-01…RV-12`: 0 BLOCKER, 0 HIGH, 4 MEDIUM, 4 LOW, 4 INFO). Preserved at [04-review.md](../../03_implementation/tasks/AIX-UI-MASTER-001-C03A/04-review.md).
+- **Remediation R1:** owner-authorised, documentation-only ([05-remediation.md](../../03_implementation/tasks/AIX-UI-MASTER-001-C03A/05-remediation.md)). It approves, resolves and closes no decision.
+- **Decision totals after R1 (VERIFIED by heading count):** 26 programme decisions — 1 resolved by repository evidence (OD-UXM-01; no owner approval recorded), 25 OPEN (OD-UXM-02…26), 0 approved. OD-UXM-18, -19, -21, -22, -24, -25 and -26 remain OPEN.
+- **Front-matter restoration (RV-08).** C-03a had changed this file's front-matter `baseline_commit` from `9ac9bd9` to `2b582da`, outside GA-04R clause 2's "append". The owner did not ratify that edit as an interpretation of GA-04R and directed its exact reversal. R1 restored the line to `baseline_commit: 9ac9bd9`, its value at `2b582da` (VERIFIED with `git show 2b582da:<path>`). This is a one-time owner-authorised restoration, not a standing metadata exception, and GA-04R is unchanged. **The current verified programme baseline is recorded here instead:** protected `main` = `2b582da67798fe21d6ae80b03fd29c6b7323101a` (local `main` and cached `origin/main`; R1 did not contact the remote).
+
+### 2026-12-01 — Scope extension of OD-UXM-26 (R1; owner-approved expansion of the recorded scope only)
+- **Added to scope:**
+  - **RV-04a (Travel Rule parameters):** ARC-00 §10.4 item 13 (L1160, counterparty VASP due diligence "where applicable") and item 15 (L1162, block transfer "where required") against §16 L1963 `counterparty_vasp_dd_required = true` and L1964 `travel_rule_block_on_missing_data = true`. Records C03A-LIC-0301, -0303, -0573, -0574 (C03A-F10 extended).
+  - **RV-04b (executable price target request):** ARC-00 §9.2 L996 (STANDING / `PROHIBITED_PERMANENT`, every environment) against §11.2 L1331–1334 ("Disabled pending order-type activation (§11B) — not licence locks"); §8A row 17 L915 class B. Records C03A-LIC-0224, -0394 (C03A-F05 extended). Executable PTR is not authorised.
+- **Not added:** the CHT-0159 approval-condition difference (RV-05) is recorded in the findings register; whether OD-UXM-26 should also cover it is for the owner.
+- **Status:** **OPEN** (unchanged). The extension resolves nothing and authorises no amendment of either master. Recommendation unchanged (PROPOSED).
+
+### 2026-12-01 — Superseding clarification of OD-UXM-18 (R1, RV-06)
+- The C-03a status-log note in §7 ("Items 1, 9 and 14 VERIFIED as literal conflicts") is **superseded** as follows. ARC-00 §12.3 item 1 ("Frontend must hide disabled features") is a **confirmed literal conflict** with mandate §42. Items 9 (final ledger balances) and 14 (client-side clock) are **inferred design conflicts**: they conflict only if the synthetic ledger or clock runs in browser code. The separate synthetic service boundary remains an option, not an accepted design.
+- **Status:** **OPEN** (unchanged). No capability gate or source rule is changed.

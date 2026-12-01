@@ -10,7 +10,7 @@ owner: Unassigned
 effective_date: N/A
 last_reviewed: 2026-11-30
 supersedes: none
-baseline_commit: 2b582da
+baseline_commit: 9ac9bd9
 ---
 
 # AIX-UI-MASTER-001 — Wave 00 Continuation Roadmap and Delivery Waves
@@ -361,3 +361,14 @@ Model selection for implementation waves follows `STATE-004` unless the owner de
 4. a separate C-03b owner instruction (task ID, branch from verified `main`, exact output files, handoff SHA-256, model).
 
 **Do not start C-03b from this file.**
+
+## 12. C-03a remediation round R1 — continuation notes (appended 2026-12-01)
+
+- **Status:** C-03a is **REMEDIATED / REVIEW_REQUIRED / NOT_ACCEPTED** (implementation `6e77106`; review REMEDIATE; remediation R1). The dependency union (§4.1) and the execution order (§6) are unchanged.
+- **Carried to C-05 and C-16 (RV-07):** per-condition atomisation or sub-IDs for the §21 activation conditions (C03A-LIC-0531), the §24 go-live gates (C03A-LIC-0564) and the §7A venue gates (C03A-LIC-0168).
+- **Carried to C-16 (RV-02):** executable negative-test design for P1–P55. The R1 intents are PROPOSED inputs only.
+- **Carried to C-06:** both readings of executable PTR (C03A-F05 extended) and the SUR-01 boundary (C03A-F17 extended).
+- **Carried to C-07:** source of funds (C03A-LIC-0265) and source of wealth (C03A-LIC-0575) now separate; Travel Rule parameter tension (C03A-LIC-0573, -0574).
+- **C-02a:** Travel Rule thresholds, data fields and retention remain unresearched; nothing was supplied by R1.
+- **Baseline (RV-08):** this file's front-matter `baseline_commit` was restored to `9ac9bd9`. The current verified programme baseline (`main` = `2b582da`) is recorded in OWNER_DECISION_REGISTER §9.
+- **Next:** a fresh-context independent **delta review** of R1, which must also complete the first review's open coverage (242 long records, attributes D–F, full governance reading). Then owner acceptance and separately authorised publication. **C-03b remains NOT_STARTED / NOT_AUTHORISED.**

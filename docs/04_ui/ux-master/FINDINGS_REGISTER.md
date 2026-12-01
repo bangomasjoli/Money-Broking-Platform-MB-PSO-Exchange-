@@ -10,7 +10,7 @@ owner: Unassigned
 effective_date: N/A
 last_reviewed: 2026-11-30
 supersedes: none
-baseline_commit: 2b582da
+baseline_commit: 9ac9bd9
 ---
 
 # AIX-UI-MASTER-001 — Programme Findings Register
@@ -248,3 +248,26 @@ Earlier rows in §2–§4 keep their C-01 status text. This section adds the C-0
 | GOV-001 carry-forwards (F02, F04, F05, F06, RV-05, RV-09, R2-F04) | Unchanged. RV-05 meanings preserved (report §R) | — | As recorded |
 
 `OPEN_FINDINGS.md` is unchanged and no entry in it is closed.
+
+## 12. Independent review findings `AIX-UI-MASTER-001-C03A-RV-01…RV-12` and remediation round R1 (appended 2026-12-01)
+
+Source: [04-review.md](../../03_implementation/tasks/AIX-UI-MASTER-001-C03A/04-review.md) §AC (review of `6e77106`). Remediation: [05-remediation.md](../../03_implementation/tasks/AIX-UI-MASTER-001-C03A/05-remediation.md); evidence and change ledger: [05-remediation-evidence.md](../../03_implementation/tasks/AIX-UI-MASTER-001-C03A/05-remediation-evidence.md). **No finding is closed.** "REMEDIATED / INDEPENDENT_VERIFICATION_PENDING" means the remediating session made the correction and an independent fresh-context review must verify it. The original findings F01…F19 (§10) and reassessments (§11) are preserved unchanged.
+
+| ID | Original severity | Required remediation | Actual correction or retained limitation | Affected records | Source evidence | Remaining dependencies | Proposed disposition | Independent verification | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| RV-01 | MEDIUM | Complete the prohibition inventory (owner chose the comprehensive option) | 15 new groups P41–P55; 110 unmapped PROHIBITED records (85 non-restatement + 25 restatements) mapped; 247/247 PROHIBITED records now mapped; settlement/FX conditions written into CHT-0061, -0062, -0072 | report §L.1–§L.4 | ARC-00 §7A L821, §8A L934, §10.2 L1096–1098, §10.4 L1153–1154, §7.2 L636, §12.1 L1408; ARC-01 §9.4 L512–513, §9.5 L544, §11.5 L798–800, §22 L1453 | C-16 executable tests | Close after verification | Required | REMEDIATED / INDEPENDENT_VERIFICATION_PENDING |
+| RV-02 | MEDIUM | Negative-test intent for every non-restatement PROHIBITED record | all 186 PROHIBITED records whose intent was "UNRESOLVED — C-16" or "—" filled (110 non-restatement, matching the review's 110; 76 restatements, traced through their group and primary); new LIC-0574 also given one (187 field edits); P7, P14, P15, P18, P20, P27, P33, P34, P40 group intents filled; all PROPOSED | registers field F (marked `R1 (RV-02)`) | Per record | C-16 | Close after verification | Required | REMEDIATED / INDEPENDENT_VERIFICATION_PENDING |
+| RV-03 | MEDIUM | Correct production-scoped environment fields | 87 records inspected (84 keyword candidates plus 3 from a broader follow-up search; the review's 46 + 17 selection method was not stated and was not exactly reproduced); 47 corrected, 38 retained, 2 left unchanged pending F08 | 05-remediation-evidence §H | Per record | OD-UXM-18 (F08) | Close after verification | Required | REMEDIATED / INDEPENDENT_VERIFICATION_PENDING |
+| RV-04 | MEDIUM | Record missed conflicts (a, b); notes (c, d) | (a) C03A-F10 extended; LIC-0573, LIC-0574 added; LIC-0301, -0303 flagged; NR-022 rationale corrected. (b) C03A-F05 extended (intra-ARC-00); LIC-0224, -0394 flagged. (c) C03A-F17 extended (ARC-00 L1696, L2415; LIC-0490). (d) C03A-F04 extended (ARC-01 L434; CHT-0044). (a) and (b) appended to OD-UXM-26 | as listed | ARC-00 §10.4 L1160, L1162; §16 L1963–1964; §9.2 L996; §11.2 L1331–1334; §8A L915; §12E.4 L1696; §25 L2415; ARC-01 L434 | OD-UXM-26; C-02a | Close after verification | Required | REMEDIATED / INDEPENDENT_VERIFICATION_PENDING |
+| RV-05 | LOW | CHT-0159 relationship | RESTATES → CROSS-DOC; normalised wording separates the MB route from Exchange; approval-condition difference recorded, unresolved | CHT-0159 | ARC-01 L1443; ARC-00 L841 | Owner (OD-UXM-26 coverage) | Close after verification | Required | REMEDIATED / INDEPENDENT_VERIFICATION_PENDING |
+| RV-06 | LOW | Summary wording | N-01 wording corrected (item 1 literal; items 9, 14 inferred and conditional); "Binance" five occurrences on five lines across four records; OD-UXM-18 clarification appended (ODR §9); N-01 clarification below | report §A, §M, §U; ODR §9 | ARC-00 L1435–1448; ARC-01 L1073, L1370, L1410, L1468, L1479 | OD-UXM-18 | Close after verification | Required | REMEDIATED / INDEPENDENT_VERIFICATION_PENDING |
+| RV-07 | LOW | Split LIC-0265, -0416, -0454 | LIC-0265 → SoF (+ LIC-0575 SoW); LIC-0416 → client status (+ LIC-0576 AML); LIC-0454 → item 12 (+ LIC-0577 item 11 approval gate, PRIMARY). LIC-0531, -0564, -0168 per-condition atomisation carried to C-05/C-16 | as listed | ARC-00 L1101–1102, L1419–1420, L1480–1481 | C-05, C-16 | Close after verification | Required | REMEDIATED / INDEPENDENT_VERIFICATION_PENDING |
+| RV-08 | LOW | Revert or ratify front-matter edit | Owner directed reversal; `baseline_commit: 9ac9bd9` restored in ODR, this register and CONTINUATION_ROADMAP; baseline recorded by append (ODR §9) | — | `git show 2b582da:<path>` | None | Close after verification | Required | REMEDIATED / INDEPENDENT_VERIFICATION_PENDING |
+| RV-09 | INFO | One counting terminology | Terms defined (heading units 121/106; records plus non-requirement units 612/213; atomic records ≠ unique obligations; mechanical ≠ semantic verification) in report §Y and register §3 | — | — | None | Close after verification | Required | REMEDIATED / INDEPENDENT_VERIFICATION_PENDING |
+| RV-10 | INFO | Classification alignment | LIC-0510 PROHIBITED → RECOMMENDED ("should"); LIC-0501…0503 INFORMATIONAL → MANDATORY (same form as ARC-01 §24); LIC-0004 binding sentence split to LIC-0578 (MANDATORY, RESTATES §21 rule 3) | as listed | ARC-00 L92–96, L1803, L2043; ARC-01 L1494 | None | Close after verification | Required | REMEDIATED / INDEPENDENT_VERIFICATION_PENDING |
+| RV-11 | INFO | Evidence limitation (generator, instruction durability) | Retained. GA-07 deferred by the owner. The original generator is not recovered or reproduced. The original execution instruction fidelity limitation is retained. The R1 instruction and the review are preserved in the task record | — | — | GA-07 (deferred) | Retain as disclosed limitation | Not applicable | DISCLOSED_LIMITATION |
+| RV-12 | INFO | Disclosure of sectioned governance reads | Retained; impact as assessed by the review (no resulting error found). The first implementation and first review did not complete full governance reading; the next review must | — | — | Next review | Retain as disclosed limitation | Not applicable | DISCLOSED_LIMITATION |
+
+**N-01 clarification (supersedes the "literal conflict: §12.3 items 1, 9, 14" wording in §11; R1, RV-06):** item 1 is a confirmed literal conflict; items 9 and 14 are inferred design conflicts, conditional on the synthetic ledger or clock running in browser code. N-01 stays VERIFIED as a finding; OD-UXM-18 stays OPEN.
+
+**F01 clarification (R1, RV-06):** "Binance" occurs five times in ARC-01 v1.6, on five lines (L1073, L1370, L1410, L1468, L1479), across four records (CHT-0121, -0147, -0151, -0165).

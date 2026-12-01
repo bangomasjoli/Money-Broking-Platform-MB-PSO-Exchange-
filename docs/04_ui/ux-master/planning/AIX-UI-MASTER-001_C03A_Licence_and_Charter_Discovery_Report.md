@@ -1,26 +1,26 @@
 ---
 document_id: AIX-UI-MASTER-001-C03A
 title: AIX-UI-MASTER-001 C-03a — Licence Scope and Charter Requirements Discovery Report
-version: 0.1
+version: 0.2
 document_status: DRAFT
 implementation_status: N/A
 module: N/A (programme record; PRT-01 UI planning track)
 control: Wave 00 continuation task C-03a — source-level requirements discovery for ARC-00 v1.6 and ARC-01 v1.6
 owner: Unassigned
 effective_date: N/A
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-01
 supersedes: none
 baseline_commit: 2b582da
 ---
 
 # AIX-UI-MASTER-001 C-03a — Licence Scope and Charter Requirements Discovery Report
 
-> **Status: REPORTED_COMPLETE within the C-03a source scope / REVIEW_REQUIRED / NOT_ACCEPTED.** This is a planning record of task `AIX-UI-MASTER-001-C03A`. It accepts, approves, closes and authorises nothing. It is not accepted architecture, not a canonical UXM deliverable, not an implementation and not a regulatory or legal position. The masters win over anything here (root `CLAUDE.md` §2). Programme labels follow GA-05.
+> **Status (R1, 2026-12-01): REMEDIATED / REVIEW_REQUIRED / NOT_ACCEPTED.** The original implementation `6e77106` was independently reviewed (REMEDIATE; [04-review.md](../../../03_implementation/tasks/AIX-UI-MASTER-001-C03A/04-review.md)) and remediated in round R1 ([05-remediation.md](../../../03_implementation/tasks/AIX-UI-MASTER-001-C03A/05-remediation.md)). Text changed by R1 is marked "R1". *(Original status line: REPORTED_COMPLETE within the C-03a source scope / REVIEW_REQUIRED / NOT_ACCEPTED.)* This is a planning record of task `AIX-UI-MASTER-001-C03A`. It accepts, approves, closes and authorises nothing. It is not accepted architecture, not a canonical UXM deliverable, not an implementation and not a regulatory or legal position. The masters win over anything here (root `CLAUDE.md` §2). Programme labels follow GA-05.
 
 **Evidence labels:** **VERIFIED** (inspected in source or Git, or reproduced by a command in this session) · **INFERRED** (reasoned from evidence) · **PROPOSED** (recommendation) · **UNVERIFIED** (not established).
 
 **Companion records (detail lives there, not here):**
-- [C03A_LICENCE_REQUIREMENTS_REGISTER.md](../registries/C03A_LICENCE_REQUIREMENTS_REGISTER.md): 572 atomic requirement records `C03A-LIC-0001…0572` for ARC-00 v1.6, with 34 non-requirement units and a forward coverage ledger.
+- [C03A_LICENCE_REQUIREMENTS_REGISTER.md](../registries/C03A_LICENCE_REQUIREMENTS_REGISTER.md): 578 atomic requirement records `C03A-LIC-0001…0578` for ARC-00 v1.6 (0573–0578 added by R1), with 34 non-requirement units and a forward coverage ledger.
 - [C03A_CHARTER_REQUIREMENTS_REGISTER.md](../registries/C03A_CHARTER_REQUIREMENTS_REGISTER.md): 197 atomic requirement records `C03A-CHT-0001…0197` for ARC-01 v1.6, with 16 non-requirement units and a forward coverage ledger.
 
 In this report, `LIC-nnnn` means `C03A-LIC-nnnn` and `CHT-nnnn` means `C03A-CHT-nnnn`.
@@ -31,8 +31,8 @@ In this report, `LIC-nnnn` means `C03A-LIC-nnnn` and `CHT-nnnn` means `C03A-CHT-
 
 | Item | Status |
 |---|---|
-| C-03a scope (ARC-00 v1.6 + ARC-01 v1.6) | **REPORTED_COMPLETE within its source scope.** Both masters read in full; 769 atomic requirement records and 50 non-requirement units; 0 unclassified content lines; every quotation script-verified against its cited lines |
-| Independent review | **REQUIRED, not performed.** The extraction and its self-check ran in one session (§X) |
+| C-03a scope (ARC-00 v1.6 + ARC-01 v1.6) | **REPORTED_COMPLETE within its source scope.** Both masters read in full; 769 atomic requirement records and 50 non-requirement units (after R1: 775 records; 50 non-requirement units); 0 unclassified content lines; every quotation script-verified against its cited lines |
+| Independent review | **Performed once** (Claude Opus 5.5; verdict REMEDIATE; 0 BLOCKER, 0 HIGH, 4 MEDIUM, 4 LOW, 4 INFO). **R1 remediation applied; a fresh-context delta review is REQUIRED** and must also complete the first review's open coverage (§R1) |
 | Acceptance | **NOT_ACCEPTED** |
 | Wave 00 | **IN_PROGRESS / NOT_ACCEPTED** (unchanged) |
 | Programme architecture; UXM-01…08 | **NOT_ACCEPTED**; none exists (unchanged) |
@@ -42,11 +42,11 @@ In this report, `LIC-nnnn` means `C03A-LIC-nnnn` and `CHT-nnnn` means `C03A-CHT-
 | New programme findings | `AIX-UI-MASTER-001-C03A-F01…F19` (0 BLOCKER, 0 HIGH; see §T, §U) |
 
 **Main results (each traced in the sections below):**
-1. **N-01 is VERIFIED.** ARC-00 §12.3 items 1, 9 and 14 conflict literally with the mandate's connected synthetic experience (mandate §42 explained disabled actions; §50 balances and simulated time; §64A.F simulated time advancement). Item 13, with ARC-00 §20.1, adds a further open point (F08). OD-UXM-18 stays OPEN (§N).
+1. **N-01 is VERIFIED.** ARC-00 §12.3 item 1 ("must hide disabled features") conflicts literally with mandate §42 (explained disabled actions). Items 9 and 14 are **inferred design conflicts**: they conflict with the mandate's connected synthetic experience (§50 balances and simulated time; §64A.F simulated time advancement) only if the synthetic ledger or clock runs in browser code. A separate synthetic service boundary is an option, not an accepted design. *(R1, RV-06: the original wording said all three "conflict literally".)* Item 13, with ARC-00 §20.1, adds a further open point (F08). OD-UXM-18 stays OPEN (§N).
 2. **N-03 is VERIFIED.** ARC-00 v1.6 carries the Exchange carve-outs in §8.1 items 5, 10 and 13 and §12.1 items 1–2. But the DOC-ALIGN-001 acceptance expressly leaves "recording `D-3` as closed" to the owner, and no closure record exists. OD-UXM-21 stays OPEN (§O).
 3. **N-02 is PARTIALLY_VERIFIED.** The literal tension exists in the Role Matrix itself; the §27 lead-in says "must not exist in MVP" while rule 1 says "in any environment". ARC-00 gives an "MB-boundary, not securities Exchange" compatibility meaning to the equivalent feature flags and `exchange.*` identifiers, but not to Role Matrix permission codes (§O).
 4. **N-04 is PARTIALLY_VERIFIED.** v1.6 of both masters now states expressly that the software is independently owned and holds no licence (LIC-0019, CHT-0008). Mandate D-1 is still OPEN, and the licence position is still described as the reference operator's (§O).
-5. **Nine cross-document and four intra-document inconsistencies** are recorded, none resolved (§T). The material ones: the Charter names a liquidity provider ("Binance") four times, against ARC-00's provider neutrality (F01); it qualifies the internal-matching prohibitions with "in MVP" against ARC-00's permanent prohibition (F02); and it states the MYR-pair and algorithmic-stablecoin prohibitions without "where currently prohibited" (F03).
+5. **Nine cross-document and four intra-document inconsistencies** are recorded, none resolved (§T). *R1 extends F05 and F17 to intra-ARC-00 tensions, F10 to two Travel Rule parameters and F04 to ARC-01 L434 (§T R1 extensions).* The material ones: the Charter names a liquidity provider ("Binance") five times, on five lines (L1073, L1370, L1410, L1468, L1479) across four records (*R1, RV-06*; originally "four times"), against ARC-00's provider neutrality (F01); it qualifies the internal-matching prohibitions with "in MVP" against ARC-00's permanent prohibition (F02); and it states the MYR-pair and algorithmic-stablecoin prohibitions without "where currently prohibited" (F03).
 6. **No regulatory value is supplied by either master** for the Travel Rule threshold, record-retention years, price-deviation limit, exposure limits, asset whitelist, fiat scope, jurisdiction allowlist, transaction limits or data residency. All are `to_be_defined` (LIC-0507, CHT-0075) and none is invented here (§P, §Q).
 
 ---
@@ -368,40 +368,40 @@ No permission is created here. Whether any stakeholder needs a direct login is n
 | P4 | "AIX principal dealing" / "Act as principal" | LIC-0038, 0083; LIC-0015, 0173, 0251, 0518; CHT-0023, 0083, 0156 | Spot, OTC / revenue and execution | STANDING | "under the Money Broking operating model" | No principal book or house account | Not permitted | No principal-fill path | — |
 | P5 | "AIX proprietary market making" / "Market making" | LIC-0039, 0085; LIC-0013, 0175, 0389, 0572 | Spot, OTC | STANDING | — | No market-maker panel (LIC-0389) | Not permitted | No MM panel or quote-streaming as maker | — |
 | P6 | "AIX providing its own principal liquidity" | LIC-0040, 0086 | Spot, OTC / treasury | STANDING | Treasury = platform-side position management (CHT-0111; read with zero inventory) | No AIX liquidity source | Not permitted | No internal liquidity in pricing | TRE-01 scope (STATE-006 C-4) |
-| P7 | Proprietary trading / position | LIC-0084, 0174, 0012; CHT-0023, 0040 | All | STANDING | — | No house trading | Not permitted | — | — |
+| P7 | Proprietary trading / position | LIC-0084, 0174, 0012; CHT-0023, 0040 | All | STANDING | — | No house trading | Not permitted | R1 (RV-02): No house or proprietary trading account, position or P&L can be created for AIX; a booking with AIX trading for its own account is refused | — |
 | P8 | "Presenting AIX as operating a public digital-currency exchange" | LIC-0108, 0010, 0315, 0392; CHT-0006 | All / representation | STANDING | "AIX Exchange" reserved for securities | No exchange framing for MB/PSO | Not permitted in copy or labels | Copy check rejects exchange framing | — |
 | P9 | Maker/taker fee model | LIC-0124, 0388; CHT-0035, 0083 | Spot, OTC / fees | STANDING (MB boundary and revenue) | — | No maker/taker tiers | Not permitted | No maker/taker labels | — |
 | P10 | Spread markup / hidden spread / undisclosed markup / principal-risk absorption / MM revenue / "client trade loss becoming AIX gain" | LIC-0087, 0092, 0190, 0209, 0413; CHT-0040 | Spot, OTC / revenue | STANDING | LP spread must be disclosed pre-trade (LIC-0505) | Pricing contains no AIX margin | Not permitted; fee shown is the disclosed fee | Price = LP price + disclosed fee only | — |
 | P11 | Public market API for an AIX-operated market | LIC-0111; CHT-0083, 0105 | Spot / API | STANDING | Exchange APIs are a gated securities capability (LIC-0527) | No public AIX-market API | Not permitted for MB | No such endpoint in demo API docs | — |
 | P12 | Derivatives, perpetual futures, futures | LIC-0176, 0529; CHT-0038, 0084 | All | PRODUCT-SCOPE; all five DISABLED | — | No instrument type | **Exclusion only** | No derivative type in fixtures | — |
 | P13 | Margin trading for digital assets; leveraged trading | LIC-0180, 0529; CHT-0084 | All | PRODUCT-SCOPE | "for digital assets" (ARC-00 §8.1 item 6) | No margin/leverage parameter | Exclusion only | No leverage or margin field | — |
-| P14 | Lending or borrowing of client assets | LIC-0181, 0529; CHT-0084 | All | PRODUCT-SCOPE | "of client assets" | — | Exclusion only | — | — |
-| P15 | Staking service; yield product; yield/earn; DeFi yield | LIC-0182, 0183, 0529; CHT-0084 | All | PRODUCT-SCOPE | — | — | Exclusion only | — | — |
+| P14 | Lending or borrowing of client assets | LIC-0181, 0529; CHT-0084 | All | PRODUCT-SCOPE | "of client assets" | — | Exclusion only | R1 (RV-02): No product, instrument, flag or workflow lends client assets or borrows against them, in any environment; such a record or flow cannot be created (scope: "of client assets") | — |
+| P15 | Staking service; yield product; yield/earn; DeFi yield | LIC-0182, 0183, 0529; CHT-0084 | All | PRODUCT-SCOPE | — | — | Exclusion only | R1 (RV-02): No staking, yield, earn or DeFi-yield product, instrument type, flag or workflow exists or can be enabled in any environment | — |
 | P16 | Privacy coin support | LIC-0185, 0529; CHT-0084, 0158 | Asset eligibility | PRODUCT-SCOPE / admissibility lock | — | Not listable | Exclusion only | Asset registry rejects | — |
 | P17 | "Algorithmic stablecoin support **where currently prohibited**" | LIC-0184, 0529; CHT-0038, 0084; **CHT-0158 omits the qualifier** | Asset eligibility | PRODUCT-SCOPE / admissibility lock | Qualifier "does not authorise, enable or approve the product"; admissibility is an asset-gate decision | Not listable where prohibited | Exclusion only; the qualifier is not an approval | No admission without asset-gate decision | Where it is "currently prohibited" is NOT_STATED_IN_SOURCE; ARC-01 §22 wording (F03) |
-| P18 | "MYR trading pair **where currently prohibited**" | LIC-0187, 0529; CHT-0038, 0084; **CHT-0158 omits the qualifier** | Spot, OTC / pairs | PRODUCT-SCOPE | Same as P17 | Pair not offered where prohibited | Exclusion only | — | Same as P17 (F03) |
+| P18 | "MYR trading pair **where currently prohibited**" | LIC-0187, 0529; CHT-0038, 0084; **CHT-0158 omits the qualifier** | Spot, OTC / pairs | PRODUCT-SCOPE | Same as P17 | Pair not offered where prohibited | Exclusion only | R1 (RV-02): No MYR pair is offered or activatable without an asset-gate decision; where MYR pairs are "currently prohibited" is NOT_STATED_IN_SOURCE and the qualifier is not treated as an approval | Same as P17 (F03) |
 | P19 | Self-custody wallet service | LIC-0192, 0529; CHT-0038, 0084; **CHT-0160 "unless separately approved"** | Custody | PRODUCT-SCOPE | External-wallet interaction for permitted transfers is not a self-custody product (mandate §4: a programme statement, **not** a master statement) | No wallet creation, key backup or seed phrase | Exclusion only | No self-custody journey | Approval path wording (F04) |
-| P20 | Private key custody by AIX unless separately approved / AIX must not hold client private keys in MVP | LIC-0193; CHT-0045 | Custody | CONTROL (conditional) | "unless separately approved"; "in MVP" | — | Custody shown as third-party (synthetic) | — | DEC-015 not accepted |
+| P20 | Private key custody by AIX unless separately approved / AIX must not hold client private keys in MVP | LIC-0193; CHT-0045 | Custody | CONTROL (conditional) | "unless separately approved"; "in MVP" | — | Custody shown as third-party (synthetic) | R1 (RV-02): No MVP flow generates, stores or uses client private keys under AIX control; custody appears only as third-party; the "unless separately approved" path is not assumed (DEC-015 NOT_ACCEPTED) | DEC-015 not accepted |
 | P21 | Securities token trading **through the Money Broking route** | LIC-0177, 0461, 0464; CHT-0159 | Spot, OTC / asset gate | STANDING-grade, every environment (LIC-0464) | Live production securities trading is separately GATED (LIC-0178); Exchange build against synthetic instruments is not prohibited (LIC-0179) | Spot/OTC asset selectors never list security tokens | Not permitted on the MB route, **including synthetic** | Security token cannot be ordered via Spot/OTC | D-3 closure (N-03) |
 | P22 | Unapproved asset listing / admitting securities-featured assets / activation on unresolved classification | LIC-0186, 0016, 0214, 0216, 0462 | All / asset gate | CONTROL | UNRESOLVED is the default | Listing needs registry approval | Synthetic instruments only where designed (LIC-0465) | Unresolved asset cannot activate | Classifier of record (R4-Q3) |
 | P23 | Executing against displayed depth / click-to-trade | LIC-0128, 0135, 0217, 0321, 0393, 0438; LIC-0517; CHT-0086 | Spot | GATED / CONTROL (R3-Q2b) | ARC-00 §20.1 / ARC-01 §10.2C: BUILD behind a product gate, AVAILABLE in non-production | Depth non-clickable | **UNRESOLVED** (F08); PROPOSED: non-clickable in all programme UI until clarified | Clicking depth never creates an order | F08; OD-UXM-18 |
 | P24 | Order types not activated (Stop, Stop-Limit, IOC, FOK, GTC, post-only); executable price target request | LIC-0112, 0127, 0218, 0394, 0400; LIC-0191, 0224, 0324; CHT-0087 | Spot | GATED (product-rule review); executable PTR STANDING per ARC-00 §9.2 | PTR "if retained, must be alert-only and non-resting" (LIC-0324) | Only activated types usable | Display as disabled concept depends on OD-UXM-18 | Non-activated type cannot be submitted | PTR classification (F05) |
 | P25 | Internal fallback pricing during LP outage | LIC-0146, 0210, 0323, 0413 | Spot, OTC | STANDING (§9.2) | — | Prices unavailable during outage | Outage scenario must show no fallback price | No price during outage | — |
 | P26 | Executable quote without a firm/secured LP leg; quote acceptance after expiry | LIC-0097, 0211, 0202, 0411 | Spot, OTC | CONTROL | — | Accept disabled; server-side expiry | Synthetic expiry must be server-authoritative (OD-UXM-18) | Expired quote refused | Item 14 (§N) |
-| P27 | Direct client access to LP account / venue API | LIC-0142, 0208 | Spot, OTC / integration | CONTROL | — | No proxying of venue API | Not permitted | — | — |
+| P27 | Direct client access to LP account / venue API | LIC-0142, 0208 | Spot, OTC / integration | CONTROL | — | No proxying of venue API | Not permitted | R1 (RV-02): A client cannot reach the LP account or venue API or obtain its credentials; no client-facing endpoint proxies venue API calls | — |
 | P28 | Client asset commingling; company/client asset mixing; client money used for AIX costs | LIC-0194, 0195; CHT-0053, 0055 | All / safeguarding | CONTROL | — | Segregated views | Synthetic ledger must keep segregation | No mixed account | DEC-015 |
 | P29 | Off-ledger balance adjustment; manual balance edit; balance update without ledger entry; direct balance editing | LIC-0196, 0197, 0198, 0338, 0407 | All / ledger | CONTROL; permanent bypass prohibition (LIC-0042) | — | No balance edit control anywhere | Not permitted, incl. demo admin | Balance edit refused | — |
 | P30 | Sensitive admin action without audit log; deletion of audit logs; admin modifying own audit trail | LIC-0199, 0207, 0353, 0359; CHT-0098 | All / audit | CONTROL; permanent (LIC-0042) | — | Append-only | Synthetic audit events must be produced and not deletable (INFERRED) | Audit delete refused | — |
 | P31 | Staff self-approval | LIC-0204, 0361; CHT-0098 | All / maker-checker | CONTROL; permanent | — | Approve disabled on own requests | Distinct synthetic actors for maker-checker | Self-approval refused | — |
 | P32 | Feature activation from frontend only; API bypass of disabled features; production activation of locked Exchange features | LIC-0203, 0206, 0205, 0447 | All | CONTROL | — | Server-side activation | A presentation toggle is not activation | API refuses disabled feature | — |
-| P33 | Trade booking without approved status; withdrawal without compliance and settlement checks | LIC-0200, 0201 | All | CONTROL | — | — | Synthetic flows must enforce | — | — |
-| P34 | Naked/unhedged position; inventory above zero | LIC-0088, 0099, 0212 | Spot, OTC | STANDING | — | — | — | — | — |
+| P33 | Trade booking without approved status; withdrawal without compliance and settlement checks | LIC-0200, 0201 | All | CONTROL | — | — | Synthetic flows must enforce | R1 (RV-02): Trade booking for a client without approved status is refused; a withdrawal without completed compliance and settlement checks is refused; an RFQ cannot advance by skipping a required status; no booking, ledger or transfer side effect results | — |
+| P34 | Naked/unhedged position; inventory above zero | LIC-0088, 0099, 0212 | Spot, OTC | STANDING | — | — | — | R1 (RV-02): No partial fill, hedge failure or position leaves AIX inventory above zero or a naked position; the flow voids, re-quotes or reverses instead | — |
 | P35 | Control bypass (audit, permission, KYC, AML, Travel Rule, ledger/balance direct edit, client approval, LP settlement approval, break-glass logging) | LIC-0042, 0545; CHT-0176 | All | Permanent, every environment | — | No bypass affordance | **Not permitted in demos** (persona switching must not bypass) | Each bypass refused | — |
 | P36 | Real execution in DEMO (route a real order, move real money, settle, issue); real PII or live credentials outside production | LIC-0044…0049; CHT-0172, 0174 | All | Every non-production environment | DEMO non-live "unless the applicable environment design explicitly permits otherwise" (ARC-00 only; F07) | — | Binding on the programme | Network-isolation tests | Which design may permit (F07) |
 | P37 | Exchange matching engine reachable from MB modules | LIC-0489…0493, 0528; CHT-0119, 0163 | Exchange / Spot | STANDING | — | Domain separation | Simulation must keep the domains separate | No MB → EXO path | — |
 | P38 | Retail onboarding | LIC-0269; CHT-0041, 0089 | All | CONTROL (unless separately approved) | Future retail needs approval, documentation, risk assessment and flag change | Retail applicant blocked | — | Retail cannot complete onboarding | — |
 | P39 | Citing ARC-00 as approving any listed item; asserting Exchange approval scope; describing LFSA-DMB-2025 as effective before 1 Jan 2027 | LIC-0569, 0476, 0547 | All / representation | Representation | — | — | Demo copy must comply | Copy review | — |
-| P40 | Native mobile app (delivery scope) | CHT-0090 | All | Out of delivery scope for this phase (not a licence prohibition) | — | — | Not planned this phase (INFERRED) | — | Responsive web not excluded (INFERRED) |
+| P40 | Native mobile app (delivery scope) | CHT-0090 | All | Out of delivery scope for this phase (not a licence prohibition) | — | — | Not planned this phase (INFERRED) | R1 (RV-02): Delivery-scope check: no native mobile app deliverable is planned this phase (not an application test; P40 has no PROHIBITED member) | Responsive web not excluded (INFERRED) |
 
 **Explicit examination of the instruction §17 list:**
 - derivatives P12;
@@ -417,6 +417,132 @@ No permission is created here. Whether any stakeholder needs a direct login is n
 - market making P5;
 - self-custody wallet functionality P19;
 - unauthorised product activation P22, P32, LIC-0017 and LIC-0530.
+
+
+### L.1 Prohibition groups added by R1 (RV-01): P41–P55
+
+R1 added these groups because no existing group could represent the records faithfully (reason per group). Product-specific prohibitions stay product-specific; a permanent prohibition is never described as an MVP limitation. Test intents are **PROPOSED**; executable test design remains C-16. No error code or interface behaviour is specified.
+
+| # | Prohibition | Authoritative source | Records | Product / domain | Scope | Class | Applicable environment | Conditions | Exceptions and carve-outs | Negative-test intent (PROPOSED) | Why a new group |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| P41 | Activating a venue for routing before due diligence is recorded and the notification period has elapsed | ARC-00 §7A gate 6 L821; §8A F2 L934 (LFSA-MB-2024 ¶7.5 cited by the master, not verified here: C-02a) | LIC-0169, LIC-0215 | SPOT, OTC / venue and LP routing | Activation of a specific venue for routing (venue registry) | CONTROL / GATED (§8A NEW LOCK F2, class F) | Activation for live routing (PRODUCTION). Non-production venues are mock or sandbox only (§1.E, §12.5 item 12). Whether the gate also binds sandbox venue configuration is NOT_STATED_IN_SOURCE | Due diligence recorded **and** the notification period elapsed (L821 says "the notification period"; L934 says "the seven-day prior notification") | None stated. "Gate 6 is an external dependency with a waiting period, not a configuration toggle" (L821) | An operator or configuration attempt to make a venue routable while due diligence is unrecorded or the notification period has not elapsed is refused by the venue registry; the venue stays non-routable and no order is routed to it; the refused attempt is evidenced (INFERRED). | Venue activation lock (§8A F2) had no P-group |
+| P42 | Releasing a digital-asset transfer with missing required Travel Rule data; post-facto Travel Rule submission as the design | ARC-00 §10.4 items 6, 7 and 15 (L1153, L1154, L1162); §16 L1964 `travel_rule_block_on_missing_data = true` | LIC-0294, LIC-0295, LIC-0574 | ALL, wherever digital-asset transfers occur (§10.4 item 1) | Digital-asset transfers subject to Travel Rule data capture | CONTROL (Travel Rule) | Every environment in which the transfer capability is built; non-production transfers are synthetic (§1.E) | "required Travel Rule data" (item 6); item 15 adds "where required" while §16 L1964 is unqualified (RV-04a; F10 extension; OD-UXM-26). Which data is required, and the threshold (`travel_rule_threshold = to_be_defined`, L1961), are NOT_STATED_IN_SOURCE | No exception permission is stated. Exceptions must be recorded (item 9, LIC-0297); sunrise-issue and self-hosted-wallet handling are to be defined (items 12, 14) | A digital-asset transfer whose required Travel Rule data is missing is not released and is not posted as complete; it is held with a recorded reason; no movement occurs; a design that relies on post-facto submission fails design review. No threshold, mandatory field set or exception path is assumed (C-02a). | Travel Rule missing-data restriction had no P-group |
+| P43 | Settlement sequencing that creates AIX exposure; absorbing FX movement | ARC-01 §9.4 rules 2-3 (L512-513); §9.5 rule 6 (L544) | CHT-0061, CHT-0062, CHT-0072 | CHT-0061 ALL; CHT-0062 SPOT, OTC; CHT-0072 ALL incl. PAY (FX conversion) | Ledger credit timing, LP payment release, FX movement between quote and settlement | CONTROL (financial integrity) | Every environment in which settlement or FX conversion is built; synthetic in non-production | CHT-0061 applies "where doing so creates AIX exposure"; CHT-0062 applies "unless an approved DvP or safeguarded settlement mechanism exists"; CHT-0072 applies "unless separately approved as a permitted model" | The three source carve-outs above. None is approved (DEC-015 NOT_ACCEPTED; OD-UXM decisions OPEN) | (a) No final client ledger credit is posted before confirmed bank or custodian receipt where that would create AIX exposure; (b) an LP payment release is refused until the client-side asset or fund control is confirmed, absent an approved DvP or safeguarded mechanism; (c) an FX movement between quote and settlement is not booked to AIX (void or re-quote, ARC-01 §9.5 rule 7) absent a separately approved model. No AIX exposure entry results; each refusal is evidenced. | Settlement and FX prohibitions had no P-group |
+| P44 | Redistributing external counterparty, venue or market-data-provider data without the required rights | ARC-00 §7.2 item 7 (L636); related §16 L1957 `lp_market_data_redistribution_licensed = required`; ARC-01 §22 item 17 (L1451, "confirmed before production") | LIC-0126 | SPOT, OTC / market data | Display, export or API redistribution of third-party market data | CONTROL (third-party data rights) | Wherever third-party data is displayed or redistributed; rights confirmation is a production-readiness prerequisite in ARC-01 (CHT-0161) | "without the required market-data rights"; the rights scope is NOT_STATED_IN_SOURCE | None stated | Third-party market data is not exposed to clients or third parties through UI, export or API beyond the recorded rights; such a request is refused and no data leaves the permitted scope. | Market-data redistribution prohibition had no P-group |
+| P45 | Trading, depositing or withdrawing by rejected, suspended or frozen clients | ARC-00 §10.2 items 4-6 (L1096-1098); §12.1 item 10 (L1411) | LIC-0260, LIC-0261, LIC-0262, LIC-0412 | ALL | Client-status restrictions on trading, deposit and withdrawal | CONTROL (client eligibility) | Every environment (never bypassed; synthetic clients in non-production) | Rejected: cannot trade. Suspended: cannot trade, deposit or withdraw. Frozen: cannot withdraw. Whether a frozen client may trade or deposit is NOT_STATED_IN_SOURCE and is not assumed | None stated | A rejected client's trade request is refused; a suspended client's trade, deposit and withdrawal requests are refused; a frozen client's withdrawal request is refused. No order, quote acceptance, ledger movement or transfer is created; the refusal reason and actor are evidenced. | Client-status prohibitions had no P-group |
+| P46 | Client access to another client's data | ARC-00 §12.1 item 7 (L1408) | LIC-0409 | ALL | Any UI, export or API data path | CONTROL (data protection) | Every environment | Unconditional in the source | None stated. Staff access is governed by permission checks (P35), not by this group | A client principal requesting another client's account, orders, balances, documents or statements through any UI, export or API path receives no data; the request is refused and evidenced. | Cross-client data access prohibition had no P-group |
+| P47 | Customer Support approving KYC, processing settlement or changing financial records | ARC-01 §11.5 items 6-8 (L798-800) | CHT-0096 | ALL | Customer Support role permissions | CONTROL (role permission; segregation of duties) | Every environment | Applies to the Customer Support user group | None stated. Other roles' permissions belong to C-04 (Role Matrix) | A Customer Support actor's attempt to approve KYC, process settlement or change a financial record is refused; no KYC status, settlement state or financial record changes; the attempt is evidenced. | Customer Support negative permissions had no P-group |
+| P48 | Indicative LP depth becoming a continuous executable order-book stream | ARC-01 §22 item 19 (L1453); §29 L1879 `lp_depth_stream_mode = indicative_snapshot_not_continuous` | CHT-0162, CHT-0195 | SPOT / market data | Delivery mode of LP depth to clients | CONTROL (MB boundary); related to P23 and F08 but distinct | NOT_STATED_IN_SOURCE; the source wording is unqualified (INFERRED: every environment) | Unqualified in the source | None stated | LP depth reaches clients only as indicative snapshots; no client-facing feed or API exposes it as a continuous executable order-book stream; no order is created from a depth update. | Depth-stream constraint had no P-group; P23 (click-to-trade, F08) cannot represent it faithfully |
+| P49 | Frontend trust-boundary prohibitions (ARC-00 §12.3 items 7, 8, 9, 14) | ARC-00 §12.3 items 7, 8, 9 and 14 (L1441, L1442, L1443, L1448) | LIC-0432, LIC-0433, LIC-0434, LIC-0439 | ALL; item 14 SPOT, OTC, PAY | Client-facing frontend code and storage | CONTROL (frontend rule) | Every environment in which a frontend exists (R-UI). Whether items 9 and 14 bind a synthetic ledger or clock is OPEN (N-01, OD-UXM-18): a conflict arises only if that ledger or clock runs in browser code (INFERRED) | Unconditional in the source | None stated; any synthetic-mode interpretation is OD-UXM-18 | No client-facing view exposes internal system settings; no secret is present in client bundles or browser storage; displayed final balances are ledger-provided, not computed in the UI; changing the device clock does not change a quote-expiry outcome. | Frontend prohibitions 7, 8, 9 and 14 had no P-group |
+| P50 | Secrets and sensitive data in code, production logs and AI prompts | ARC-00 §12.5 items 4-5 (L1473-1474); ARC-01 §28.5 items 1-3 (L1785-1787) | LIC-0450, CHT-0187 | ALL | Source code, production logs, AI-tool prompts | CONTROL (security) | LIC-0450: PRODUCTION secrets and logs (RV-03). CHT-0187: all AI-assisted development activity | As worded in each source item | None stated | Secret scanning finds no production secret in source code; production logs contain no passwords, tokens or sensitive documents; no real client PII, production secret, API or private key, token, password or live LP credential appears in AI prompts (process evidence, not an application test). | Secret-handling prohibitions had no P-group |
+| P51 | Weakening, renaming or reusing runtime guards, seeded identifiers, the exchange.* namespace or the sealed baseline | ARC-00 Banner v1.6 L35-39; §2A rule 4 (L335); §7.7 (L791); §9.2 (L995); §9A (L1045-1064); §12E.5 (L1704); §25.3 (L2421-2438) | LIC-0002, LIC-0067, LIC-0165, LIC-0223, LIC-0239, LIC-0240, LIC-0241, LIC-0245, LIC-0494, LIC-0567 | ALL (MB-boundary identifiers concern SPOT, OTC) | Code, configuration, seeded identifiers, sealed hash | STANDING (MB-boundary namespace) / CONTROL (change control) | Every environment (code and configuration) | Changes only through the named, separately authorised migration (MIG-001…MIG-010; MIG-008 for the reseal); none is authorised | The named migrations, once separately authorised | A change that renames a seeded identifier, reuses the exchange.* namespace, removes or weakens the exchange.-prefix mutation block, the boot-time route-guard fragments or assertNoExchangeRuntime, or relabels or reseals the CFG-01 vendored baseline without its authorising migration is rejected in review or CI; a runtime attempt to set an exchange.* MB-boundary identifier is refused. | Guard and identifier preservation prohibitions had no P-group |
+| P52 | Collapsing the capability-state model, propagating non-production state, or activating without an affirmative decision | ARC-00 §1.A L141; §1.B items 1, 8, 9 (L148, L154, L155); §1.D rule 1 (L192); §1.E rule 3 (L251); §21A rule 1 (L2269); §23 (L2326-2328) | LIC-0009, LIC-0011, LIC-0017, LIC-0018, LIC-0029, LIC-0050, LIC-0539, LIC-0550 | ALL | Capability state model and activation decisions | CONTROL (fail-closed capability model) | State-model rules: every environment. Activation rules: PRODUCTION_ACTIVATION_STATE (RV-03 disposition of LIC-0017) | Activation requires an affirmative decision; §23 questions close only by external confirmation recorded as the master requires | None | No capability record exposes one combined enabled field for the four states; a capability whose activation decision is absent, unknown or unresolved is denied; non-production configuration is not inherited by PRODUCTION without an affirmative maker-checker promotion; no artefact answers a §23 question or opens production activation on it; no ungated trading path exists. | Capability-model prohibitions had no P-group |
+| P53 | Lifting, reclassifying or making reachable a permanent prohibition | ARC-00 §1.D.4 (L213-220, L231); §12C (L1610); §21A rule 6 (L2287); ARC-01 §6.3 (L321-322); §16.5 item 13 (L1276-1277) | LIC-0034, LIC-0041, LIC-0477, LIC-0544, CHT-0034, CHT-0142 | SPOT, OTC and every MB-domain module | The P1-P6 permanent prohibitions | STANDING (no activation path) | Every environment including DEVELOPMENT | Unconditional | None. An Exchange approval of any scope does not unlock Model C (LIC-0477) | No environment value, capability state, feature flag, permission grant, configuration, kill switch, Charter change or Exchange approval enables a P1-P6 capability; any such attempt is refused or rejected in review; no state model contains a reachable enabled state for a permanent prohibition. | The general non-liftability rules had no P-group; P1-P6 name the capabilities, not the non-liftability rule |
+| P54 | Treating the legal entity as a ledger account; parallel membership systems; re-implementing the shared core | ARC-00 §2C (L379, L382); §12B.1 (L1554); DEC-011 | LIC-0075, LIC-0078, LIC-0468 | ALL; LIC-0468 RWA | Account hierarchy and shared institutional core | CONTROL (architecture boundary) | Every environment | Unconditional | None stated | No ledger posting or balance attaches directly to a legal-entity record; no second organisation-membership store grants authority outside the client-membership and IAM chain; RWA modules use the shared identity, KYB/UBO, AML, account, registry, ledger, settlement, reconciliation and audit services instead of re-implementing them (architecture-review evidence). | Account-hierarchy prohibitions had no P-group |
+| P55 | Delivery-sequencing, historical-record and AI-tooling process prohibitions | ARC-00 §2A rule 3 (L334); §7.5 (L737); ARC-01 §15.3 (L1177); §27 (L1722); §28.5 items 7-9 (L1791-1793); §31 (L1920) | LIC-0066, LIC-0158, CHT-0133, CHT-0183, CHT-0189, CHT-0197 | ALL | Governance and delivery process | GOVERNANCE / PROCESS | NOT_APPLICABLE to runtime environments, except CHT-0189 item 7 (production feature flags) | As worded | None stated. LIC-0510 (ARC-00 §17, "should") is related but reclassified RECOMMENDED by RV-10, so it is not a prohibited member | Review evidence shows no historical record silently rewritten; no provider hard-coded in the licence-scope baseline; no coding before a reviewed blueprint; build order not starting with the trading screen; the §31 historical prompt not used to gate work; no direct AI-tool write path to production feature flags or licence locks; AI output passing pull request, test and review (process evidence, not application tests). | Process prohibitions had no P-group |
+
+### L.2 Records added to existing groups by R1 (RV-01)
+
+Each record below was a PROHIBITED record not cited by any P1–P40 row. Its own negative-test intent is in its register record (field F, marked `R1 (RV-02)`). Group negative-test intents that were "—" (P7, P14, P15, P18, P20, P27, P33, P34, P40) are now filled in the table above (marked R1).
+
+| Group | Records added by R1 |
+|---|---|
+| P1 | LIC-0120, LIC-0252, LIC-0320, LIC-0390, LIC-0397, LIC-0404, LIC-0477, LIC-0500, LIC-0521, CHT-0011, CHT-0157 |
+| P2 | LIC-0115, LIC-0120, LIC-0123, LIC-0143, LIC-0223, LIC-0320, LIC-0387, LIC-0437 |
+| P4 | CHT-0195 |
+| P8 | LIC-0063, LIC-0065, LIC-0071, LIC-0125, LIC-0391, CHT-0007 |
+| P10 | LIC-0100, LIC-0152, LIC-0156 |
+| P11 | LIC-0223, LIC-0240 |
+| P12 | LIC-0110, LIC-0172, LIC-0226, LIC-0500 |
+| P19 | CHT-0043 |
+| P20 | CHT-0043 |
+| P22 | LIC-0472 |
+| P24 | LIC-0386, LIC-0402 |
+| P29 | LIC-0441 |
+| P30 | LIC-0408, LIC-0441 |
+| P32 | LIC-0006, LIC-0219, LIC-0233, LIC-0405, LIC-0406, LIC-0472, LIC-0474, CHT-0120 |
+| P33 | LIC-0312 |
+| P34 | LIC-0151 |
+| P35 | LIC-0406, LIC-0408, LIC-0410, CHT-0002, CHT-0189 |
+| P36 | LIC-0455 |
+| P37 | CHT-0034, CHT-0195 |
+| P39 | LIC-0006, LIC-0007, LIC-0009, LIC-0019, LIC-0059, LIC-0064, LIC-0402, LIC-0474, LIC-0475, LIC-0478, LIC-0484, CHT-0003, CHT-0008 |
+| P50 | LIC-0433 |
+
+### L.3 Complete group index (all prohibited records; R1)
+
+Derived mechanically from the P1–P55 rows and the register classifications after R1. "Sources" lists the section and lines of each prohibited member (register record heading). Conditions, exceptions and carve-outs are in each group's row ("Qualifiers and carve-outs" for P1–P40).
+
+| Group | Prohibited members | Count | Sources of the prohibited members | Other cited records (not PROHIBITED) |
+|---|---|---:|---|---|
+| P1 | CHT-0011, CHT-0033, CHT-0083, CHT-0105, CHT-0157, LIC-0014, LIC-0035, LIC-0057, LIC-0089, LIC-0120, LIC-0121, LIC-0132, LIC-0144, LIC-0162, LIC-0189, LIC-0252, LIC-0320, LIC-0390, LIC-0397, LIC-0404, LIC-0477, LIC-0500, LIC-0518, LIC-0521, LIC-0563 | 25 | CHT-0011: ARC-01 §3, L193–197; CHT-0033: ARC-01 §6.3, L307–320; CHT-0083: ARC-01 §10.2A, L673–685; CHT-0105: ARC-01 §12.6, L916–926; CHT-0157: ARC-01 §22, L1439; LIC-0014: ARC-00 §1.B, L151; LIC-0035: ARC-00 §1.D.4, L224; LIC-0057: ARC-00 §2.1, L300; LIC-0089: ARC-00 §4.1, L418; LIC-0120: ARC-00 §7.2, L628–630; LIC-0121: ARC-00 §7.2, L631; LIC-0132: ARC-00 §7.3, L689–699; LIC-0144: ARC-00 §7.4, L714–715; LIC-0162: ARC-00 §7.7, L771–785; LIC-0189: ARC-00 §8.1, L851; LIC-0252: ARC-00 §10.1, L1084; LIC-0320: ARC-00 §10.6, L1192–1196; LIC-0390: ARC-00 §11.2, L1323; LIC-0397: ARC-00 §11A, L1360–1362; LIC-0404: ARC-00 §12.1, L1403; LIC-0477: ARC-00 §12C, L1610; LIC-0500: ARC-00 §13.2, L1778–1799; LIC-0518: ARC-00 §20.1, L2143–2145; LIC-0521: ARC-00 §20.2, L2155; LIC-0563: ARC-00 §23, L2352 | CHT-0113, LIC-0164 |
+| P2 | CHT-0033, CHT-0083, CHT-0105, LIC-0036, LIC-0115, LIC-0120, LIC-0122, LIC-0123, LIC-0143, LIC-0188, LIC-0223, LIC-0320, LIC-0387, LIC-0403, LIC-0437, LIC-0518 | 16 | CHT-0033: ARC-01 §6.3, L307–320; CHT-0083: ARC-01 §10.2A, L673–685; CHT-0105: ARC-01 §12.6, L916–926; LIC-0036: ARC-00 §1.D.4, L225; LIC-0115: ARC-00 §6.1, L586; LIC-0120: ARC-00 §7.2, L628–630; LIC-0122: ARC-00 §7.2, L632; LIC-0123: ARC-00 §7.2, L633; LIC-0143: ARC-00 §7.4, L713; LIC-0188: ARC-00 §8.1, L850; LIC-0223: ARC-00 §9.2, L995; LIC-0320: ARC-00 §10.6, L1192–1196; LIC-0387: ARC-00 §11.2, L1318–1320; LIC-0403: ARC-00 §12.1, L1402; LIC-0437: ARC-00 §12.3, L1446; LIC-0518: ARC-00 §20.1, L2143–2145 | — |
+| P3 | CHT-0033, CHT-0083, LIC-0037, LIC-0089, LIC-0189 | 5 | CHT-0033: ARC-01 §6.3, L307–320; CHT-0083: ARC-01 §10.2A, L673–685; LIC-0037: ARC-00 §1.D.4, L226; LIC-0089: ARC-00 §4.1, L418; LIC-0189: ARC-00 §8.1, L851 | — |
+| P4 | CHT-0023, CHT-0083, CHT-0156, CHT-0195, LIC-0015, LIC-0038, LIC-0083, LIC-0173, LIC-0518 | 9 | CHT-0023: ARC-01 §5, L239–242; CHT-0083: ARC-01 §10.2A, L673–685; CHT-0156: ARC-01 §22, L1437–1438; CHT-0195: ARC-01 §29, L1878–1884; LIC-0015: ARC-00 §1.B, L152; LIC-0038: ARC-00 §1.D.4, L227; LIC-0083: ARC-00 §4.1, L412; LIC-0173: ARC-00 §8.1, L837; LIC-0518: ARC-00 §20.1, L2143–2145 | LIC-0251 |
+| P5 | LIC-0013, LIC-0039, LIC-0085, LIC-0175, LIC-0389, LIC-0572 | 6 | LIC-0013: ARC-00 §1.B, L150; LIC-0039: ARC-00 §1.D.4, L228; LIC-0085: ARC-00 §4.1, L414; LIC-0175: ARC-00 §8.1, L839; LIC-0389: ARC-00 §11.2, L1322; LIC-0572: ARC-00 §9A, L1054 | — |
+| P6 | LIC-0040, LIC-0086 | 2 | LIC-0040: ARC-00 §1.D.4, L229; LIC-0086: ARC-00 §4.1, L415 | — |
+| P7 | CHT-0023, CHT-0040, LIC-0012, LIC-0084, LIC-0174 | 5 | CHT-0023: ARC-01 §5, L239–242; CHT-0040: ARC-01 §7.2, L384–397; LIC-0012: ARC-00 §1.B, L149; LIC-0084: ARC-00 §4.1, L413; LIC-0174: ARC-00 §8.1, L838 | — |
+| P8 | CHT-0006, CHT-0007, LIC-0010, LIC-0063, LIC-0065, LIC-0071, LIC-0108, LIC-0125, LIC-0315, LIC-0391, LIC-0392 | 11 | CHT-0006: ARC-01 §2, L145–153; CHT-0007: ARC-01 §2, L155–159; LIC-0010: ARC-00 §1.B, L145–147; LIC-0063: ARC-00 §2A, L331; LIC-0065: ARC-00 §2A, L333; LIC-0071: ARC-00 §2B, L358; LIC-0108: ARC-00 §6, L561–567; LIC-0125: ARC-00 §7.2, L635; LIC-0315: ARC-00 §10.6, L1186; LIC-0391: ARC-00 §11.2, L1324; LIC-0392: ARC-00 §11.2, L1325 | — |
+| P9 | CHT-0083, LIC-0124, LIC-0388 | 3 | CHT-0083: ARC-01 §10.2A, L673–685; LIC-0124: ARC-00 §7.2, L634; LIC-0388: ARC-00 §11.2, L1321 | CHT-0035 |
+| P10 | CHT-0040, LIC-0087, LIC-0092, LIC-0100, LIC-0152, LIC-0156, LIC-0190, LIC-0209, LIC-0413 | 9 | CHT-0040: ARC-01 §7.2, L384–397; LIC-0087: ARC-00 §4.1, L416; LIC-0092: ARC-00 §4.2, L432–440; LIC-0100: ARC-00 §4.3, L459; LIC-0152: ARC-00 §7.6, L726; LIC-0156: ARC-00 §7.6, L731; LIC-0190: ARC-00 §8.1, L852; LIC-0209: ARC-00 §8.3, L877; LIC-0413: ARC-00 §12.1, L1412–1413 | — |
+| P11 | CHT-0083, CHT-0105, LIC-0111, LIC-0223, LIC-0240 | 5 | CHT-0083: ARC-01 §10.2A, L673–685; CHT-0105: ARC-01 §12.6, L916–926; LIC-0111: ARC-00 §6, L575; LIC-0223: ARC-00 §9.2, L995; LIC-0240: ARC-00 §9A, L1053 | — |
+| P12 | CHT-0038, CHT-0084, LIC-0110, LIC-0172, LIC-0176, LIC-0226, LIC-0500, LIC-0529 | 8 | CHT-0038: ARC-01 §6.5, L351–355; CHT-0084: ARC-01 §10.2B, L687–699; LIC-0110: ARC-00 §6, L573–574; LIC-0172: ARC-00 §8, L831; LIC-0176: ARC-00 §8.1, L840; LIC-0226: ARC-00 §9.2, L998–999; LIC-0500: ARC-00 §13.2, L1778–1799; LIC-0529: ARC-00 §20.6, L2213–2224 | — |
+| P13 | CHT-0084, LIC-0180, LIC-0529 | 3 | CHT-0084: ARC-01 §10.2B, L687–699; LIC-0180: ARC-00 §8.1, L842; LIC-0529: ARC-00 §20.6, L2213–2224 | — |
+| P14 | CHT-0084, LIC-0181, LIC-0529 | 3 | CHT-0084: ARC-01 §10.2B, L687–699; LIC-0181: ARC-00 §8.1, L843; LIC-0529: ARC-00 §20.6, L2213–2224 | — |
+| P15 | CHT-0084, LIC-0182, LIC-0183, LIC-0529 | 4 | CHT-0084: ARC-01 §10.2B, L687–699; LIC-0182: ARC-00 §8.1, L844; LIC-0183: ARC-00 §8.1, L845; LIC-0529: ARC-00 §20.6, L2213–2224 | — |
+| P16 | CHT-0084, CHT-0158, LIC-0185, LIC-0529 | 4 | CHT-0084: ARC-01 §10.2B, L687–699; CHT-0158: ARC-01 §22, L1440–1442; LIC-0185: ARC-00 §8.1, L847; LIC-0529: ARC-00 §20.6, L2213–2224 | — |
+| P17 | CHT-0038, CHT-0084, CHT-0158, LIC-0184, LIC-0529 | 5 | CHT-0038: ARC-01 §6.5, L351–355; CHT-0084: ARC-01 §10.2B, L687–699; CHT-0158: ARC-01 §22, L1440–1442; LIC-0184: ARC-00 §8.1, L846; LIC-0529: ARC-00 §20.6, L2213–2224 | — |
+| P18 | CHT-0038, CHT-0084, CHT-0158, LIC-0187, LIC-0529 | 5 | CHT-0038: ARC-01 §6.5, L351–355; CHT-0084: ARC-01 §10.2B, L687–699; CHT-0158: ARC-01 §22, L1440–1442; LIC-0187: ARC-00 §8.1, L849; LIC-0529: ARC-00 §20.6, L2213–2224 | — |
+| P19 | CHT-0038, CHT-0043, CHT-0084, LIC-0192, LIC-0529 | 5 | CHT-0038: ARC-01 §6.5, L351–355; CHT-0043: ARC-01 §9, L424–426; CHT-0084: ARC-01 §10.2B, L687–699; LIC-0192: ARC-00 §8.2, L857; LIC-0529: ARC-00 §20.6, L2213–2224 | CHT-0160 |
+| P20 | CHT-0043, CHT-0045 | 2 | CHT-0043: ARC-01 §9, L424–426; CHT-0045: ARC-01 §9.1, L439 | LIC-0193 |
+| P21 | LIC-0177, LIC-0461, LIC-0464 | 3 | LIC-0177: ARC-00 §8.1, L841; LIC-0461: ARC-00 §12A, L1509; LIC-0464: ARC-00 §12A, L1516 | CHT-0159 |
+| P22 | LIC-0016, LIC-0186, LIC-0214, LIC-0216, LIC-0472 | 5 | LIC-0016: ARC-00 §1.B, L153; LIC-0186: ARC-00 §8.1, L848; LIC-0214: ARC-00 §8A, L933; LIC-0216: ARC-00 §8A, L935; LIC-0472: ARC-00 §12B.2, L1583–1585 | LIC-0462 |
+| P23 | LIC-0128, LIC-0135, LIC-0217, LIC-0321, LIC-0438 | 5 | LIC-0128: ARC-00 §7.2, L641; LIC-0135: ARC-00 §7.4, L705; LIC-0217: ARC-00 §8A, L936; LIC-0321: ARC-00 §10.6, L1197; LIC-0438: ARC-00 §12.3, L1447 | CHT-0086, LIC-0393, LIC-0517 |
+| P24 | CHT-0087, LIC-0127, LIC-0191, LIC-0218, LIC-0224, LIC-0386, LIC-0402 | 7 | CHT-0087: ARC-01 §10.2C, L707; LIC-0127: ARC-00 §7.2, L637; LIC-0191: ARC-00 §8.1, L853; LIC-0218: ARC-00 §8A, L937; LIC-0224: ARC-00 §9.2, L996; LIC-0386: ARC-00 §11.1, L1314; LIC-0402: ARC-00 §11B, L1394 | LIC-0112, LIC-0324, LIC-0394, LIC-0400 |
+| P25 | LIC-0146, LIC-0210, LIC-0323, LIC-0413 | 4 | LIC-0146: ARC-00 §7.4, L717; LIC-0210: ARC-00 §8.3, L878; LIC-0323: ARC-00 §10.6, L1199–1201; LIC-0413: ARC-00 §12.1, L1412–1413 | — |
+| P26 | LIC-0097, LIC-0202, LIC-0211, LIC-0411 | 4 | LIC-0097: ARC-00 §4.3, L455; LIC-0202: ARC-00 §8.3, L870; LIC-0211: ARC-00 §8.3, L879; LIC-0411: ARC-00 §12.1, L1410 | — |
+| P27 | LIC-0142, LIC-0208 | 2 | LIC-0142: ARC-00 §7.4, L712; LIC-0208: ARC-00 §8.3, L876 | — |
+| P28 | CHT-0055, LIC-0194, LIC-0195 | 3 | CHT-0055: ARC-01 §9.2, L469; LIC-0194: ARC-00 §8.2, L859; LIC-0195: ARC-00 §8.2, L860 | CHT-0053 |
+| P29 | LIC-0196, LIC-0197, LIC-0198, LIC-0338, LIC-0407, LIC-0441 | 6 | LIC-0196: ARC-00 §8.2, L861; LIC-0197: ARC-00 §8.2, L862; LIC-0198: ARC-00 §8.3, L866; LIC-0338: ARC-00 §10.8, L1227; LIC-0407: ARC-00 §12.1, L1406; LIC-0441: ARC-00 §12.4, L1453–1454 | — |
+| P30 | LIC-0199, LIC-0207, LIC-0353, LIC-0359, LIC-0408, LIC-0441 | 6 | LIC-0199: ARC-00 §8.3, L867; LIC-0207: ARC-00 §8.3, L875; LIC-0353: ARC-00 §10.9, L1250; LIC-0359: ARC-00 §10.9, L1263; LIC-0408: ARC-00 §12.1, L1407; LIC-0441: ARC-00 §12.4, L1453–1454 | CHT-0098 |
+| P31 | LIC-0204, LIC-0361 | 2 | LIC-0204: ARC-00 §8.3, L872; LIC-0361: ARC-00 §10.10, L1268 | CHT-0098 |
+| P32 | CHT-0120, LIC-0006, LIC-0203, LIC-0205, LIC-0206, LIC-0219, LIC-0233, LIC-0405, LIC-0406, LIC-0447, LIC-0472, LIC-0474 | 12 | CHT-0120: ARC-01 §12A.6, L1043–1044; LIC-0006: ARC-00 §1.A, L135; LIC-0203: ARC-00 §8.3, L871; LIC-0205: ARC-00 §8.3, L873; LIC-0206: ARC-00 §8.3, L874; LIC-0219: ARC-00 §8A, L938; LIC-0233: ARC-00 §9.3, L1035; LIC-0405: ARC-00 §12.1, L1404; LIC-0406: ARC-00 §12.1, L1405; LIC-0447: ARC-00 §12.5, L1470; LIC-0472: ARC-00 §12B.2, L1583–1585; LIC-0474: ARC-00 §12C, L1593–1601 | — |
+| P33 | LIC-0200, LIC-0201, LIC-0312 | 3 | LIC-0200: ARC-00 §8.3, L868; LIC-0201: ARC-00 §8.3, L869; LIC-0312: ARC-00 §10.5, L1177 | — |
+| P34 | LIC-0088, LIC-0099, LIC-0151, LIC-0212 | 4 | LIC-0088: ARC-00 §4.1, L417; LIC-0099: ARC-00 §4.3, L457–458; LIC-0151: ARC-00 §7.6, L725; LIC-0212: ARC-00 §8.3, L880 | — |
+| P35 | CHT-0002, CHT-0176, CHT-0189, LIC-0042, LIC-0406, LIC-0408, LIC-0410, LIC-0545 | 8 | CHT-0002: ARC-01 Banner v1.5, L71–76; CHT-0176: ARC-01 §26.1, L1630–1632; CHT-0189: ARC-01 §28.5, L1791–1793; LIC-0042: ARC-00 §1.D.4, L233; LIC-0406: ARC-00 §12.1, L1405; LIC-0408: ARC-00 §12.1, L1407; LIC-0410: ARC-00 §12.1, L1409; LIC-0545: ARC-00 §21A, L2289 | — |
+| P36 | CHT-0172, CHT-0174, LIC-0044, LIC-0045, LIC-0046, LIC-0047, LIC-0048, LIC-0049, LIC-0455 | 9 | CHT-0172: ARC-01 §26.1, L1616–1618; CHT-0174: ARC-01 §26.1, L1621–1622; LIC-0044: ARC-00 §1.E, L249; LIC-0045: ARC-00 §1.E, L249; LIC-0046: ARC-00 §1.E, L249; LIC-0047: ARC-00 §1.E, L249; LIC-0048: ARC-00 §1.E, L249; LIC-0049: ARC-00 §1.E, L250; LIC-0455: ARC-00 §12.5, L1482 | — |
+| P37 | CHT-0034, CHT-0119, CHT-0163, CHT-0195, LIC-0489, LIC-0490, LIC-0491, LIC-0492, LIC-0493, LIC-0528 | 10 | CHT-0034: ARC-01 §6.3, L321–322; CHT-0119: ARC-01 §12A.6, L1031–1041; CHT-0163: ARC-01 §22, L1454; CHT-0195: ARC-01 §29, L1878–1884; LIC-0489: ARC-00 §12E.4, L1690–1692; LIC-0490: ARC-00 §12E.4, L1696; LIC-0491: ARC-00 §12E.4, L1697; LIC-0492: ARC-00 §12E.4, L1698; LIC-0493: ARC-00 §12E.4, L1699–1700; LIC-0528: ARC-00 §20.5, L2209 | — |
+| P38 | CHT-0089, LIC-0269 | 2 | CHT-0089: ARC-01 §10.2D, L713; LIC-0269: ARC-00 §10.2A, L1110–1119 | CHT-0041 |
+| P39 | CHT-0003, CHT-0008, LIC-0006, LIC-0007, LIC-0009, LIC-0019, LIC-0059, LIC-0064, LIC-0402, LIC-0474, LIC-0475, LIC-0476, LIC-0478, LIC-0484, LIC-0547, LIC-0569 | 16 | CHT-0003: ARC-01 Banner v1.5, L78–83; CHT-0008: ARC-01 §3, L165; LIC-0006: ARC-00 §1.A, L135; LIC-0007: ARC-00 §1.A, L135; LIC-0009: ARC-00 §1.A, L141; LIC-0019: ARC-00 §1.C, L159; LIC-0059: ARC-00 §2.2, L311; LIC-0064: ARC-00 §2A, L332; LIC-0402: ARC-00 §11B, L1394; LIC-0474: ARC-00 §12C, L1593–1601; LIC-0475: ARC-00 §12C, L1605–1606; LIC-0476: ARC-00 §12C, L1608; LIC-0478: ARC-00 §12D, L1616–1618; LIC-0484: ARC-00 §12D, L1645; LIC-0547: ARC-00 §22, L2297–2305; LIC-0569: ARC-00 §26, L2478–2487 | — |
+| P40 | — | 0 | — | CHT-0090 |
+| P41 | LIC-0169, LIC-0215 | 2 | LIC-0169: ARC-00 §7A, L821; LIC-0215: ARC-00 §8A, L934 | — |
+| P42 | LIC-0294, LIC-0295, LIC-0574 | 3 | LIC-0294: ARC-00 §10.4, L1153; LIC-0295: ARC-00 §10.4, L1154; LIC-0574: ARC-00 §16, L1964 | — |
+| P43 | CHT-0061, CHT-0062, CHT-0072 | 3 | CHT-0061: ARC-01 §9.4, L512; CHT-0062: ARC-01 §9.4, L513; CHT-0072: ARC-01 §9.5, L544 | — |
+| P44 | LIC-0126 | 1 | LIC-0126: ARC-00 §7.2, L636 | — |
+| P45 | LIC-0260, LIC-0261, LIC-0262, LIC-0412 | 4 | LIC-0260: ARC-00 §10.2, L1096; LIC-0261: ARC-00 §10.2, L1097; LIC-0262: ARC-00 §10.2, L1098; LIC-0412: ARC-00 §12.1, L1411 | — |
+| P46 | LIC-0409 | 1 | LIC-0409: ARC-00 §12.1, L1408 | — |
+| P47 | CHT-0096 | 1 | CHT-0096: ARC-01 §11.5, L798–800 | — |
+| P48 | CHT-0162, CHT-0195 | 2 | CHT-0162: ARC-01 §22, L1453; CHT-0195: ARC-01 §29, L1878–1884 | — |
+| P49 | LIC-0432, LIC-0433, LIC-0434, LIC-0439 | 4 | LIC-0432: ARC-00 §12.3, L1441; LIC-0433: ARC-00 §12.3, L1442; LIC-0434: ARC-00 §12.3, L1443; LIC-0439: ARC-00 §12.3, L1448 | — |
+| P50 | CHT-0187, LIC-0433, LIC-0450 | 3 | CHT-0187: ARC-01 §28.5, L1785–1787; LIC-0433: ARC-00 §12.3, L1442; LIC-0450: ARC-00 §12.5, L1473–1474 | — |
+| P51 | LIC-0002, LIC-0067, LIC-0165, LIC-0223, LIC-0239, LIC-0240, LIC-0241, LIC-0245, LIC-0494, LIC-0567 | 10 | LIC-0002: ARC-00 Banner v1.6, L35–39; LIC-0067: ARC-00 §2A, L335; LIC-0165: ARC-00 §7.7, L791; LIC-0223: ARC-00 §9.2, L995; LIC-0239: ARC-00 §9A, L1045–1049; LIC-0240: ARC-00 §9A, L1053; LIC-0241: ARC-00 §9A, L1055; LIC-0245: ARC-00 §9A, L1060–1064; LIC-0494: ARC-00 §12E.5, L1704; LIC-0567: ARC-00 §25.3, L2421–2438 | — |
+| P52 | LIC-0009, LIC-0011, LIC-0017, LIC-0018, LIC-0029, LIC-0050, LIC-0539, LIC-0550 | 8 | LIC-0009: ARC-00 §1.A, L141; LIC-0011: ARC-00 §1.B, L148; LIC-0017: ARC-00 §1.B, L154; LIC-0018: ARC-00 §1.B, L155; LIC-0029: ARC-00 §1.D, L192; LIC-0050: ARC-00 §1.E, L251; LIC-0539: ARC-00 §21A, L2269; LIC-0550: ARC-00 §23, L2326–2328 | — |
+| P53 | CHT-0034, CHT-0142, LIC-0034, LIC-0041, LIC-0477, LIC-0544 | 6 | CHT-0034: ARC-01 §6.3, L321–322; CHT-0142: ARC-01 §16.5, L1276–1277; LIC-0034: ARC-00 §1.D.4, L213–220; LIC-0041: ARC-00 §1.D.4, L231; LIC-0477: ARC-00 §12C, L1610; LIC-0544: ARC-00 §21A, L2287 | — |
+| P54 | LIC-0075, LIC-0078, LIC-0468 | 3 | LIC-0075: ARC-00 §2C, L379; LIC-0078: ARC-00 §2C, L382; LIC-0468: ARC-00 §12B.1, L1554 | — |
+| P55 | CHT-0133, CHT-0183, CHT-0189, CHT-0197, LIC-0066, LIC-0158 | 6 | CHT-0133: ARC-01 §15.3, L1177; CHT-0183: ARC-01 §27, L1722; CHT-0189: ARC-01 §28.5, L1791–1793; CHT-0197: ARC-01 §31, L1920; LIC-0066: ARC-00 §2A, L334; LIC-0158: ARC-00 §7.5, L737 | — |
+
+### L.4 Prohibited-record coverage after R1 (denominators)
+
+| Measure | ARC-00 | ARC-01 | Total |
+|---|---:|---:|---:|
+| Records classified PROHIBITED (after R1: LIC-0510 reclassified RECOMMENDED, LIC-0574 added) | 207 | 40 | 247 |
+| — non-restatement | 143 | 19 | 162 |
+| Mapped to at least one P-group | 207 | 40 | 247 |
+| Carrying a negative-test intent (record-specific, group-derived or, for restatements, a group and primary reference) | 207 | 40 | 247 |
+| Before R1: not cited by P1–P40 (non-restatement / restatement) | 71 / 18 | 14 / 7 | 85 / 25 |
+| Before R1: negative intent "UNRESOLVED — C-16" or "—" | 149 of 207 | 37 of 40 | 186 of 247 |
+
+These are mechanical mapping counts. Whether each mapping and test intent is semantically right is for the independent delta review.
 
 ---
 
@@ -438,12 +564,12 @@ No permission is created here. Whether any stakeholder needs a direct login is n
 | 6 | LIC-0431 | "Frontend must display compliance pending status." | Mandatory | — | Pending states visible | — | Anti-tipping-off content (mandate §22) is not stated in ARC-00 | Status visible | Wording limits |
 | 7 | LIC-0432 | "Frontend must not expose internal system settings to client." | Prohibited | — | Client workspaces exclude settings | Persona switch must not leak settings to client personas | C-04 | Client cannot reach settings | — |
 | 8 | LIC-0433 | "Frontend must not store secrets." | Prohibited | — | — | Synthetic credentials only (mandate §38) | — | No secrets in bundle | — |
-| 9 | LIC-0434 | "Frontend must not calculate final ledger balances." | Prohibited | Ledger service (LIC-0417) | Balances server-provided | **Conflicts literally** with an in-browser synthetic ledger (N-01, OD-UXM-13) | OD-UXM-18, OD-UXM-13 | No UI component computes a final balance | Whether a client-side simulation layer is "frontend" |
+| 9 | LIC-0434 | "Frontend must not calculate final ledger balances." | Prohibited | Ledger service (LIC-0417) | Balances server-provided | **Conflicts only if** the synthetic ledger runs in browser code (INFERRED design conflict; R1, RV-06) (N-01, OD-UXM-13) | OD-UXM-18, OD-UXM-13 | No UI component computes a final balance | Whether a client-side simulation layer is "frontend" |
 | 10 | LIC-0435 | "Frontend must show proper error messages from backend." | Mandatory | Consistent error codes (LIC-0421) | Error mapping | Synthetic errors use backend codes (incl. FEATURE_DISABLED, EXCHANGE_MODULE_LOCKED) | C-13 | Error codes mapped | — |
 | 11 | LIC-0436 | "Frontend must label LP data as external LP market depth." | Mandatory | — | Depth labels | Synthetic depth labelled external | C-14 | Label present | — |
 | 12 | LIC-0437 | "Frontend must not label external LP depth as AIX order book." | Prohibited | — | — | Same | — | No "AIX Order Book" | — |
 | 13 | LIC-0438 | "Frontend must not allow clickable execution from LP depth." | Prohibited | R3-Q2b fail-closed | Non-clickable depth | ARC-00 §20.1 allows the capability in non-production behind a product gate (F08) | OD-UXM-18 | Click on depth creates nothing | Environment scope of "DISABLED" |
-| 14 | LIC-0439 | "Frontend must not rely on client-side clock for expiry." | Prohibited | Server UTC (LIC-0322, LIC-0424) | Countdowns derived from server time | **Conflicts literally** with a browser-side simulated clock (N-01) | OD-UXM-18 | Changing the device clock does not change outcomes | Whether simulated scenario time is "client-side clock" |
+| 14 | LIC-0439 | "Frontend must not rely on client-side clock for expiry." | Prohibited | Server UTC (LIC-0322, LIC-0424) | Countdowns derived from server time | **Conflicts only if** a simulated clock runs in browser code (INFERRED design conflict; R1, RV-06) (N-01) | OD-UXM-18 | Changing the device clock does not change outcomes | Whether simulated scenario time is "client-side clock" |
 
 ### M.2 ARC-00 §11.1 (preferred UI terms), §11.2 (disabled UI concepts) and §11.3 (disclaimer)
 
@@ -686,6 +812,20 @@ The cited guidelines are the Labuan FSA "Guidelines on Travel Rule for Labuan Di
 
 Interface design does not resolve any of these gaps.
 
+
+### P.R1 Travel Rule and §16 parameter tensions (R1, RV-04a)
+
+ARC-00 states the same controls conditionally in §10.4 and unconditionally in the §16 developer parameters. The original extraction recorded only the conditional form; NR-022 claimed that distinct parameter values were recorded separately, but two were not.
+
+| Control | §10.4 (conditional) | §16 parameter (unqualified) | Records | Status |
+|---|---|---|---|---|
+| Counterparty VASP due diligence | item 13, L1160: "must be required where applicable" | L1963 `counterparty_vasp_dd_required = true` | LIC-0301 (flagged); LIC-0573 (new) | Unresolved; C03A-F10 extended; OD-UXM-26 |
+| Blocking a transfer on missing data | item 15, L1162: "must block transfer where required"; item 6, L1153: "must not proceed if required Travel Rule data is missing" | L1964 `travel_rule_block_on_missing_data = true` | LIC-0303 (flagged), LIC-0294; LIC-0574 (new, P42) | Unresolved; C03A-F10 extended; OD-UXM-26 |
+| Source of funds | §10.2 item 9, L1101: "where required" | L1925 `source_of_funds_required = true` | LIC-0265 (split, RV-07), LIC-0506 | C03A-F10 (original finding) |
+| Source of wealth | §10.2 item 10, L1102: "where required" | L1926 `source_of_wealth_required = conditional` | LIC-0575 (new, split from LIC-0265), LIC-0506 | Consistent (no tension) |
+
+R1 searched every parameter in L1902–1999 for a prose counterpart in ARC-00 (method: remediation evidence §I). No other parameter lacked one. Nothing here supplies a Travel Rule threshold, a mandatory field set, a retention period or an exception permission, and nothing interprets the regulation (C-02a). The VASP directory owner remains unstated (OD-UXM-11).
+
 ---
 
 ## Q. Financial and operational requirements
@@ -790,6 +930,9 @@ The distinctions are kept:
 
 No runtime guard, licence lock, capability gate or production setting was changed.
 
+
+**R1 environment correction (RV-03).** The original registers applied the R-CTRL default "Every environment (controls are never environment-relaxed, §21A rule 7)" to records whose source wording is scoped to production readiness, production activation, PRODUCTION operations, non-production or DEMO. §21A rule 7 forbids relaxing or bypassing a control; it does not make every production gate apply in every environment. R1 inspected 87 records (84 keyword candidates, 64 ARC-00 and 20 ARC-01, plus 3 found by a broader follow-up search; method in the remediation evidence §H) against their source wording: 47 environment fields were corrected, 38 were retained, and 2 (LIC-0128, LIC-0135) left unchanged because the F08 tension is unresolved (OD-UXM-18). The disposition matrix is in [05-remediation-evidence.md](../../../03_implementation/tasks/AIX-UI-MASTER-001-C03A/05-remediation-evidence.md) §H. *R1, RV-10: LIC-0510 (ARC-00 §17) says "should" and is now RECOMMENDED, so the "Development / build" row above quotes a recommendation, not a prohibition.*
+
 ---
 
 ## T. Cross-document and intra-document conflicts (recorded, not resolved)
@@ -826,6 +969,18 @@ No runtime guard, licence lock, capability gate or production setting was change
 - **intra-ARC-01:** F18 (and F02's intra element);
 - **stale references:** F11.
 
+
+**R1 extensions of existing findings (RV-04; recorded, not resolved; no new finding IDs):**
+
+| Finding | R1 extension | Records flagged | Decision |
+|---|---|---|---|
+| F04 | ARC-01 §9.1 L434 "AIX self-custody is blocked unless separately approved" (CHT-0044) also carries the approval-path wording (RV-04d) | CHT-0044 | OD-UXM-26 (via F04) |
+| F05 | **Intra-ARC-00 tension (RV-04b).** §9.2 L996 classes `feature_executable_price_target_request` STANDING / `PROHIBITED_PERMANENT` in every environment; §11.2 L1331–1334 lists "Executable price target request" under "Disabled pending order-type activation (§11B) — not licence locks"; §8A row 17 (L915) is class B "VALID BUT REWORDED", with order-type activation governed by §11B. Consequences: trading-experience design must not present executable PTR as a future order type or as a licence lock until resolved; product gating (C-06) and acceptance-test planning (C-16) must record both readings; alert-only PTR (LIC-0324) is unaffected. Executable PTR is **not** authorised by this record | LIC-0224, LIC-0394 | OD-UXM-26 (R1 append) |
+| F10 | **Travel Rule parameters (RV-04a)**: §16 L1963 and L1964 are unqualified where §10.4 items 13 and 15 are conditional (§P.R1) | LIC-0301, LIC-0303, LIC-0506, LIC-0573, LIC-0574 | OD-UXM-26 (R1 append) |
+| F17 | ARC-00 also lists SUR-01 among the MB-domain modules that may not call the Exchange order book or matching engine (§12E.4 L1696) while §25 L2415 says SUR-01 "Extends to the Exchange domain" (RV-04c) | LIC-0490 | C-06 boundary detail (unchanged) |
+
+**R1, RV-05:** CHT-0159 (ARC-01 §22 constraint 9) is no longer marked as restating ARC-00 §8.1 item 5. ARC-01 says production securities-token trading is disabled "unless separately approved"; ARC-00 holds it locked "pending R4-Q2, R1-Q1b and the §21 gate". The relationship is now CROSS-DOC and the difference is unresolved. No authorisation path is created.
+
 ---
 
 ## U. Prior finding reassessment
@@ -847,7 +1002,7 @@ No runtime guard, licence lock, capability gate or production setting was change
 | IR-07 | Decision register lacks attributes | C-03a supplies source positions for 13 entries (§V) | **PARTIALLY_REMEDIATED** (unchanged label) | — | — | C-18 | C-03b…f, C-18 |
 | IR-08 | Placeholders never satisfy controls | Supported: "a provision establishes only what it says" (LIC-0060); `to_be_defined` values; regulatory assumptions never implicit (CHT-0126) | **VERIFIED** (supported by source) | — | — | — | C-08, C-15 |
 | IR-09 | Enforced boundary needed | Supported: "fails closed" (LIC-0053); UI hiding is not a control (LIC-0536) | **VERIFIED** | — | — | — | C-15 |
-| N-01 | §12.3 literal conflict | §N | **VERIFIED** | HIGH (proposed) | LIC-0426, 0434, 0439, 0438 | Interpretation | OD-UXM-18 |
+| N-01 | §12.3 item 1 literal conflict; items 9 and 14 inferred design conflicts, conditional on a browser-side synthetic ledger or clock (R1, RV-06) | §N | **VERIFIED** | HIGH (proposed) | LIC-0426, 0434, 0439, 0438 | Interpretation | OD-UXM-18 |
 | N-02 | Role Matrix §27 vs EXO-01 | §O.1 | **PARTIALLY_VERIFIED** | MED | LIC-0223, 0240, 0403, 0404 | C-03e, C-04 | OD-UXM-19 |
 | N-03 | D-3 open despite v1.6 carve-outs | §O.2 | **VERIFIED** | MED | LIC-0177…0179, 0184, 0187, 0403, 0404 | Owner record | OD-UXM-21 |
 | N-04 | D-1 open; licence position described | §O.3 | **PARTIALLY_VERIFIED** (v1.6 mitigates) | MED | LIC-0019…0024; CHT-0008, 0009 | D-1 | OD-UXM-22 |
@@ -950,11 +1105,11 @@ The approved dependency union and the §6 order are unchanged. No task is reorde
 - Each record names its responsible future task(s). Unresolved interpretations are recorded in field F ("Open question"): 42 ARC-00 records and 22 ARC-01 records.
 
 **Reverse (per record):**
-- **source exists and wording matches:** 769/769 quotations verified inside the cited lines;
+- **source exists and wording matches:** 769/769 quotations verified inside the cited lines (R1 re-check after remediation: 775/775);
 - **qualifiers preserved:** reproduced in the quotations;
 - **no record exceeds its source:** extensions are labelled INFERRED (section D, profiles) or PROPOSED (tests);
 - **unresolved values:** marked, never fabricated;
-- **future task:** 769/769.
+- **future task:** 769/769 (after R1: 775/775).
 
 Tables, definitions, qualifications, code-block parameter lists and diagrams were included. Neither source has footnotes or appendices.
 
@@ -970,22 +1125,23 @@ Tables, definitions, qualifications, code-block parameter lists and diagrams wer
 | Headings (sections and subsections) | 120 | 105 |
 | Tables (separator rows) | 49 | 17 |
 | Appendices | 0 | 0 |
-| Source units requiring assessment | 606 | 213 |
-| Source units read / classified | 606 / 606 | 213 / 213 |
+| Heading-delimited source units (R1, RV-09) | 121 | 106 |
+| Records plus non-requirement units (formerly "source units requiring assessment") | 612 | 213 |
+| Records plus non-requirement units read / classified | 612 / 612 | 213 / 213 |
 | Structural lines | 198 | 138 |
-| Atomic requirement records | 572 | 197 |
-| — primary or refining (material source obligations, de-duplicated) | 475 | 141 |
-| — restatements | 97 | 56 |
+| Atomic requirement records (source locations, not unique obligations) | 578 | 197 |
+| — primary or refining (de-duplicated within each document; not unique platform obligations) | 480 | 142 |
+| — restatements | 98 | 55 |
 | Explicit prohibitions (records classified PROHIBITED) | 207 | 40 |
-| Conditional requirements | 83 | 35 |
-| Mandatory / recommended / informational | 256 / 1 / 25 | 100 / 2 / 20 |
-| Records with a regulatory reference or dependency | 75 | 12 |
-| Source conflicts identified (records flagging) | 6 | 17 |
-| Records with unresolved questions | 42 | 22 |
+| Conditional requirements | 85 | 35 |
+| Mandatory / recommended / informational | 262 / 2 / 22 | 100 / 2 / 20 |
+| Records with a regulatory reference or dependency (original values; method not reproducible, RV-11) | 75 | 12 |
+| Source conflicts identified (records flagging; original values, not recomputed by R1) | 6 | 17 |
+| Records with unresolved questions (original values, not recomputed by R1) | 42 | 22 |
 | Non-requirement units | 34 | 16 |
 
 **Counting method.**
-- A "source unit" is one record or non-requirement unit, as anchored to a line range.
+- **R1 (RV-09) terms.** A *heading-delimited source unit* is a forward-ledger row (121 / 106). *Records plus non-requirement units* (612 / 213 after R1; formerly called "source units") is a different count. *Atomic requirement records* count source locations; restatements are included, so the total is not the number of unique platform obligations. *Mechanically verified quotations* are script checks; semantic verification is a reviewer judgement (§R1).
 - "Restatements" are records marked `RESTATES:`.
 - The material-obligation count is the primary-or-refining count. It is a de-duplication **within** each document; cross-document duplicates are counted in §I.
 - Historical C-01 counts were not used as denominators.
@@ -1039,3 +1195,13 @@ No overall platform completeness is reported.
 4. **C-03b** (SRS), under a separate owner instruction.
 
 This task does not start C-03b, C-02a/b or C-04…C-18.
+
+---
+
+## R1. Remediation round R1 (2026-12-01) — summary
+
+- **Basis:** independent review of `6e77106` (REMEDIATE; [04-review.md](../../../03_implementation/tasks/AIX-UI-MASTER-001-C03A/04-review.md)); owner-authorised bounded remediation ([05-remediation-instruction.md](../../../03_implementation/tasks/AIX-UI-MASTER-001-C03A/05-remediation-instruction.md)).
+- **What changed:** §L (P41–P55, group index, denominators, filled group test intents), §M rows 9 and 14, §P.R1, §S note, §T extensions, §U N-01 row, §A and §X/§Y wording and counts; both registers (record-level edits marked `R1 (RV-nn)` and six new records LIC-0573…0578). Details: [05-remediation.md](../../../03_implementation/tasks/AIX-UI-MASTER-001-C03A/05-remediation.md); change ledger and validation: [05-remediation-evidence.md](../../../03_implementation/tasks/AIX-UI-MASTER-001-C03A/05-remediation-evidence.md).
+- **What did not change:** no master, decision, owner approval, regulatory interpretation or source conflict was resolved; the original task records 01–03 are unchanged.
+- **Review status:** the corrections are the remediating session's own work and are **not independently reviewed**. The first review checked 527 records semantically in full and 242 long records partially; that coverage is not extended by R1. A fresh-context delta review must inspect every changed and new record, the remaining long records, attributes D–F and the outstanding governance reading (remediation evidence §V).
+- **Status:** REMEDIATED / REVIEW_REQUIRED / NOT_ACCEPTED.

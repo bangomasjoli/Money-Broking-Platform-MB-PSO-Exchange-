@@ -459,3 +459,19 @@ Evidence: [C-03a report](planning/AIX-UI-MASTER-001_C03A_Licence_and_Charter_Dis
 ### 2026-12-01 — Superseding clarification of OD-UXM-18 (R1, RV-06)
 - The C-03a status-log note in §7 ("Items 1, 9 and 14 VERIFIED as literal conflicts") is **superseded** as follows. ARC-00 §12.3 item 1 ("Frontend must hide disabled features") is a **confirmed literal conflict** with mandate §42. Items 9 (final ledger balances) and 14 (client-side clock) are **inferred design conflicts**: they conflict only if the synthetic ledger or clock runs in browser code. The separate synthetic service boundary remains an option, not an accepted design.
 - **Status:** **OPEN** (unchanged). No capability gate or source rule is changed.
+
+## 10. Entries appended by `AIX-UI-MASTER-001-C03A` remediation round R2 (2026-12-02; append-only)
+
+### 2026-12-02 — C-03a independent review R2 (REMEDIATE) and remediation round R2 (REMEDIATED / REVIEW_REQUIRED / NOT_ACCEPTED)
+- **Review R2:** independent review of the R1 result `0828473` (Claude Opus 5.5; verdict REMEDIATE; findings `C03A-R2-F01…R2-F11`: 0 BLOCKER, 0 HIGH, 2 MEDIUM, 4 LOW, 5 INFO). Preserved at [04-review-r2.md](../../03_implementation/tasks/AIX-UI-MASTER-001-C03A/04-review-r2.md).
+- **Remediation R2:** owner-authorised, documentation-only ([05-remediation-r2.md](../../03_implementation/tasks/AIX-UI-MASTER-001-C03A/05-remediation-r2.md)). It approves, resolves and closes no decision.
+- **Decision totals after R2 (VERIFIED by heading and status count):** 26 programme decisions — 1 resolved by repository evidence (OD-UXM-01; no owner approval recorded), 25 OPEN (OD-UXM-02…26), 0 approved.
+- **Bounded owner adjudication of R2-F11 (R2 instruction §7).** For C-03a only, the owner authorised remediation of the task's unaccepted report and registries notwithstanding the literal ambiguity in GA-04R about creating versus modifying planning outputs. It covers the R1 corrections, the R2 corrections named in the R2 instruction, the R1 task filenames (`05-remediation-evidence.md`, `05-remediation-instruction.md`), the R2 task records named in the R2 instruction and one further local commit. It does not establish that the GA-04R wording was unambiguous or that R1 had shown literal compliance before adjudication. It is **not** an amendment to GA-04R or to the tasks README and does not extend to any other task, master, historical planning record, application file or protected path. GA-07 remains deferred.
+
+### 2026-12-02 — Scope extension of OD-UXM-26 (R2, R2-F05; owner-approved expansion of the recorded scope only)
+- **Added to scope (RV-05):** the approval-condition inconsistency between ARC-01 §22 constraint 9 (L1443: securities-token trading "disabled in production unless separately approved") and ARC-00 §8.1 item 5 (L841: live securities trading locked in PRODUCTION, fail closed, pending R4-Q2, R1-Q1b and the §21 gate). Records C03A-CHT-0159 and C03A-LIC-0177…0179.
+- **Status:** **OPEN** (unchanged). The extension approves no interpretation, master amendment or authorisation path. Recommendation unchanged (PROPOSED).
+
+### 2026-12-02 — OD-UXM-18 (R2, R2-F03): uniform F08 marker
+- The C-03a records that assert the depth-execution restriction now carry one uniform marker: non-production scope UNRESOLVED; PRODUCTION DISABLED until R3-Q2b in every reading; no non-production exception is inferred. Records: C03A-LIC-0128, -0135, -0217, -0321, -0393, -0438, -0517, -0556, C03A-CHT-0086; depth element only: C03A-LIC-0159, -0320, -0397, C03A-CHT-0162.
+- **Status:** **OPEN** (unchanged). Nothing is resolved; no capability gate or source rule is changed.

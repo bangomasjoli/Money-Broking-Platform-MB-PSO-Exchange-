@@ -372,3 +372,12 @@ Model selection for implementation waves follows `STATE-004` unless the owner de
 - **C-02a:** Travel Rule thresholds, data fields and retention remain unresearched; nothing was supplied by R1.
 - **Baseline (RV-08):** this file's front-matter `baseline_commit` was restored to `9ac9bd9`. The current verified programme baseline (`main` = `2b582da`) is recorded in OWNER_DECISION_REGISTER §9.
 - **Next:** a fresh-context independent **delta review** of R1, which must also complete the first review's open coverage (242 long records, attributes D–F, full governance reading). Then owner acceptance and separately authorised publication. **C-03b remains NOT_STARTED / NOT_AUTHORISED.**
+
+## 13. C-03a remediation round R2 — continuation notes (appended 2026-12-02)
+
+- **Status:** C-03a is **REMEDIATED / REVIEW_REQUIRED / NOT_ACCEPTED** (implementation `6e77106`; review 1 REMEDIATE → R1 `0828473`; review R2 REMEDIATE → R2). The dependency union (§4.1) and the execution order (§6) are unchanged. No task is reordered.
+- **New input for C-05, C-06, C-11, C-13, C-15 and C-16:** the per-record environment ledger `registries/C03A_ENVIRONMENT_APPLICABILITY_ASSESSMENT.md` (775 rows; category, corrected values, carve-outs, conflict references). Its values are the remediating session's own work and are not independently reviewed.
+- **Carried to C-06 / C-13:** the F08 uniform marker (OD-UXM-18 OPEN) — programme UI must not present execution against displayed depth as available until R3-Q2b and the non-production scope are decided; no non-production exception is inferred.
+- **Carried to C-06 / C-15:** CHT-0159 per-part environment; the RV-05 approval-condition inconsistency is now within OD-UXM-26 (OPEN).
+- **Carried to C-16:** widened negative-test intents for LIC-0224 (P5, P7, P10, P24, P25), LIC-0226 (P12, P13, P15–P19) and LIC-0205 (PROPOSED inputs only).
+- **Next:** a fresh-context independent review of R2. It must assess the complete environment ledger (all 775 dispositions, not a sample of corrected records) and the R2 continuation ledger (05-remediation-r2-evidence §V: the 184 changed short records from R1, every record modified in R2, attribute D). Then owner acceptance and separately authorised publication. **C-03b remains NOT_STARTED / NOT_AUTHORISED.**

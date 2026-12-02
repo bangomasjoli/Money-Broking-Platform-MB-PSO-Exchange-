@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "taskId": "AIX-UI-MASTER-001-C03A",
-  "title": "AIX-UI-MASTER-001 C-03a - Licence Scope (ARC-00 v1.6) and Project Charter (ARC-01 v1.6) source-level requirements discovery - documentation-only; independent review REMEDIATE; remediation round R1 applied (REMEDIATED / REVIEW_REQUIRED); fresh-context delta review required; NOT_ACCEPTED; approves no architecture, regulatory interpretation or owner decision",
+  "title": "AIX-UI-MASTER-001 C-03a - Licence Scope (ARC-00 v1.6) and Project Charter (ARC-01 v1.6) source-level requirements discovery - documentation-only; independent review REMEDIATE; remediation round R1 applied; independent review R2 REMEDIATE; remediation round R2 applied (REMEDIATED / REVIEW_REQUIRED); fresh-context review of R2 required; NOT_ACCEPTED; approves no architecture, regulatory interpretation or owner decision",
   "state": "IDLE",
   "risk": "MODERATE",
   "category": "Requirements discovery / planning records (UI programme, Wave 00 continuation C-03 sub-slice a)",
@@ -14,16 +14,16 @@
   "roundCounts": {
     "planning": 0,
     "architecture": 0,
-    "review": 1,
-    "remediation": 1,
+    "review": 2,
+    "remediation": 2,
     "escalation": 0
   },
   "findingsSummary": {
     "open": {
       "BLOCKER": 0,
       "HIGH": 0,
-      "MEDIUM": 8,
-      "LOW": 12
+      "MEDIUM": 10,
+      "LOW": 16
     },
     "openFindingIds": [
       "AIX-UI-MASTER-001-C03A-F01",
@@ -56,7 +56,18 @@
       "AIX-UI-MASTER-001-C03A-RV-09",
       "AIX-UI-MASTER-001-C03A-RV-10",
       "AIX-UI-MASTER-001-C03A-RV-11",
-      "AIX-UI-MASTER-001-C03A-RV-12"
+      "AIX-UI-MASTER-001-C03A-RV-12",
+      "AIX-UI-MASTER-001-C03A-R2-F01",
+      "AIX-UI-MASTER-001-C03A-R2-F02",
+      "AIX-UI-MASTER-001-C03A-R2-F03",
+      "AIX-UI-MASTER-001-C03A-R2-F04",
+      "AIX-UI-MASTER-001-C03A-R2-F05",
+      "AIX-UI-MASTER-001-C03A-R2-F06",
+      "AIX-UI-MASTER-001-C03A-R2-F07",
+      "AIX-UI-MASTER-001-C03A-R2-F08",
+      "AIX-UI-MASTER-001-C03A-R2-F09",
+      "AIX-UI-MASTER-001-C03A-R2-F10",
+      "AIX-UI-MASTER-001-C03A-R2-F11"
     ],
     "carryForwardIds": []
   },
@@ -77,8 +88,13 @@
     "docs/03_implementation/tasks/AIX-UI-MASTER-001-C03A/04-review.md",
     "docs/03_implementation/tasks/AIX-UI-MASTER-001-C03A/05-remediation.md",
     "docs/03_implementation/tasks/AIX-UI-MASTER-001-C03A/05-remediation-evidence.md",
-    "docs/03_implementation/tasks/AIX-UI-MASTER-001-C03A/05-remediation-instruction.md"
+    "docs/03_implementation/tasks/AIX-UI-MASTER-001-C03A/05-remediation-instruction.md",
+    "docs/04_ui/ux-master/registries/C03A_ENVIRONMENT_APPLICABILITY_ASSESSMENT.md",
+    "docs/03_implementation/tasks/AIX-UI-MASTER-001-C03A/04-review-r2.md",
+    "docs/03_implementation/tasks/AIX-UI-MASTER-001-C03A/05-remediation-r2.md",
+    "docs/03_implementation/tasks/AIX-UI-MASTER-001-C03A/05-remediation-r2-evidence.md",
+    "docs/03_implementation/tasks/AIX-UI-MASTER-001-C03A/05-remediation-r2-instruction.md"
   ],
   "createdAt": "2026-11-30T09:36:47Z",
-  "updatedAt": "2026-12-01T09:15:01Z"
+  "updatedAt": "2026-12-01T18:06:15Z"
 }

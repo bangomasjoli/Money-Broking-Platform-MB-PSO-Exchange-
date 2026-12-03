@@ -381,3 +381,31 @@ Model selection for implementation waves follows `STATE-004` unless the owner de
 - **Carried to C-06 / C-15:** CHT-0159 per-part environment; the RV-05 approval-condition inconsistency is now within OD-UXM-26 (OPEN).
 - **Carried to C-16:** widened negative-test intents for LIC-0224 (P5, P7, P10, P24, P25), LIC-0226 (P12, P13, P15–P19) and LIC-0205 (PROPOSED inputs only).
 - **Next:** a fresh-context independent review of R2. It must assess the complete environment ledger (all 775 dispositions, not a sample of corrected records) and the R2 continuation ledger (05-remediation-r2-evidence §V: the 184 changed short records from R1, every record modified in R2, attribute D). Then owner acceptance and separately authorised publication. **C-03b remains NOT_STARTED / NOT_AUTHORISED.**
+
+## 14. C-03a owner acceptance — continuation notes and carry-forward dependencies (appended 2026-12-03)
+
+- **Status:** C-03a is **OWNER ACCEPTED / PUBLICATION PENDING**, bound to `47e75eabf458cb533982c4c332d11af069787666` after independent review R3 (ACCEPT — READY FOR OWNER ACCEPTANCE DECISION). [06-acceptance.md](../../03_implementation/tasks/AIX-UI-MASTER-001-C03A/06-acceptance.md). The "Status" and "Next" statements of §11–§13 are superseded by this entry and are not rewritten.
+- **Unchanged:** Wave 00 IN_PROGRESS / NOT_ACCEPTED; programme architecture and UXM-01…08 NOT_ACCEPTED; the dependency union (§4.1) and the execution order (§6). No task is reordered or authorised.
+- **Next mandatory checkpoint:** separately authorised publication and pull request. Then hosted CI and a separately authorised merge.
+- **C-03b:** NOT_STARTED / NOT_AUTHORISED. Of the four conditions in §11, review and owner acceptance are met; publication and a separate C-03b owner instruction are outstanding. GA-04R clause 2 also requires its branch to be created from verified `main`.
+
+### 14.1 Mandatory carry-forward corrections (owner-directed; none made yet)
+
+| Finding (`AIX-UI-MASTER-001-C03A-…`) | Correction | Must be complete before | Related tasks |
+|---|---|---|---|
+| R3-F01 (LOW) | Attribute D on the 46 listed records (FINDINGS_REGISTER §14.1) | Affected experience, field or interaction specifications rely on those attributes | Owner-named consumers include **C-07, C-11, C-13, C-14** |
+| R3-F02 (LOW) | CHT-0159 Build, Synthetic demo and External demo fields, per part; the MB route inherits no securities Exchange permission; OD-UXM-26 stays OPEN | **C-15, or any earlier dependent specification**, relies on those attributes | C-15; earlier: C-06, to which §13 carries CHT-0159 (INFERRED) |
+| R3-F03 (LOW) | LIC-0320 compound profile: permanent prohibitions, permitted indicative depth display and conditional LP execution-reference recording obligation | Affected **module, workflow, simulation or test** specifications rely on the compound profile | C-06, C-05, C-15, C-16 (INFERRED mapping of the owner's four specification types) |
+
+**Rules (owner-directed):**
+1. The next authorised correction is incorporated into an appropriate existing downstream checkpoint; no standalone housekeeping workstream is created for it.
+2. If no authorised registry-edit checkpoint exists before a dependent task needs the affected fields, bounded owner authorisation is obtained **before** that dependency is consumed.
+
+**Sequencing note (PROPOSED by the recording session; for owner decision; not owner-directed).** In the §6 serial order, C-06 is the earliest listed task that could consume CHT-0159 or LIC-0320 (INFERRED). Naming the two register files in the C-06 instruction at the latest would incorporate all three corrections before any named consumer runs. Any task instruction that could rely on these fields should either name the register files for correction or record that it does not rely on them. This note authorises no edit.
+
+### 14.2 Other retained inputs
+
+- C-03a F01–F19 and OD-UXM-18, -24, -25 and -26 remain open inputs as recorded above.
+- IR-01: only ARC-00 and ARC-01 are covered; the remaining masters need C-03b…f.
+- C-02a: regulatory meaning of the C-03a records is not verified.
+- Governance index follow-up: `CURRENT_STATE.md` §8 stale C-03a marker and the STATE-004 on-acceptance index updates (FINDINGS_REGISTER §14.4).

@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "taskId": "AIX-UI-MASTER-001-C03A",
-  "title": "AIX-UI-MASTER-001 C-03a - Licence Scope (ARC-00 v1.6) and Project Charter (ARC-01 v1.6) source-level requirements discovery - documentation-only; independent review REMEDIATE; remediation round R1 applied; independent review R2 REMEDIATE; remediation round R2 applied (REMEDIATED / REVIEW_REQUIRED); fresh-context review of R2 required; NOT_ACCEPTED; approves no architecture, regulatory interpretation or owner decision",
-  "state": "IDLE",
+  "title": "AIX-UI-MASTER-001 C-03a - Licence Scope (ARC-00 v1.6) and Project Charter (ARC-01 v1.6) source-level requirements discovery - documentation-only; independent review R3 ACCEPT; owner-accepted 2026-12-03 (Asia/Kuching) bound to 47e75ea; OWNER ACCEPTED / PUBLICATION PENDING; 31 findings not closed; accepts discovery outputs only - approves no architecture, regulatory interpretation or open owner decision",
+  "state": "ACCEPTED",
   "risk": "MODERATE",
   "category": "Requirements discovery / planning records (UI programme, Wave 00 continuation C-03 sub-slice a)",
   "baselineCommit": "2b582da67798fe21d6ae80b03fd29c6b7323101a",
-  "resultingCommit": null,
+  "resultingCommit": "47e75eabf458cb533982c4c332d11af069787666",
   "planner": null,
   "implementer": null,
   "reviewer": null,
@@ -14,7 +14,7 @@
   "roundCounts": {
     "planning": 0,
     "architecture": 0,
-    "review": 2,
+    "review": 3,
     "remediation": 2,
     "escalation": 0
   },
@@ -22,8 +22,8 @@
     "open": {
       "BLOCKER": 0,
       "HIGH": 0,
-      "MEDIUM": 10,
-      "LOW": 16
+      "MEDIUM": 6,
+      "LOW": 13
     },
     "openFindingIds": [
       "AIX-UI-MASTER-001-C03A-F01",
@@ -45,33 +45,60 @@
       "AIX-UI-MASTER-001-C03A-F17",
       "AIX-UI-MASTER-001-C03A-F18",
       "AIX-UI-MASTER-001-C03A-F19",
-      "AIX-UI-MASTER-001-C03A-RV-01",
-      "AIX-UI-MASTER-001-C03A-RV-02",
       "AIX-UI-MASTER-001-C03A-RV-03",
-      "AIX-UI-MASTER-001-C03A-RV-04",
       "AIX-UI-MASTER-001-C03A-RV-05",
-      "AIX-UI-MASTER-001-C03A-RV-06",
-      "AIX-UI-MASTER-001-C03A-RV-07",
-      "AIX-UI-MASTER-001-C03A-RV-08",
-      "AIX-UI-MASTER-001-C03A-RV-09",
-      "AIX-UI-MASTER-001-C03A-RV-10",
       "AIX-UI-MASTER-001-C03A-RV-11",
       "AIX-UI-MASTER-001-C03A-RV-12",
       "AIX-UI-MASTER-001-C03A-R2-F01",
-      "AIX-UI-MASTER-001-C03A-R2-F02",
-      "AIX-UI-MASTER-001-C03A-R2-F03",
-      "AIX-UI-MASTER-001-C03A-R2-F04",
       "AIX-UI-MASTER-001-C03A-R2-F05",
-      "AIX-UI-MASTER-001-C03A-R2-F06",
-      "AIX-UI-MASTER-001-C03A-R2-F07",
-      "AIX-UI-MASTER-001-C03A-R2-F08",
-      "AIX-UI-MASTER-001-C03A-R2-F09",
-      "AIX-UI-MASTER-001-C03A-R2-F10",
-      "AIX-UI-MASTER-001-C03A-R2-F11"
+      "AIX-UI-MASTER-001-C03A-R2-F11",
+      "AIX-UI-MASTER-001-C03A-R3-F01",
+      "AIX-UI-MASTER-001-C03A-R3-F02",
+      "AIX-UI-MASTER-001-C03A-R3-F03",
+      "AIX-UI-MASTER-001-C03A-R3-F04",
+      "AIX-UI-MASTER-001-C03A-R3-F05"
     ],
-    "carryForwardIds": []
+    "carryForwardIds": [
+      "AIX-UI-MASTER-001-C03A-F01",
+      "AIX-UI-MASTER-001-C03A-F02",
+      "AIX-UI-MASTER-001-C03A-F03",
+      "AIX-UI-MASTER-001-C03A-F04",
+      "AIX-UI-MASTER-001-C03A-F05",
+      "AIX-UI-MASTER-001-C03A-F06",
+      "AIX-UI-MASTER-001-C03A-F07",
+      "AIX-UI-MASTER-001-C03A-F08",
+      "AIX-UI-MASTER-001-C03A-F09",
+      "AIX-UI-MASTER-001-C03A-F10",
+      "AIX-UI-MASTER-001-C03A-F11",
+      "AIX-UI-MASTER-001-C03A-F12",
+      "AIX-UI-MASTER-001-C03A-F13",
+      "AIX-UI-MASTER-001-C03A-F14",
+      "AIX-UI-MASTER-001-C03A-F15",
+      "AIX-UI-MASTER-001-C03A-F16",
+      "AIX-UI-MASTER-001-C03A-F17",
+      "AIX-UI-MASTER-001-C03A-F18",
+      "AIX-UI-MASTER-001-C03A-F19",
+      "AIX-UI-MASTER-001-C03A-RV-03",
+      "AIX-UI-MASTER-001-C03A-RV-05",
+      "AIX-UI-MASTER-001-C03A-RV-11",
+      "AIX-UI-MASTER-001-C03A-RV-12",
+      "AIX-UI-MASTER-001-C03A-R2-F01",
+      "AIX-UI-MASTER-001-C03A-R2-F05",
+      "AIX-UI-MASTER-001-C03A-R2-F11",
+      "AIX-UI-MASTER-001-C03A-R3-F01",
+      "AIX-UI-MASTER-001-C03A-R3-F02",
+      "AIX-UI-MASTER-001-C03A-R3-F03",
+      "AIX-UI-MASTER-001-C03A-R3-F04",
+      "AIX-UI-MASTER-001-C03A-R3-F05"
+    ]
   },
-  "acceptanceStatus": "NOT_ACCEPTED",
+  "acceptanceStatus": "ACCEPTED",
+  "acceptance": {
+    "acceptedBy": "Aiman (project owner; session-relayed owner instruction and confirmation, decision date 2026-12-03 Asia/Kuching; acceptedAt is the recording machine clock when processing the confirmation; no GitHub comment)",
+    "acceptedAt": "2026-12-03T09:51:22Z",
+    "acceptedCommit": "47e75eabf458cb533982c4c332d11af069787666",
+    "reviewExecutionId": null
+  },
   "relevantRecordPaths": [
     "docs/03_implementation/tasks/AIX-UI-MASTER-001-C03A/01-plan.md",
     "docs/03_implementation/tasks/AIX-UI-MASTER-001-C03A/02-implementation-report.md",
@@ -93,8 +120,12 @@
     "docs/03_implementation/tasks/AIX-UI-MASTER-001-C03A/04-review-r2.md",
     "docs/03_implementation/tasks/AIX-UI-MASTER-001-C03A/05-remediation-r2.md",
     "docs/03_implementation/tasks/AIX-UI-MASTER-001-C03A/05-remediation-r2-evidence.md",
-    "docs/03_implementation/tasks/AIX-UI-MASTER-001-C03A/05-remediation-r2-instruction.md"
+    "docs/03_implementation/tasks/AIX-UI-MASTER-001-C03A/05-remediation-r2-instruction.md",
+    "docs/03_implementation/tasks/AIX-UI-MASTER-001-C03A/04-review-r3.md",
+    "docs/03_implementation/tasks/AIX-UI-MASTER-001-C03A/06-acceptance.md",
+    "docs/03_implementation/tasks/AIX-UI-MASTER-001-C03A/06-acceptance-instruction.md",
+    "docs/03_implementation/tasks/AIX-UI-MASTER-001-C03A/06-acceptance-evidence.md"
   ],
   "createdAt": "2026-11-30T09:36:47Z",
-  "updatedAt": "2026-12-01T18:06:15Z"
+  "updatedAt": "2026-12-03T09:56:47Z"
 }

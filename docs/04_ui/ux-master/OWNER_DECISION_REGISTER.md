@@ -475,3 +475,16 @@ Evidence: [C-03a report](planning/AIX-UI-MASTER-001_C03A_Licence_and_Charter_Dis
 ### 2026-12-02 — OD-UXM-18 (R2, R2-F03): uniform F08 marker
 - The C-03a records that assert the depth-execution restriction now carry one uniform marker: non-production scope UNRESOLVED; PRODUCTION DISABLED until R3-Q2b in every reading; no non-production exception is inferred. Records: C03A-LIC-0128, -0135, -0217, -0321, -0393, -0438, -0517, -0556, C03A-CHT-0086; depth element only: C03A-LIC-0159, -0320, -0397, C03A-CHT-0162.
 - **Status:** **OPEN** (unchanged). Nothing is resolved; no capability gate or source rule is changed.
+
+## 11. Entries appended at the `AIX-UI-MASTER-001-C03A` owner-acceptance recording (2026-12-03; append-only)
+
+### 2026-12-03 — C-03a owner acceptance (OWNER ACCEPTED / PUBLICATION PENDING)
+
+Evidence: [06-acceptance.md](../../03_implementation/tasks/AIX-UI-MASTER-001-C03A/06-acceptance.md), the preserved instruction [06-acceptance-instruction.md](../../03_implementation/tasks/AIX-UI-MASTER-001-C03A/06-acceptance-instruction.md) and the preserved independent review [04-review-r3.md](../../03_implementation/tasks/AIX-UI-MASTER-001-C03A/04-review-r3.md) (verdict ACCEPT — READY FOR OWNER ACCEPTANCE DECISION).
+
+- **What was accepted:** the C-03a requirements-discovery outputs at `47e75eabf458cb533982c4c332d11af069787666`, within [06-acceptance.md](../../03_implementation/tasks/AIX-UI-MASTER-001-C03A/06-acceptance.md) §4. This is a task acceptance, **not an OD-UXM decision**.
+- **No OD-UXM status changed.** All 26 IDs and subjects are preserved. OD-UXM-01 remains resolved by repository evidence (not an owner approval). **OD-UXM-02…OD-UXM-26 (25) remain OPEN**; **0 substantive decisions are owner-approved**.
+- **OD-UXM-18** stays **OPEN**.
+- **OD-UXM-26** stays **OPEN**. Its recorded scope includes RV-04a and RV-04b (§9) and RV-05 (§10). R3-F02 (CHT-0159) is to be corrected without resolving this entry.
+- **Not approved by the acceptance:** any open-decision interpretation, regulatory interpretation, functional approval authority (OD-UXM-25 stays OPEN), programme architecture, UXM specification, application implementation, external demonstration, production activation or C-03b.
+- **OD-UXM-23** stays OPEN. The model selections of the C-03a sessions are per-task rulings.

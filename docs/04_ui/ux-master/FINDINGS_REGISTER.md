@@ -308,3 +308,67 @@ Source: [04-review-r2.md](../../03_implementation/tasks/AIX-UI-MASTER-001-C03A/0
 | RV-12 | RETAINED_LIMITATION | None; review R2's completed governance reading found no classification or scope error caused by the earlier reading omissions | DISCLOSED_LIMITATION |
 
 `OPEN_FINDINGS.md` is unchanged and no entry in it is closed.
+
+## 14. Independent review R3 findings and owner dispositions at C-03a acceptance (appended 2026-12-03)
+
+Sources: [04-review-r3.md](../../03_implementation/tasks/AIX-UI-MASTER-001-C03A/04-review-r3.md) (review of `47e75ea`; ACCEPT — READY FOR OWNER ACCEPTANCE DECISION; R3 findings 0 BLOCKER, 0 HIGH, 0 MEDIUM, 3 LOW, 2 INFO) and the owner's acceptance, [06-acceptance.md](../../03_implementation/tasks/AIX-UI-MASTER-001-C03A/06-acceptance.md). Earlier rows in §10–§13 are preserved unchanged; the statuses below supersede their status columns from this date. IDs are prefixed `AIX-UI-MASTER-001-C03A-`.
+
+### 14.1 R3 findings
+
+| ID | Sev. | Finding (short) | Owner decision | Consumption gate | Status |
+|---|---|---|---|---|---|
+| R3-F01 | LOW | 46 records whose requirement is an experience obligation carry the "No direct UI implication" attribute D lead. Affected: LIC-0120–0123, 0135, 0143, 0217, 0255, 0308, 0321, 0370, 0373–0381, 0383–0389, 0391–0393, 0429, 0432, 0433, 0435–0438, 0517; CHT-0073, 0086, 0092–0095, 0097, 0166 | Correct at the next authorised registry-edit checkpoint | Before affected experience, field or interaction specifications rely on the attributes (relevant consumers include C-07, C-11, C-13, C-14) | **OPEN / NONBLOCKING** |
+| R3-F02 | LOW | CHT-0159 Build, Synthetic demo and External demo fields carry one Exchange template and over-permit the Money Broking route | Correct per part; the MB route must not inherit securities Exchange permissions; OD-UXM-26 stays OPEN | Before C-15 or any earlier dependent specification relies on those attributes | **OPEN / NONBLOCKING** |
+| R3-F03 | LOW | LIC-0320 compound record: one permanent-prohibition profile covers items of different character | Distinguish the permanent prohibitions, the permitted indicative depth display and the conditional LP execution-reference recording obligation | Before affected module, workflow, simulation or test specifications rely on the compound profile | **OPEN / NONBLOCKING** |
+| R3-F04 | INFO | Count statements imprecise. Clarified: of the 51-record sweep list, 48 CORRECTED and 3 UNRESOLVED_SOURCE_CONFLICT; 7 further readiness corrections (LIC-0044…0049, 0053); 81 records with a changed field E; 84 CORRECTED plus UNRESOLVED_SOURCE_CONFLICT dispositions; 3 element-level records changed only in field F (LIC-0320, 0397, CHT-0162) | Record; preserve historical evidence unchanged; no substantive remediation | — | **RECORDED** (not declared closed) |
+| R3-F05 | INFO | 428 ledger rows (as reported) give only a line citation as rationale; template residue in LIC-0562 and LIC-0043. R3 reassessed the dispositions and found no material defect | Retain as disclosed limitation; no remediation required for acceptance | — | **RETAINED_LIMITATION** |
+
+None of these corrections was made at acceptance.
+
+### 14.2 RV-01…RV-12 dispositions (owner-approved; R3 §AB)
+
+| ID | Orig. sev. | Disposition | Residual or dependency | Status |
+|---|---|---|---|---|
+| RV-01 | MEDIUM | VERIFIED_REMEDIATED | — | CLOSED |
+| RV-02 | MEDIUM | VERIFIED_REMEDIATED | Intents stay PROPOSED; C-16 | CLOSED |
+| RV-03 | MEDIUM | VERIFIED_REMEDIATED_WITH_NONBLOCKING_RESIDUAL | R3-F02, R3-F03 | NOT FULLY RESOLVED; carried forward |
+| RV-04 | MEDIUM | VERIFIED_REMEDIATED | OD-UXM-26 OPEN; source conflicts not closed | CLOSED (extraction defect) |
+| RV-05 | LOW | VERIFIED_REMEDIATED_WITH_NONBLOCKING_RESIDUAL | R3-F02 | NOT FULLY RESOLVED; carried forward |
+| RV-06 | LOW | VERIFIED_REMEDIATED | — | CLOSED |
+| RV-07 | LOW | VERIFIED_REMEDIATED | Atomisation carried to C-05 / C-16 | CLOSED |
+| RV-08 | LOW | VERIFIED_REMEDIATED | — | CLOSED |
+| RV-09 | INFO | VERIFIED_REMEDIATED | — | CLOSED |
+| RV-10 | INFO | VERIFIED_REMEDIATED | — | CLOSED |
+| RV-11 | INFO | RETAINED_LIMITATION | Generator not preserved; instruction fidelity; GA-07 deferred | DISCLOSED_LIMITATION |
+| RV-12 | INFO | RETAINED_LIMITATION | Earlier reading deviations; not represented as compliant | DISCLOSED_LIMITATION |
+
+### 14.3 R2-F01…R2-F11 dispositions (owner-approved; R3 §AC)
+
+| ID | Orig. sev. | Disposition | Residual or dependency | Status |
+|---|---|---|---|---|
+| R2-F01 | MEDIUM | VERIFIED_REMEDIATED_WITH_NONBLOCKING_RESIDUAL | R3-F02…F05 | NOT FULLY RESOLVED; carried forward |
+| R2-F02 | MEDIUM | VERIFIED_REMEDIATED | — | CLOSED |
+| R2-F03 | LOW | VERIFIED_REMEDIATED | OD-UXM-18 OPEN (C-03a F08) | CLOSED (marker defect) |
+| R2-F04 | LOW | VERIFIED_REMEDIATED | Test design C-16 | CLOSED |
+| R2-F05 | LOW | VERIFIED_REMEDIATED_WITH_NONBLOCKING_RESIDUAL | R3-F02; OD-UXM-26 OPEN | NOT FULLY RESOLVED; carried forward |
+| R2-F06 | LOW | VERIFIED_REMEDIATED | C-02a (regulatory text) | CLOSED |
+| R2-F07 | INFO | VERIFIED_REMEDIATED | — | CLOSED |
+| R2-F08 | INFO | VERIFIED_REMEDIATED | — | CLOSED |
+| R2-F09 | INFO | VERIFIED_REMEDIATED | — | CLOSED |
+| R2-F10 | INFO | VERIFIED_REMEDIATED | F15 (`CURRENT_STATE.md`) carried forward | CLOSED |
+| R2-F11 | INFO | OWNER_ADJUDICATED (C-03a only) | GA-07 deferred; no governance amendment | OWNER_ADJUDICATED (not marked resolved) |
+
+### 14.4 Open totals and carried-forward items
+
+- **Closed at acceptance (16):** RV-01, -02, -04, -06…-10; R2-F02, -F03, -F04, -F06…-F10.
+- **Not closed (31):** BLOCKER 0; HIGH 0; **MEDIUM 6** (F01, F02, F08, F12, RV-03, R2-F01); **LOW 13** (F03, F04, F05, F06, F09, F10, F18, F19, RV-05, R2-F05, R3-F01, R3-F02, R3-F03); **INFO 12** (F07, F11, F13, F14, F15, F16, F17, RV-11, RV-12, R2-F11, R3-F04, R3-F05). Severities are as recorded; none is re-graded. RV-03 and R2-F01 are counted because they are not marked fully resolved; R3 reports no remaining MEDIUM review defect. **C-03a is not closed with zero findings.**
+- **C-03a F01–F19** (§10) are preserved with their status unchanged (OPEN), as are the unresolved source conflicts.
+- **IR-01** stays PARTIALLY_REMEDIATED (ARC-00 / ARC-01 portion only). The remaining authoritative masters need their scheduled discovery tasks.
+- **F15 extension:** `CURRENT_STATE.md` §8 still describes C-03a as NOT_STARTED / NOT_AUTHORISED. The acceptance checkpoint was not authorised to change `CURRENT_STATE.md`, `DOCUMENT_REGISTER.md` or `MODULE_STATUS.md`, which STATE-004 says are updated on acceptance. Next authorised governance checkpoint.
+- DOC-001 and GOV-001 carry-forwards are unchanged. `OPEN_FINDINGS.md` is unchanged and no entry in it is closed.
+
+### 14.5 Mandatory downstream dependencies (R3-F01…F03)
+
+- The next authorised correction is to be incorporated into an **appropriate existing downstream checkpoint**, not a standalone housekeeping workstream.
+- If no authorised registry-edit checkpoint exists before a dependent task needs the affected fields, **bounded owner authorisation is required before that dependency is consumed**.
+- No registry-edit checkpoint is authorised at this date. Sequencing note: [CONTINUATION_ROADMAP.md](CONTINUATION_ROADMAP.md) §14.

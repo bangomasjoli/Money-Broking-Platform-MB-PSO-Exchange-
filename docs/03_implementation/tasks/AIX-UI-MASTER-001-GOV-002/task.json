@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "taskId": "AIX-UI-MASTER-001-GOV-002",
+  "title": "AIX-UI-MASTER-001 governance index reconciliation and post-merge baseline synchronisation after PR #29 - documentation-only; IMPLEMENTED / REVIEW_REQUIRED / NOT_ACCEPTED; closes no finding; approves no architecture, regulatory interpretation or open owner decision; authorises no publication, merge or C-03b",
+  "state": "IDLE",
+  "risk": "MODERATE",
+  "category": "Governance records / index maintenance (UI programme)",
+  "baselineCommit": "761afeab6e3d796d524d952b06dd92c6271efc40",
+  "resultingCommit": null,
+  "planner": null,
+  "implementer": null,
+  "reviewer": null,
+  "selectedEfforts": {},
+  "roundCounts": {
+    "planning": 0,
+    "architecture": 0,
+    "review": 0,
+    "remediation": 0,
+    "escalation": 0
+  },
+  "findingsSummary": {
+    "open": {
+      "BLOCKER": 0,
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "LOW": 0
+    },
+    "openFindingIds": [
+      "AIX-UI-MASTER-001-GOV-002-F01",
+      "AIX-UI-MASTER-001-GOV-002-F02"
+    ],
+    "carryForwardIds": []
+  },
+  "acceptanceStatus": "NOT_ACCEPTED",
+  "relevantRecordPaths": [
+    "docs/03_implementation/tasks/AIX-UI-MASTER-001-GOV-002/01-plan.md",
+    "docs/03_implementation/tasks/AIX-UI-MASTER-001-GOV-002/02-implementation-report.md",
+    "docs/03_implementation/tasks/AIX-UI-MASTER-001-GOV-002/03-evidence.md",
+    "docs/03_implementation/tasks/AIX-UI-MASTER-001-GOV-002/01-execution-instruction.md",
+    "docs/03_implementation/tasks/AIX-UI-MASTER-001-GOV-002/task.json",
+    "docs/00_project_state/CURRENT_STATE.md",
+    "docs/DOCUMENT_REGISTER.md",
+    "docs/04_ui/ux-master/PROGRAMME_STATUS.md",
+    "docs/04_ui/ux-master/HANDOVER.md",
+    "docs/04_ui/ux-master/OWNER_DECISION_REGISTER.md",
+    "docs/04_ui/ux-master/FINDINGS_REGISTER.md",
+    "docs/04_ui/ux-master/CONTINUATION_ROADMAP.md"
+  ],
+  "createdAt": "2026-12-05T03:35:00Z",
+  "updatedAt": "2026-12-05T03:36:12Z"
+}

@@ -488,3 +488,26 @@ Evidence: [06-acceptance.md](../../03_implementation/tasks/AIX-UI-MASTER-001-C03
 - **OD-UXM-26** stays **OPEN**. Its recorded scope includes RV-04a and RV-04b (§9) and RV-05 (§10). R3-F02 (CHT-0159) is to be corrected without resolving this entry.
 - **Not approved by the acceptance:** any open-decision interpretation, regulatory interpretation, functional approval authority (OD-UXM-25 stays OPEN), programme architecture, UXM specification, application implementation, external demonstration, production activation or C-03b.
 - **OD-UXM-23** stays OPEN. The model selections of the C-03a sessions are per-task rulings.
+
+## 12. Entries appended by `AIX-UI-MASTER-001-GOV-002` (post-merge governance reconciliation, 2026-12-05; append-only)
+
+### 2026-12-05 — C-03a publication and merge (record)
+
+- C-03a is **ACCEPTED / MERGED**. Accepted discovery `47e75eabf458cb533982c4c332d11af069787666`; acceptance record `1ea7d782f39a258ae31338743df2c96ae25ecbb8`; PR #29 merge `761afeab6e3d796d524d952b06dd92c6271efc40` (VERIFIED from Git: parents `2b582da` then `1ea7d782`; merge tree equal to the `1ea7d782` tree). Hosted CI, PR metadata, ruleset and merge authorisation are OWNER-RELAYED: [03-evidence.md](../../03_implementation/tasks/AIX-UI-MASTER-001-GOV-002/03-evidence.md).
+- The "OWNER ACCEPTED / PUBLICATION PENDING" marker in §11 is superseded by this entry and is not rewritten.
+- The current verified programme baseline is recorded here: protected `main` = `761afeab6e3d796d524d952b06dd92c6271efc40`. This file's front matter is unchanged.
+- **C-03b:** NOT_STARTED / NOT_AUTHORISED.
+
+### 2026-12-05 — Owner rulings on publication matters (procedural; not OD-UXM entries)
+
+**Provenance:** the GOV-002 owner instruction §16, SESSION-RELAYED, owner-confirmed SHA-256 `b6fd6404537ce6b29f89991d86f88aaf3677a5597a5cd5c8ccde5d92123e51cd`, preserved at [01-execution-instruction.md](../../03_implementation/tasks/AIX-UI-MASTER-001-GOV-002/01-execution-instruction.md). The instruction states that these were approved after the C-03a acceptance-record commit; that timing is as stated by the owner. They are procedural rulings. They approve **no** substantive architecture or business question, and no new OD-UXM identifier is created for them.
+
+- **Ruling A — finding-count convention (confirmed by the owner).** Total findings **47**; closed **16**; not closed **31**: BLOCKER 0, HIGH 0, MEDIUM 6, LOW 13, INFO 12 (the severities are those of the 31 not closed). These are historical classifications across source findings, residuals, review findings and retained limitations. They are **not** outstanding R3 defect totals. R3 itself found BLOCKER 0, HIGH 0, MEDIUM 0, LOW 3, INFO 2. No historical finding is reclassified. The C-03a `task.json` schema is unchanged: its `open` object has no INFO key, and INFO items appear in its ID lists.
+- **Ruling B — mandatory correction timing.** The owner approved **C-06 as the latest permitted checkpoint** for correcting `C03A-R3-F01`, `-F02` and `-F03`, **subject to an earlier dependency gate**. If C-03b, C-03c, C-03d, C-03e, C-03f or another earlier authorised task requires reliance on an affected attribute, either (1) bounded owner authorisation is obtained and the correction completed **before** reliance, or (2) the dependency is explicitly preserved and the defective attribute is not relied on. C-06 is a latest deadline, not permission to consume incorrect data before it. GOV-002 authorises and makes **no** registry correction.
+- **Ruling C — evidence discrepancy retained.** R3 reported **428** ledger rows with a line-citation-only rationale; the acceptance session's heuristic count was **426**. Exact reproduction is not claimed. No new assessment or correction is made.
+- **Ruling D — publication and governance deferral.** The completed C-03a push, PR #29 creation, hosted CI and separately authorised merge are recorded (evidence classes as above). Under a bounded interpretation, the status-document update was **deferred to GOV-002**. The deferred obligation was **not waived**. This is not a retrospective claim of literal compliance where earlier records disclosed limitations ([C-03a 06-acceptance.md](../../03_implementation/tasks/AIX-UI-MASTER-001-C03A/06-acceptance.md) §12).
+
+### 2026-12-05 — Decision status after GOV-002
+
+- **No OD-UXM status changed.** All **26** IDs and subjects are preserved. OD-UXM-01 remains resolved by repository evidence (not an owner approval). **OD-UXM-02…OD-UXM-26 (25) remain OPEN.** **Zero** substantive decisions are owner-approved.
+- **OD-UXM-18, -20, -23 and -26 stay OPEN.** GOV-002 reconciles no V2-SHELL-01 statement and does not resolve OD-UXM-20.

@@ -372,3 +372,64 @@ None of these corrections was made at acceptance.
 - The next authorised correction is to be incorporated into an **appropriate existing downstream checkpoint**, not a standalone housekeeping workstream.
 - If no authorised registry-edit checkpoint exists before a dependent task needs the affected fields, **bounded owner authorisation is required before that dependency is consumed**.
 - No registry-edit checkpoint is authorised at this date. Sequencing note: [CONTINUATION_ROADMAP.md](CONTINUATION_ROADMAP.md) §14.
+
+## 15. `AIX-UI-MASTER-001-GOV-002` continuation — post-merge record (appended 2026-12-05)
+
+Earlier rows are preserved unchanged. GOV-002 is a documentation-only reconciliation: **it closes no finding and re-grades none.** Owner rulings below come from the GOV-002 instruction §16 ([01-execution-instruction.md](../../03_implementation/tasks/AIX-UI-MASTER-001-GOV-002/01-execution-instruction.md); SESSION-RELAYED). IDs without a prefix are `AIX-UI-MASTER-001-C03A-` findings.
+
+### 15.1 C-03a publication and merge
+
+C-03a is **ACCEPTED / MERGED**: accepted discovery `47e75eabf458cb533982c4c332d11af069787666`, acceptance record `1ea7d782f39a258ae31338743df2c96ae25ecbb8`, PR #29 merge `761afeab6e3d796d524d952b06dd92c6271efc40`. The "publication pending" wording in §14 is superseded and not rewritten.
+
+### 15.2 Finding-count convention (owner ruling A)
+
+| Population | BLOCKER | HIGH | MEDIUM | LOW | INFO | Total |
+|---|---:|---:|---:|---:|---:|---:|
+| **Not closed** at C-03a acceptance (§14.4) | 0 | 0 | 6 | 13 | 12 | **31** |
+| Closed at C-03a acceptance | 0 | 0 | 4 | 6 | 6 | **16** |
+| All raised (19 F, 12 RV, 11 R2, 5 R3) | 0 | 0 | 10 | 19 | 18 | **47** |
+| R3 review findings only (a subset of the above) | 0 | 0 | 0 | 3 | 2 | 5 |
+
+The owner confirmed the totals 47 / 16 / 31, the severities of the 31 and the R3 totals. The "closed" and "all raised" severity rows are derived by GOV-002 from the recorded severities in §10 and §14. These are historical classifications across source findings, residuals, review findings and retained limitations, **not** outstanding R3 defects. The C-03a `task.json` schema is unchanged (no INFO key in its `open` object).
+
+### 15.3 Correction timing for R3-F01…F03 (owner ruling B)
+
+| Finding | Status | Existing consumption gate (§14.5; roadmap §14.1; unchanged) | Latest permitted correction checkpoint |
+|---|---|---|---|
+| R3-F01 (LOW) | **OPEN / NONBLOCKING** | Before affected experience, field or interaction specifications rely on the attributes | **C-06**, or earlier by the dependency gate |
+| R3-F02 (LOW) | **OPEN / NONBLOCKING** | Before C-15 or any earlier dependent specification relies on those attributes | **C-06**, or earlier by the dependency gate |
+| R3-F03 (LOW) | **OPEN / NONBLOCKING** | Before affected module, workflow, simulation or test specifications rely on the compound profile | **C-06**, or earlier by the dependency gate |
+
+Earlier dependency gate: if C-03b…C-03f or another earlier authorised task requires reliance on an affected attribute, either bounded owner authorisation is obtained and the correction completed before reliance, or the dependency is preserved explicitly and the attribute is not relied on. No correction is made or authorised by GOV-002.
+
+### 15.4 Retained evidence discrepancy (owner ruling C)
+
+R3-F05: R3 reported 428 line-citation-only rationale rows; the acceptance session's heuristic gave 426. Both figures are retained; exact reproduction is not claimed.
+
+### 15.5 Deferred STATE-004 index updates (owner ruling D)
+
+The C-03a acceptance record §12 disclosed that the STATE-004 on-acceptance updates were not performed. C-03a was then published and merged with them outstanding. Under the owner's bounded interpretation the status-document update was deferred to GOV-002 and **not waived**. This does not establish that the earlier sequence literally complied with STATE-004. GOV-002's disposition: `CURRENT_STATE.md` and `DOCUMENT_REGISTER.md` updated; `MODULE_STATUS.md` reviewed and left unchanged ([02-implementation-report.md](../../03_implementation/tasks/AIX-UI-MASTER-001-GOV-002/02-implementation-report.md)). Whether this discharges the obligation is for independent review and owner acceptance.
+
+### 15.6 Dispositions after GOV-002
+
+| Item | Status |
+|---|---|
+| C03A-F15 | **REMEDIATED / INDEPENDENT_VERIFICATION_PENDING for this scope only:** the `CURRENT_STATE.md` statements (new §2 bullet, §4, §5, §8) and the `DOCUMENT_REGISTER.md` §4c GOV-001 publication marker. The UI governance README and programme README markers that F15 also names are protected and **unchanged**. F15 is **not closed** and stays among the 31 |
+| R3-F01, R3-F02, R3-F03 | **OPEN / NONBLOCKING** |
+| R3-F04 | **RECORDED** (not declared closed) |
+| R3-F05 | **RETAINED_LIMITATION** |
+| OD-UXM-18, -20, -23, -26 | **OPEN** |
+| IR-01 | **PARTIALLY_REMEDIATED** for ARC-00 and ARC-01 only |
+| `AIX-UI-MASTER-001-DOC-001` R2-F04 | **OPEN** until C-18 |
+| `AIX-UI-MASTER-001-GOV-001` F02, F04, F05, F06, RV-05, RV-09 | Preserved. GOV-002 is **not** the full `CURRENT_STATE.md` re-verification deferred under GOV-001-F06, and the repository state has not been audited |
+
+`OPEN_FINDINGS.md` is unchanged and no entry in it is closed.
+
+### 15.7 Observations raised by GOV-002 (`AIX-UI-MASTER-001-GOV-002-F…`)
+
+Severities are proposed by the implementing session. Neither is an `OPEN_FINDINGS.md` row.
+
+| ID | Sev. (proposed) | Finding | Proposed handling |
+|---|---|---|---|
+| GOV-002-F01 | INFO | Stale programme statements remain in protected programme files beyond those C03A-F15 names: `PROPOSED_GOVERNANCE_AMENDMENTS.md` (front-matter `control`, update note and the Part 3 GA-01…03 rows still describe GOV-001 merge as pending), and the programme `README.md` §2 (layout lists 23 decisions, omits the C-03a report and `registries/`, and says `registries/` is not created) | A future task naming those files, together with the remaining C03A-F15 markers |
+| GOV-002-F02 | INFO | `MODULE_STATUS.md`, "Controlled-task updates", states migration head **071**; protected `main` holds 72 migrations, head `072` (as `CURRENT_STATE.md` §2 records). Pre-existing, unrelated to C-03a and not corrected (GOV-002 instruction §14) | A future task naming `MODULE_STATUS.md` |

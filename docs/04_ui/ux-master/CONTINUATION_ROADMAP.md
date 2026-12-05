@@ -409,3 +409,22 @@ Model selection for implementation waves follows `STATE-004` unless the owner de
 - IR-01: only ARC-00 and ARC-01 are covered; the remaining masters need C-03b…f.
 - C-02a: regulatory meaning of the C-03a records is not verified.
 - Governance index follow-up: `CURRENT_STATE.md` §8 stale C-03a marker and the STATE-004 on-acceptance index updates (FINDINGS_REGISTER §14.4).
+
+## 15. `AIX-UI-MASTER-001-GOV-002` — post-merge continuation notes (appended 2026-12-05)
+
+- **C-03a is ACCEPTED / MERGED** (accepted discovery `47e75ea`; acceptance record `1ea7d782`; PR #29 merge `761afeab6e3d796d524d952b06dd92c6271efc40`). The "OWNER ACCEPTED / PUBLICATION PENDING", "next mandatory checkpoint: publication" and "publication … outstanding" statements in §14 are superseded and not rewritten. §6 order 1b (GOV-001) was already superseded by §11.
+- **`AIX-UI-MASTER-001-GOV-002`** (post-merge governance index reconciliation, outside the C-series): **IMPLEMENTED / REVIEW_REQUIRED / NOT_ACCEPTED.**
+- **Next checkpoints, in order:**
+  1. a focused independent governance and diff review of GOV-002 (it does not repeat the C-03a semantic review);
+  2. owner acceptance, which should expressly address the STATE-004 on-acceptance index obligations for GOV-002 itself (not pre-authorised here);
+  3. separately authorised publication, hosted CI and merge;
+  4. only then, on a separate owner instruction, **C-03b**.
+- **C-03b:** **NOT_STARTED / NOT_AUTHORISED.** Of the §11 conditions, independent review, owner acceptance and publication of C-03a are met; the separate C-03b owner instruction is outstanding. GA-04R clause 2 requires its branch to be created from verified `main`.
+- **Unchanged:** Wave 00 IN_PROGRESS / NOT_ACCEPTED; programme architecture and UXM-01…08 NOT_ACCEPTED; C-02a and later tasks; the dependency union (§4.1) and the execution order (§6). Application implementation and production activation are NOT_AUTHORISED.
+
+### 15.1 Correction deadline for C-03a R3-F01…F03 (owner ruling B, recorded 2026-12-05)
+
+- **Latest permitted checkpoint: C-06.** The earlier consumption gates of §14.1 stay in force.
+- **Earlier dependency gate:** for C-03b, C-03c, C-03d, C-03e, C-03f or any other earlier authorised task that needs an affected attribute: either obtain bounded owner authorisation and complete the correction **before** reliance, or preserve the dependency explicitly and **do not rely** on the attribute.
+- This adopts C-06 as the deadline raised in the PROPOSED sequencing note of §14.1. It authorises **no registry edit**. Whichever task makes the correction needs an instruction that expressly authorises editing the named register files: GA-04R clause 2 speaks of creating named registries, and the owner's R2-F11 adjudication on modifying planning outputs applied to C-03a only (INFERRED).
+- **PROPOSED:** each C-03b…f instruction should either name the register files for correction or record that the task does not rely on the affected attributes.

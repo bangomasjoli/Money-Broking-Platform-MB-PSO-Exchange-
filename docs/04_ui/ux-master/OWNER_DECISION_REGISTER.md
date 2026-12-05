@@ -329,3 +329,162 @@ Evidence: [tasks/AIX-UI-MASTER-001-GOV-001/06-acceptance.md](../../03_implementa
 - The "REVIEW_REQUIRED" marker in the OD-UXM-20 note (§3) and in the previous log entry reflects the implementation checkpoint. It is superseded by this entry: the GOV-001 implementation is owner-accepted, with publication and merge pending. Earlier entries are preserved (append-only).
 - **R2-F05 location:** the owner closed `AIX-UI-MASTER-001-GOV-001-F01` with the independent review's explanation that the original location was ambiguous and cannot be established conclusively; the correction in the previous entry stands.
 - The independent review's model-use interpretation (Sonnet for an independent governance-documentation review) is **noted, not ratified**; OD-UXM-23 stays OPEN.
+
+### 2026-11-30 — AIX-UI-MASTER-001-C03A (Licence Scope and Charter requirements discovery; REVIEW_REQUIRED / NOT_ACCEPTED)
+
+Evidence: [C-03a report](planning/AIX-UI-MASTER-001_C03A_Licence_and_Charter_Discovery_Report.md) §V. Registries: [Licence](registries/C03A_LICENCE_REQUIREMENTS_REGISTER.md) (`C03A-LIC-…`) and [Charter](registries/C03A_CHARTER_REQUIREMENTS_REGISTER.md) (`C03A-CHT-…`). Instruction confirmed in-session (SHA-256 `f1884209…7fa49d`).
+
+- **No existing status changed.** All 23 original IDs and subjects are preserved. OD-UXM-01 remains resolved by repository evidence (not an owner approval). OD-UXM-02…23 remain OPEN; 0 are approved. Three entries are added in §8 (OD-UXM-24…26, all OPEN), after verifying that the register held exactly 23 IDs. **Counts now: 26 entries; 1 resolved by evidence; 25 OPEN; 0 approved.**
+- **GOV-001 merge recorded.** PR #28 merged GOV-001 into protected `main` as `2b582da` (VERIFIED from Git). The "publication pending" markers in the 2026-11-30 GOV-001 entries above are superseded by this entry and are not rewritten.
+- **Source-backed notes on existing entries.** These supply part of the §6 gaps for C-03 (register §6 carry-forward). They are not recommendations and change no status:
+  - **OD-UXM-02:**
+    - Existing position VERIFIED in Doc 00 v1.6 §1.E rule 6 and §23 R6-Q1 (`C03A-LIC-0053`, `-0562`) and Charter §26.1 rule 12 (`C03A-CHT-0177`).
+    - Missing information: Doc 00 says DEMO is for "named audiences" but does not define "external" vs "internal" (NOT_STATED_IN_SOURCE). Reason required: the boundary determines which audiences may see Exchange/RWA.
+    - Option (a) remains the only source-consistent option.
+    - Next checkpoint: C-02a, then owner and compliance.
+  - **OD-UXM-03:**
+    - R1-Q3 VERIFIED (`C03A-LIC-0553`).
+    - The Charter adds three names never to be used for Spot: "AIX Matching Engine", "AIX Market Maker" and "AIX Public Trading Market" (`C03A-CHT-0006`).
+    - Regulatory impact: public naming is held by an open regulatory question.
+  - **OD-UXM-04:**
+    - Neither master sets a hosting rule for the demonstration itself.
+    - Related source requirements: a hosted checkout is "not internet-exposed" (`C03A-LIC-0524`); go-live gate 10 requires pre-authentication findings to be closed before any internet exposure (`C03A-LIC-0564`).
+    - IMP-02 not read (C-06).
+  - **OD-UXM-08:**
+    - Charter §9 records custody and safeguarding as a **blocking dependency** before SRS money-movement design. Custodian, banking partner, account model, settlement sequence and FX policy are all "to be defined" (`C03A-CHT-0043…0075`).
+    - Financial and regulatory impact: HIGH (Charter §23 risk rows).
+  - **OD-UXM-10:**
+    - Doc 00 §10.4 rule 11 VERIFIED (`C03A-LIC-0299`); `travel_rule_threshold = to_be_defined` (`C03A-LIC-0507`).
+    - Fifteen Travel Rule rules extracted (`C03A-LIC-0289…0303`).
+    - Neither master states originator/beneficiary fields, a threshold, self-hosted wallet handling or sunrise handling (NOT_STATED_IN_SOURCE).
+  - **OD-UXM-11:** VASP data storage and VASP due diligence are required "where applicable" (`C03A-LIC-0293`, `-0301`). Neither master names an owner (still UNRESOLVED; C-06).
+  - **OD-UXM-12:**
+    - Doc 00 §7.5 and §16 list eleven `to_be_defined` values (`C03A-LIC-0161`, `-0507`).
+    - Charter §9.4, §9.5 and §29 add the FX rate source, FX rounding and settlement sequence (`C03A-CHT-0068`, `-0075`).
+    - Doc 00 §2.2 "a provision establishes only what it says" (`C03A-LIC-0060`) supports the IR-08 handling rule.
+  - **OD-UXM-13:** tied to Doc 00 §12.3 item 9 (`C03A-LIC-0434`). The recommendation "never server" does not by itself resolve item 9; that still needs the OD-UXM-18 interpretation.
+  - **OD-UXM-18:**
+    - Items 1, 9 and 14 VERIFIED as literal conflicts (`C03A-LIC-0426`, `-0434`, `-0439`; report §N).
+    - **Added:** item 13 ("must not allow clickable execution from LP depth", `C03A-LIC-0438`) conflicts with Doc 00 §20.1, where "Execute against displayed depth" is "BUILD behind a product gate / AVAILABLE" in non-production (`C03A-LIC-0517`), and with Charter §10.2C (`C03A-CHT-0086`). Recorded as finding F08.
+    - The separate synthetic service boundary remains **an option only**; no compliance determination is made.
+    - Next checkpoint: architecture review plus owner, before C-13/C-15 finalisation.
+  - **OD-UXM-19:**
+    - Role Matrix §27 itself says both "must not exist in MVP" (lead-in) and "must not exist in any environment" (rule 1) (finding F13).
+    - Doc 00 gives an MB-boundary, not-securities-Exchange meaning to the equivalent feature flags and `exchange.*` identifiers (`C03A-LIC-0223`, `-0240`, `-0241`), but not to permission codes.
+    - Next checkpoint: C-03e, C-04.
+  - **OD-UXM-21:**
+    - **Existing position now supplied:** Doc 00 v1.6 §8.1 item 5 is split into an MB-route prohibition in every environment, a production lock, and an express statement that building and testing the separate Exchange against synthetic instruments is **not** prohibited (`C03A-LIC-0177`, `-0178`, `-0179`). §12.1 items 1–2 carry the EXO-01 carve-out (`C03A-LIC-0403`, `-0404`). §8.1 items 10 and 13 carry "where currently prohibited" (`C03A-LIC-0184`, `-0187`).
+    - DOC-ALIGN-001 `06-acceptance.md` (L27) leaves "recording `D-3` as closed … to the owner's own decision record". **No closure record exists** (VERIFIED by search).
+    - Residual wording not named by D-3: the Doc 00 §8 lead-in (F09); Charter §22 items 6 and 8 (F03); Role Matrix §27 (N-02).
+  - **OD-UXM-22:** Doc 00 §1.C and Charter §3 (v1.6) state that the software is independently owned, holds no licence and confers no operating authority (`C03A-LIC-0019`…`-0024`, `C03A-CHT-0008`, `-0009`). The licence position is framed as the reference operator's design assumption. D-1 remains OPEN. Source-backed wording principles: report §O.3 (PROPOSED).
+  - **OD-UXM-23:** Doc 00 §18 ("Do not use Claude Sonnet yet. Coding has not started", `C03A-LIC-0511`) and Charter §28 (`C03A-CHT-0185`, `-0186`) give model guidance that differs from STATE-004. Recorded as stale or differing guidance (F11). STATE-004 governs Claude Code model selection. C-03a ran on Sonnet as a per-task ruling.
+  - **OD-UXM-05, -06, -07, -09, -14…-17, -20:** not materially affected by Doc 00 or the Charter, except -06 (backend route guard and the `/securities-market/…` sequencing aid, `C03A-LIC-0245`, `-0247`) and -09 (account hierarchy, `C03A-LIC-0074…0078`).
+
+## 8. Entries added by C-03a (OD-UXM-24…26; all §64A.G attributes; PROPOSED; OPEN)
+
+### OD-UXM-24 — Do Charter v1.6 delivery gates apply to frontend-only synthetic implementation?
+- **Affected:** all products; PRT-01 and the programme's Waves 01–13.
+- **Existing authoritative position:**
+  - Charter §15.3 "Claude Code must not start coding until the relevant module blueprint is complete and reviewed" (`C03A-CHT-0133`);
+  - §16.2 budget and timeline "approved by management before implementation starts" (`C03A-CHT-0135`, `-0137`);
+  - §16.3 RACI "before development starts" (`C03A-CHT-0138`);
+  - §28.5 AI-generated licence-gate, Travel Rule and feature-flag logic "must be reviewed by Compliance Officer / MLRO" (`C03A-CHT-0188`);
+  - Doc 00 §17 "No database design, API design or implementation of a capability should start until … the downstream masters covering that capability are accepted" (`C03A-LIC-0510`).
+- **Missing information and reason required:** whether a UI-only synthetic implementation (no backend, no real execution) is "coding", "implementation" or "development" in these clauses. Wave 01 authorisation would otherwise rest on an unstated reading. Eighteen modules have no blueprint (PROGRAMME_STATUS §2).
+- **Options:**
+  - (a) the clauses apply in full;
+  - (b) they apply to backend modules only, and a programme-specific gate is defined for synthetic UI;
+  - (c) partial application, clause by clause.
+- **Recommended (PROPOSED):** (a) until the owner records otherwise. **Rationale:** it is the stricter reading, consistent with GA-04R clause 8 and the user-level protocol.
+- **Impact:** financial LOW; regulatory MEDIUM (MLRO review of licence-gate logic); technical MEDIUM; UX LOW; operational MEDIUM (roles unnamed).
+- **Dependencies:** OD-UXM-25; C-06; OD-UXM-18.
+- **Planning blocker:** no. **Implementation blocker:** **yes, for any Wave 01 authorisation.**
+- **Authority:** owner. **Status:** **OPEN.**
+- **Source:** C-03a report §T (F19), §V.
+
+### OD-UXM-25 — Functional approval authorities for programme deliverables
+- **Affected:** all; C-12 (journeys), C-15 (simulation), C-16 (acceptance tests); every later acceptance.
+- **Existing authoritative position:**
+  - Charter §16.1 lists Project Sponsor, Product Owner ("user journey approval"), Principal Officer, Compliance Officer/MLRO, Operations, Finance, Technical and Security Leads, all "To be named" (`C03A-CHT-0134`);
+  - §16.3 RACI not located (`C03A-CHT-0138`);
+  - §16.4 the six functional sign-offs are **outstanding** (`C03A-CHT-0139`, `-0140`);
+  - §16.5 "formal approval" names no authority (`C03A-CHT-0141`);
+  - Doc 00 §9.3 requires "management and regulatory approval confirmation" for locked Exchange features (`C03A-LIC-0234`).
+- **Missing information and reason required:** named role holders, or an owner ruling on who acts for them in programme acceptance. Journey and licence-gate approvals need an identifiable authority.
+- **Options:**
+  - (a) the owner acts for all roles in programme planning-record acceptance, with a recorded limitation that this is not the Charter §16.4 functional sign-off or the §24 compliance sign-off;
+  - (b) name the role holders;
+  - (c) defer acceptance of affected deliverables.
+- **Recommended (PROPOSED):** (a) for planning records only. **Rationale:** it keeps the existing owner-acceptance practice without claiming functional, regulatory or operational sign-off.
+- **Impact:** financial LOW; regulatory MEDIUM; technical LOW; UX MEDIUM; operational HIGH.
+- **Dependencies:** OD-UXM-24.
+- **Planning blocker:** no. **Implementation blocker:** yes, for acceptance of the C-12 and C-15 deliverables.
+- **Authority:** owner. **Status:** **OPEN.**
+- **Source:** C-03a report §T (F12), §V.
+
+### OD-UXM-26 — Controlled joint ARC-00/ARC-01 wording revision for the C-03a conflicts (and recording D-3 closure)
+- **Affected:** ARC-00 v1.6, ARC-01 v1.6; Spot, OTC, custody, asset eligibility; governance.
+- **Existing authoritative position:**
+  - findings F01–F06, F09 and F10 (C-03a report §T) are recorded, not resolved;
+  - the masters may change only by a new version and the same joint promotion path (`C03A-LIC-0568`, `-0571`; `C03A-CHT-0141`, `-0142`);
+  - the programme cannot amend a master.
+- **Missing information and reason required:** an owner choice on whether and when to commission a revision. Later screen and journey tasks would otherwise rely on inconsistent wording; for example, the Charter names a provider (F01) and qualifies a permanent prohibition with "in MVP" (F02).
+- **Options:**
+  - (a) commission a DOC-ALIGN-style joint revision now, including recording D-3 (OD-UXM-21);
+  - (b) defer, and have programme planning apply ARC-00 where the subject is licence scope (Charter §6 "must follow" ARC-00);
+  - (c) no change.
+- **Recommended (PROPOSED):** (b) now, then (a) before C-11/C-12 rely on the affected wording. **Rationale:** no current planning step is blocked, but public copy and screen labels later would be.
+- **Impact:** financial LOW; regulatory MEDIUM (F01, F03); technical LOW; UX LOW; operational LOW.
+- **Dependencies:** OD-UXM-21; C-03b…f may find more.
+- **Planning blocker:** no. **Implementation blocker:** no.
+- **Authority:** owner (joint promotion with independent review).
+- **Status:** **OPEN.**
+- **Source:** C-03a report §T, §V.
+
+## 9. Entries appended by `AIX-UI-MASTER-001-C03A` remediation round R1 (2026-12-01; append-only)
+
+### 2026-12-01 — C-03a independent review (REMEDIATE) and remediation round R1 (REMEDIATED / REVIEW_REQUIRED / NOT_ACCEPTED)
+- **Review:** independent review of implementation `6e77106` (Claude Opus 5.5; verdict REMEDIATE; findings `AIX-UI-MASTER-001-C03A-RV-01…RV-12`: 0 BLOCKER, 0 HIGH, 4 MEDIUM, 4 LOW, 4 INFO). Preserved at [04-review.md](../../03_implementation/tasks/AIX-UI-MASTER-001-C03A/04-review.md).
+- **Remediation R1:** owner-authorised, documentation-only ([05-remediation.md](../../03_implementation/tasks/AIX-UI-MASTER-001-C03A/05-remediation.md)). It approves, resolves and closes no decision.
+- **Decision totals after R1 (VERIFIED by heading count):** 26 programme decisions — 1 resolved by repository evidence (OD-UXM-01; no owner approval recorded), 25 OPEN (OD-UXM-02…26), 0 approved. OD-UXM-18, -19, -21, -22, -24, -25 and -26 remain OPEN.
+- **Front-matter restoration (RV-08).** C-03a had changed this file's front-matter `baseline_commit` from `9ac9bd9` to `2b582da`, outside GA-04R clause 2's "append". The owner did not ratify that edit as an interpretation of GA-04R and directed its exact reversal. R1 restored the line to `baseline_commit: 9ac9bd9`, its value at `2b582da` (VERIFIED with `git show 2b582da:<path>`). This is a one-time owner-authorised restoration, not a standing metadata exception, and GA-04R is unchanged. **The current verified programme baseline is recorded here instead:** protected `main` = `2b582da67798fe21d6ae80b03fd29c6b7323101a` (local `main` and cached `origin/main`; R1 did not contact the remote).
+
+### 2026-12-01 — Scope extension of OD-UXM-26 (R1; owner-approved expansion of the recorded scope only)
+- **Added to scope:**
+  - **RV-04a (Travel Rule parameters):** ARC-00 §10.4 item 13 (L1160, counterparty VASP due diligence "where applicable") and item 15 (L1162, block transfer "where required") against §16 L1963 `counterparty_vasp_dd_required = true` and L1964 `travel_rule_block_on_missing_data = true`. Records C03A-LIC-0301, -0303, -0573, -0574 (C03A-F10 extended).
+  - **RV-04b (executable price target request):** ARC-00 §9.2 L996 (STANDING / `PROHIBITED_PERMANENT`, every environment) against §11.2 L1331–1334 ("Disabled pending order-type activation (§11B) — not licence locks"); §8A row 17 L915 class B. Records C03A-LIC-0224, -0394 (C03A-F05 extended). Executable PTR is not authorised.
+- **Not added:** the CHT-0159 approval-condition difference (RV-05) is recorded in the findings register; whether OD-UXM-26 should also cover it is for the owner.
+- **Status:** **OPEN** (unchanged). The extension resolves nothing and authorises no amendment of either master. Recommendation unchanged (PROPOSED).
+
+### 2026-12-01 — Superseding clarification of OD-UXM-18 (R1, RV-06)
+- The C-03a status-log note in §7 ("Items 1, 9 and 14 VERIFIED as literal conflicts") is **superseded** as follows. ARC-00 §12.3 item 1 ("Frontend must hide disabled features") is a **confirmed literal conflict** with mandate §42. Items 9 (final ledger balances) and 14 (client-side clock) are **inferred design conflicts**: they conflict only if the synthetic ledger or clock runs in browser code. The separate synthetic service boundary remains an option, not an accepted design.
+- **Status:** **OPEN** (unchanged). No capability gate or source rule is changed.
+
+## 10. Entries appended by `AIX-UI-MASTER-001-C03A` remediation round R2 (2026-12-02; append-only)
+
+### 2026-12-02 — C-03a independent review R2 (REMEDIATE) and remediation round R2 (REMEDIATED / REVIEW_REQUIRED / NOT_ACCEPTED)
+- **Review R2:** independent review of the R1 result `0828473` (Claude Opus 5.5; verdict REMEDIATE; findings `C03A-R2-F01…R2-F11`: 0 BLOCKER, 0 HIGH, 2 MEDIUM, 4 LOW, 5 INFO). Preserved at [04-review-r2.md](../../03_implementation/tasks/AIX-UI-MASTER-001-C03A/04-review-r2.md).
+- **Remediation R2:** owner-authorised, documentation-only ([05-remediation-r2.md](../../03_implementation/tasks/AIX-UI-MASTER-001-C03A/05-remediation-r2.md)). It approves, resolves and closes no decision.
+- **Decision totals after R2 (VERIFIED by heading and status count):** 26 programme decisions — 1 resolved by repository evidence (OD-UXM-01; no owner approval recorded), 25 OPEN (OD-UXM-02…26), 0 approved.
+- **Bounded owner adjudication of R2-F11 (R2 instruction §7).** For C-03a only, the owner authorised remediation of the task's unaccepted report and registries notwithstanding the literal ambiguity in GA-04R about creating versus modifying planning outputs. It covers the R1 corrections, the R2 corrections named in the R2 instruction, the R1 task filenames (`05-remediation-evidence.md`, `05-remediation-instruction.md`), the R2 task records named in the R2 instruction and one further local commit. It does not establish that the GA-04R wording was unambiguous or that R1 had shown literal compliance before adjudication. It is **not** an amendment to GA-04R or to the tasks README and does not extend to any other task, master, historical planning record, application file or protected path. GA-07 remains deferred.
+
+### 2026-12-02 — Scope extension of OD-UXM-26 (R2, R2-F05; owner-approved expansion of the recorded scope only)
+- **Added to scope (RV-05):** the approval-condition inconsistency between ARC-01 §22 constraint 9 (L1443: securities-token trading "disabled in production unless separately approved") and ARC-00 §8.1 item 5 (L841: live securities trading locked in PRODUCTION, fail closed, pending R4-Q2, R1-Q1b and the §21 gate). Records C03A-CHT-0159 and C03A-LIC-0177…0179.
+- **Status:** **OPEN** (unchanged). The extension approves no interpretation, master amendment or authorisation path. Recommendation unchanged (PROPOSED).
+
+### 2026-12-02 — OD-UXM-18 (R2, R2-F03): uniform F08 marker
+- The C-03a records that assert the depth-execution restriction now carry one uniform marker: non-production scope UNRESOLVED; PRODUCTION DISABLED until R3-Q2b in every reading; no non-production exception is inferred. Records: C03A-LIC-0128, -0135, -0217, -0321, -0393, -0438, -0517, -0556, C03A-CHT-0086; depth element only: C03A-LIC-0159, -0320, -0397, C03A-CHT-0162.
+- **Status:** **OPEN** (unchanged). Nothing is resolved; no capability gate or source rule is changed.
+
+## 11. Entries appended at the `AIX-UI-MASTER-001-C03A` owner-acceptance recording (2026-12-03; append-only)
+
+### 2026-12-03 — C-03a owner acceptance (OWNER ACCEPTED / PUBLICATION PENDING)
+
+Evidence: [06-acceptance.md](../../03_implementation/tasks/AIX-UI-MASTER-001-C03A/06-acceptance.md), the preserved instruction [06-acceptance-instruction.md](../../03_implementation/tasks/AIX-UI-MASTER-001-C03A/06-acceptance-instruction.md) and the preserved independent review [04-review-r3.md](../../03_implementation/tasks/AIX-UI-MASTER-001-C03A/04-review-r3.md) (verdict ACCEPT — READY FOR OWNER ACCEPTANCE DECISION).
+
+- **What was accepted:** the C-03a requirements-discovery outputs at `47e75eabf458cb533982c4c332d11af069787666`, within [06-acceptance.md](../../03_implementation/tasks/AIX-UI-MASTER-001-C03A/06-acceptance.md) §4. This is a task acceptance, **not an OD-UXM decision**.
+- **No OD-UXM status changed.** All 26 IDs and subjects are preserved. OD-UXM-01 remains resolved by repository evidence (not an owner approval). **OD-UXM-02…OD-UXM-26 (25) remain OPEN**; **0 substantive decisions are owner-approved**.
+- **OD-UXM-18** stays **OPEN**.
+- **OD-UXM-26** stays **OPEN**. Its recorded scope includes RV-04a and RV-04b (§9) and RV-05 (§10). R3-F02 (CHT-0159) is to be corrected without resolving this entry.
+- **Not approved by the acceptance:** any open-decision interpretation, regulatory interpretation, functional approval authority (OD-UXM-25 stays OPEN), programme architecture, UXM specification, application implementation, external demonstration, production activation or C-03b.
+- **OD-UXM-23** stays OPEN. The model selections of the C-03a sessions are per-task rulings.

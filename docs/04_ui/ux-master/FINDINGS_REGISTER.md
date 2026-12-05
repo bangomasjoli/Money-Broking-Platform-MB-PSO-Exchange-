@@ -188,3 +188,187 @@ Raised by the independent review of `edebc64`; severities are the reviewer's. No
 | RV-07 | INFO | GOV-001 REVIEW_REQUIRED markers would go stale | **Corrected** in the authorised files: owner accepted; publication and merge pending; not yet effective on protected `main`. Wave 00 and programme architecture statuses unchanged. |
 | RV-08 | INFO | PROPOSED_GOVERNANCE_AMENDMENTS metadata said "(none applied)" | **Corrected**: front matter and Part 3 record GA-01…03 implementation accepted, effective on `main` only after merge; historical proposals preserved. |
 | RV-09 | INFO | No repository record of the PR #26 publication authorisation or hosted CI | **CARRY FORWARD** under OD-UXM-20. V2-SHELL-01 acceptance records are not rewritten. Future reconciliation distinguishes Git-verified history, hosted-CI evidence and owner-authorisation evidence. |
+
+## 10. Findings raised by C-03a (`AIX-UI-MASTER-001-C03A-F01…F19`)
+
+Raised by task `AIX-UI-MASTER-001-C03A` (Licence Scope and Charter requirements discovery, 2026-11-30). Severities are planner-proposed. None is an `OPEN_FINDINGS.md` row; promotion is a human decision. All are **OPEN** pending independent review and owner disposition. Full analysis, options and authorities: [C-03a report](planning/AIX-UI-MASTER-001_C03A_Licence_and_Charter_Discovery_Report.md) §T. Record IDs refer to the [Licence](registries/C03A_LICENCE_REQUIREMENTS_REGISTER.md) and [Charter](registries/C03A_CHARTER_REQUIREMENTS_REGISTER.md) registries.
+
+| ID | Sev. (proposed) | Finding (short) | Evidence | Blocks | Proposed handling / owner |
+|---|---|---|---|---|---|
+| C03A-F01 | MEDIUM | Charter names a liquidity provider ("Binance") in §13, §20.1, §21 item 5 and §23. Doc 00 §7, §7.5 and §7A say no provider is named, approved or assumed | CHT-0121, 0147, 0151, 0165 vs LIC-0117, 0158, 0166 | Copy; venue screens | Apply Doc 00 for planning; OD-UXM-26 |
+| C03A-F02 | MEDIUM | Charter §21 item 9 and §22 item 5 qualify internal-matching and client-to-client matching prohibitions with "in MVP". They are permanent in every environment (Doc 00 §7.7, §1.D.4; Charter §6.3, §10.2A) | CHT-0153, 0157 vs LIC-0035, 0162; CHT-0033, 0083 | Misreading risk | Apply the permanent prohibition; OD-UXM-26 |
+| C03A-F03 | LOW | Charter §22 items 6 and 8 state MYR pairs and algorithmic stablecoins as "disabled" without the "where currently prohibited" qualifier that Doc 00 §8.1/§20.6 and Charter §6.5/§10.2B carry | CHT-0158 vs LIC-0184, 0187, 0529 | Registry wording | Use Doc 00 wording exactly; OD-UXM-26 |
+| C03A-F04 | LOW | Charter §22 item 10 "Self-custody wallet is disabled unless separately approved" vs Doc 00 §20.6 NO BUILD with no path | CHT-0160 vs LIC-0192, 0529, 0107 | None | Treat as product-scope prohibition; OD-UXM-26 |
+| C03A-F05 | LOW | Charter §10.2C classes "Executable price target request" under production-gated, build authorised; Doc 00 §9.2 classes it as STANDING / PROHIBITED_PERMANENT. An alert-only PTR is permitted (Doc 00 §10.6 item 18) | CHT-0087 vs LIC-0224, 0191, 0324 | Planning | Treat executable PTR as standing; OD-UXM-26 |
+| C03A-F06 | LOW | Charter §6.1 item 3 and §14 keep the v1.3 quote-and-confirm Spot flow without a "superseded" note; Doc 00 §7.3, §10.1 item 6 and §15 make Model A normative | CHT-0030, 0122 vs LIC-0129, 0253, 0314 | C-05, C-12 | Follow Model A; OD-UXM-26 |
+| C03A-F07 | INFO | Doc 00 §1.E permits non-mock DEMO execution "unless the applicable environment design explicitly permits otherwise"; Charter §26.1 is mock/synthetic/non-live only | LIC-0043 vs CHT-0171 | None | Apply the stricter reading |
+| C03A-F08 | MEDIUM | Environment scope of "disabled" depth execution: Doc 00 §7.2, §7.4, §10.6 and §12.3 item 13 say non-clickable; Doc 00 §20.1 and Charter §10.2C say BUILD behind a product gate / AVAILABLE in non-production | LIC-0128, 0135, 0321, 0438 vs LIC-0517, CHT-0086 | C-13; synthetic UI | Non-clickable in all programme UI until interpreted; appended to OD-UXM-18 |
+| C03A-F09 | LOW | Doc 00 §8 lead-in "must not be developed or activated unless separately approved by management and regulator" reads as an approval path, which the standing and product-scope classes do not have | LIC-0172 vs LIC-0107, 0162 | None | Standing classes govern; OD-UXM-26 |
+| C03A-F10 | LOW | Source of funds: Doc 00 §10.2 item 9 "where required" vs §16 `source_of_funds_required = true` (Charter §8 rule 4) | LIC-0265 vs LIC-0506; CHT-0042 | C-07 | C-07 records both; owner/compliance clarify |
+| C03A-F11 | INFO | Stale references: Doc 00 §17 "Charter v1.5"; §25.1 v1.5-era targets; §18 "Do not use Claude Sonnet yet"; Charter §16.2 milestone statuses; Charter §28 model roles vs STATE-004; DEC-013 clause 3 "thirteen" activation conditions (Doc 00 v1.6 §21 lists 14) | LIC-0509, 0565, 0511; CHT-0136, 0185, 0186 | None | C-18 inventory (R2-F04); OD-UXM-23 |
+| C03A-F12 | MEDIUM | Charter approval authorities unnamed or outstanding: governance roles "To be named" (incl. Product Owner "user journey approval"); RACI not located; six §16.4 sign-offs outstanding; §16.5 "formal approval" authority not named; MLRO review of AI-generated licence-gate/Travel Rule logic | CHT-0134, 0138, 0140, 0141, 0188; LIC-0234 | Acceptance of C-12/C-15 outputs | OD-UXM-25 |
+| C03A-F13 | INFO | Role Matrix §27 lead-in "must not exist in MVP" vs rule 1 "must not exist in any environment" (supporting evidence for N-02) | Role Matrix v1.3 L1112, L1171 | Exchange permissions | C-03e; OD-UXM-19 |
+| C03A-F14 | INFO | Charter §15.0 item 3 places session handovers in `00_project_state/`; the programme handover lives in `docs/04_ui/ux-master/HANDOVER.md` under GA-04R | CHT-0125 | None | Record; C-18 |
+| C03A-F15 | INFO | Records written before PR #28 still say GOV-001 publication is pending (`CURRENT_STATE.md` §8; DOCUMENT_REGISTER §4c, UI README and programme README markers). C-03a is not authorised to edit them | `CURRENT_STATE.md` L99 | None | Next authorised governance checkpoint |
+| C03A-F16 | INFO | `feature_public_market_pair_listing` appears only in the Doc 00 §9.2 value list (L1006), not in its class table (L993–999) | ARC-00 L993–1025 | None | C-06 |
+| C03A-F17 | INFO | Charter §12A.6 lists SUR-01 both as extending into the Exchange domain and as an MB-domain module barred from calling EXO-01 | CHT-0117, 0119 | None | C-06 boundary detail |
+| C03A-F18 | LOW | Charter §20.3 "confirm whether LFSA notification or approval is required" vs §29 `outsourcing_cloud_regulatory_notification = required` | CHT-0149 vs CHT-0192 | None | C-02a |
+| C03A-F19 | LOW | Whether Charter §15.3 (no coding before a reviewed blueprint), §16.2 (budget/timeline before implementation), §16.3 (RACI) and §28.5 (MLRO review) apply to frontend-only synthetic implementation waves is NOT_STATED_IN_SOURCE | CHT-0133, 0135, 0138, 0188; LIC-0510 | Wave 01 authorisation | OD-UXM-24 |
+
+**Counts (19):** 0 BLOCKER; 0 HIGH; 4 MEDIUM (F01, F02, F08, F12); 8 LOW (F03, F04, F05, F06, F09, F10, F18, F19); 7 INFO (F07, F11, F13, F14, F15, F16, F17).
+
+## 11. Prior findings reassessed by C-03a (2026-11-30; not independently reviewed)
+
+Earlier rows in §2–§4 keep their C-01 status text. This section adds the C-03a assessment; it changes no earlier row. Details: [C-03a report](planning/AIX-UI-MASTER-001_C03A_Licence_and_Charter_Discovery_Report.md) §U.
+
+| Finding | C-03a assessment | Basis (records) | Remaining gap / owner |
+|---|---|---|---|
+| N-01 | **VERIFIED** (literal conflict: §12.3 items 1, 9, 14; item 13 open, F08) | LIC-0426, 0434, 0439, 0438, 0517 | Interpretation; OD-UXM-18 |
+| N-02 | **PARTIALLY_VERIFIED** (literal tension exists inside the Role Matrix; Doc 00 gives an MB-boundary meaning to the equivalent flags and identifiers only) | LIC-0223, 0240, 0241, 0541 | C-03e, C-04; OD-UXM-19 |
+| N-03 | **VERIFIED** (v1.6 carve-outs present; D-3 closure "left to the owner's own decision record"; none exists) | LIC-0177…0179, 0184, 0187, 0403, 0404 | Owner record; OD-UXM-21, OD-UXM-26 |
+| N-04 | **PARTIALLY_VERIFIED** (v1.6 adds express independent-ownership wording; D-1 open) | LIC-0019…0024; CHT-0008, 0009 | D-1; OD-UXM-22 |
+| N-06 | Consistent: Doc 00 §21A rule 3 uses "Exchange Trader" illustratively | LIC-0541 | C-03e |
+| N-09 | **VERIFIED** | LIC-0547 | — |
+| N-10 | **VERIFIED and extended** (Charter §28 and Doc 00 §18 give differing model guidance; F11) | CHT-0185, 0186; LIC-0511 | OD-UXM-23 |
+| N-15 | **VERIFIED** | LIC-0008, 0053 | — |
+| Y-4 | **VERIFIED** | LIC-0053, 0562; CHT-0177 | C-02a, C-15 |
+| Y-5 | **VERIFIED** | LIC-0553 | C-02a |
+| Y-6 | **PARTIALLY_VERIFIED** (Doc 00 qualifiers verified; Module Index not read) | LIC-0184, 0187 | C-03f/C-06 |
+| Y-9 | **VERIFIED** (Charter §9 blocking dependency) | CHT-0043…0075 | DEC-015 Round-4 |
+| Y-11 | **PARTIALLY_VERIFIED** (source part: threshold `to_be_defined`; VASP owner not stated) | LIC-0289…0303, 0507 | C-02a, C-06 |
+| Y-12 | **PARTIALLY_VERIFIED** (Doc 00 and Charter undefined values; System Rules §30 not read) | LIC-0161, 0507; CHT-0068, 0075 | C-03c, C-08 |
+| Y-14 | **PARTIALLY_VERIFIED** (Doc 00 gate 10 and checkout exposure; IMP-02 not read) | LIC-0524, 0564 | C-06 |
+| Y-15 | **PARTIALLY_VERIFIED** (R5-Q1/Q2 open; WF-30 not read) | LIC-0481, 0523, 0560 | C-03d, C-08 |
+| Y-16 | **PARTIALLY_VERIFIED** (temporal rule verified; newer guideline UNVERIFIED) | LIC-0547…0549 | C-02a |
+| Y-18 | **VERIFIED** (still unread) | LIC-0565; CHT-0169 | C-03f |
+| IR-01 | **PARTIALLY_REMEDIATED** (ARC-00 and ARC-01 read in full); **not closed** (masters 02–11, blueprints, UI documents) | report §E | C-03b…f, C-06, C-10 |
+| IR-07 | Remains PARTIALLY_REMEDIATED (C-03a supplied source positions for 13 entries and full attributes for OD-UXM-24…26) | ODR §7, §8 | C-03b…f, C-18 |
+| IR-08 | **VERIFIED** as supported by source | LIC-0060; CHT-0126 | C-08, C-15 |
+| IR-09 | **VERIFIED** as supported by source | LIC-0053, 0536 | C-15 |
+| GOV-001 carry-forwards (F02, F04, F05, F06, RV-05, RV-09, R2-F04) | Unchanged. RV-05 meanings preserved (report §R) | — | As recorded |
+
+`OPEN_FINDINGS.md` is unchanged and no entry in it is closed.
+
+## 12. Independent review findings `AIX-UI-MASTER-001-C03A-RV-01…RV-12` and remediation round R1 (appended 2026-12-01)
+
+Source: [04-review.md](../../03_implementation/tasks/AIX-UI-MASTER-001-C03A/04-review.md) §AC (review of `6e77106`). Remediation: [05-remediation.md](../../03_implementation/tasks/AIX-UI-MASTER-001-C03A/05-remediation.md); evidence and change ledger: [05-remediation-evidence.md](../../03_implementation/tasks/AIX-UI-MASTER-001-C03A/05-remediation-evidence.md). **No finding is closed.** "REMEDIATED / INDEPENDENT_VERIFICATION_PENDING" means the remediating session made the correction and an independent fresh-context review must verify it. The original findings F01…F19 (§10) and reassessments (§11) are preserved unchanged.
+
+| ID | Original severity | Required remediation | Actual correction or retained limitation | Affected records | Source evidence | Remaining dependencies | Proposed disposition | Independent verification | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| RV-01 | MEDIUM | Complete the prohibition inventory (owner chose the comprehensive option) | 15 new groups P41–P55; 110 unmapped PROHIBITED records (85 non-restatement + 25 restatements) mapped; 247/247 PROHIBITED records now mapped; settlement/FX conditions written into CHT-0061, -0062, -0072 | report §L.1–§L.4 | ARC-00 §7A L821, §8A L934, §10.2 L1096–1098, §10.4 L1153–1154, §7.2 L636, §12.1 L1408; ARC-01 §9.4 L512–513, §9.5 L544, §11.5 L798–800, §22 L1453 | C-16 executable tests | Close after verification | Required | REMEDIATED / INDEPENDENT_VERIFICATION_PENDING |
+| RV-02 | MEDIUM | Negative-test intent for every non-restatement PROHIBITED record | all 186 PROHIBITED records whose intent was "UNRESOLVED — C-16" or "—" filled (110 non-restatement, matching the review's 110; 76 restatements, traced through their group and primary); new LIC-0574 also given one (187 field edits); P7, P14, P15, P18, P20, P27, P33, P34, P40 group intents filled; all PROPOSED | registers field F (marked `R1 (RV-02)`) | Per record | C-16 | Close after verification | Required | REMEDIATED / INDEPENDENT_VERIFICATION_PENDING |
+| RV-03 | MEDIUM | Correct production-scoped environment fields | 87 records inspected (84 keyword candidates plus 3 from a broader follow-up search; the review's 46 + 17 selection method was not stated and was not exactly reproduced); 47 corrected, 38 retained, 2 left unchanged pending F08 | 05-remediation-evidence §H | Per record | OD-UXM-18 (F08) | Close after verification | Required | REMEDIATED / INDEPENDENT_VERIFICATION_PENDING |
+| RV-04 | MEDIUM | Record missed conflicts (a, b); notes (c, d) | (a) C03A-F10 extended; LIC-0573, LIC-0574 added; LIC-0301, -0303 flagged; NR-022 rationale corrected. (b) C03A-F05 extended (intra-ARC-00); LIC-0224, -0394 flagged. (c) C03A-F17 extended (ARC-00 L1696, L2415; LIC-0490). (d) C03A-F04 extended (ARC-01 L434; CHT-0044). (a) and (b) appended to OD-UXM-26 | as listed | ARC-00 §10.4 L1160, L1162; §16 L1963–1964; §9.2 L996; §11.2 L1331–1334; §8A L915; §12E.4 L1696; §25 L2415; ARC-01 L434 | OD-UXM-26; C-02a | Close after verification | Required | REMEDIATED / INDEPENDENT_VERIFICATION_PENDING |
+| RV-05 | LOW | CHT-0159 relationship | RESTATES → CROSS-DOC; normalised wording separates the MB route from Exchange; approval-condition difference recorded, unresolved | CHT-0159 | ARC-01 L1443; ARC-00 L841 | Owner (OD-UXM-26 coverage) | Close after verification | Required | REMEDIATED / INDEPENDENT_VERIFICATION_PENDING |
+| RV-06 | LOW | Summary wording | N-01 wording corrected (item 1 literal; items 9, 14 inferred and conditional); "Binance" five occurrences on five lines across four records; OD-UXM-18 clarification appended (ODR §9); N-01 clarification below | report §A, §M, §U; ODR §9 | ARC-00 L1435–1448; ARC-01 L1073, L1370, L1410, L1468, L1479 | OD-UXM-18 | Close after verification | Required | REMEDIATED / INDEPENDENT_VERIFICATION_PENDING |
+| RV-07 | LOW | Split LIC-0265, -0416, -0454 | LIC-0265 → SoF (+ LIC-0575 SoW); LIC-0416 → client status (+ LIC-0576 AML); LIC-0454 → item 12 (+ LIC-0577 item 11 approval gate, PRIMARY). LIC-0531, -0564, -0168 per-condition atomisation carried to C-05/C-16 | as listed | ARC-00 L1101–1102, L1419–1420, L1480–1481 | C-05, C-16 | Close after verification | Required | REMEDIATED / INDEPENDENT_VERIFICATION_PENDING |
+| RV-08 | LOW | Revert or ratify front-matter edit | Owner directed reversal; `baseline_commit: 9ac9bd9` restored in ODR, this register and CONTINUATION_ROADMAP; baseline recorded by append (ODR §9) | — | `git show 2b582da:<path>` | None | Close after verification | Required | REMEDIATED / INDEPENDENT_VERIFICATION_PENDING |
+| RV-09 | INFO | One counting terminology | Terms defined (heading units 121/106; records plus non-requirement units 612/213; atomic records ≠ unique obligations; mechanical ≠ semantic verification) in report §Y and register §3 | — | — | None | Close after verification | Required | REMEDIATED / INDEPENDENT_VERIFICATION_PENDING |
+| RV-10 | INFO | Classification alignment | LIC-0510 PROHIBITED → RECOMMENDED ("should"); LIC-0501…0503 INFORMATIONAL → MANDATORY (same form as ARC-01 §24); LIC-0004 binding sentence split to LIC-0578 (MANDATORY, RESTATES §21 rule 3) | as listed | ARC-00 L92–96, L1803, L2043; ARC-01 L1494 | None | Close after verification | Required | REMEDIATED / INDEPENDENT_VERIFICATION_PENDING |
+| RV-11 | INFO | Evidence limitation (generator, instruction durability) | Retained. GA-07 deferred by the owner. The original generator is not recovered or reproduced. The original execution instruction fidelity limitation is retained. The R1 instruction and the review are preserved in the task record | — | — | GA-07 (deferred) | Retain as disclosed limitation | Not applicable | DISCLOSED_LIMITATION |
+| RV-12 | INFO | Disclosure of sectioned governance reads | Retained; impact as assessed by the review (no resulting error found). The first implementation and first review did not complete full governance reading; the next review must | — | — | Next review | Retain as disclosed limitation | Not applicable | DISCLOSED_LIMITATION |
+
+**N-01 clarification (supersedes the "literal conflict: §12.3 items 1, 9, 14" wording in §11; R1, RV-06):** item 1 is a confirmed literal conflict; items 9 and 14 are inferred design conflicts, conditional on the synthetic ledger or clock running in browser code. N-01 stays VERIFIED as a finding; OD-UXM-18 stays OPEN.
+
+**F01 clarification (R1, RV-06):** "Binance" occurs five times in ARC-01 v1.6, on five lines (L1073, L1370, L1410, L1468, L1479), across four records (CHT-0121, -0147, -0151, -0165).
+
+## 13. Independent review R2 findings `C03A-R2-F01…R2-F11` and remediation round R2 (appended 2026-12-02)
+
+Source: [04-review-r2.md](../../03_implementation/tasks/AIX-UI-MASTER-001-C03A/04-review-r2.md) (review of `0828473`). Remediation: [05-remediation-r2.md](../../03_implementation/tasks/AIX-UI-MASTER-001-C03A/05-remediation-r2.md); evidence, change ledger and continuation ledger: [05-remediation-r2-evidence.md](../../03_implementation/tasks/AIX-UI-MASTER-001-C03A/05-remediation-r2-evidence.md). **No finding is closed.** "REMEDIATED" means the remediating session made and validated the correction; it is the session's own work and is **not independently verified**.
+
+| ID | Severity | Required remediation | Actual correction | Affected records | Source evidence | Remaining dependencies | Proposed disposition | Independent verification | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| R2-F01 | MEDIUM | Disposition for every record still on the R-CTRL default; correct production-scoped and gated values | All 775 records assessed individually (not only the 351); ledger [C03A_ENVIRONMENT_APPLICABILITY_ASSESSMENT.md](registries/C03A_ENVIRONMENT_APPLICABILITY_ASSESSMENT.md): 691 VERIFIED_RETAIN, 72 CORRECTED, 12 UNRESOLVED_SOURCE_CONFLICT; of the 351: 318 / 28 / 5. §13-named records corrected (LIC-0080, -0112, -0169, -0215, -0218, -0234, -0400, -0557, -0558, -0561; CHT-0025, -0035) | 84 records with changed E values (register field E, marked R2) | ARC-00 §1.E, §11B, §12A, §20, §21, §21A, §23, §24; ARC-01 §22, §26 | OD-UXM-18, OD-UXM-26 | Close after verification | Required (whole ledger) | REMEDIATED / INDEPENDENT_VERIFICATION_PENDING |
+| R2-F02 | MEDIUM | Restore LIC-0216 to every environment; keep the synthetic carve-out separate | LIC-0216 restored to every environment (fail closed); synthetic classification recorded as a separate carve-out; LIC-0462 and -0464 verified consistent; LIC-0465 corrected to state both halves of L1518 | LIC-0216, -0462, -0464, -0465 | ARC-00 L1510, L1516, L1518; §21A rules 2, 5 | None | Close after verification | Required | REMEDIATED / INDEPENDENT_VERIFICATION_PENDING |
+| R2-F03 | LOW | One uniform F08 marker, linked to OD-UXM-18 | Uniform environment, activation, synthetic-demo and Finding values on 9 records; element-level marker on 4 more; LP depth distinguished from Exchange depth; no non-production exception inferred | LIC-0128, -0135, -0217, -0321, -0393, -0438, -0517, -0556; CHT-0086; element: LIC-0159, -0320, -0397; CHT-0162 | ARC-00 L641, L1197, L1447, L2142; ARC-01 L705–706 | OD-UXM-18 (OPEN) | Close after verification | Required | REMEDIATED / INDEPENDENT_VERIFICATION_PENDING |
+| R2-F04 | LOW | Widen LIC-0224 intent and mapping; tighten LIC-0205 | LIC-0224 intent covers all five STANDING flags and is mapped to P5, P7, P10, P24, P25; LIC-0205 intent states the PRODUCTION refusal, the non-production allowance and the MB-boundary identifiers | LIC-0224, LIC-0205 | ARC-00 L996, L873 | C-16 | Close after verification | Required | REMEDIATED / INDEPENDENT_VERIFICATION_PENDING |
+| R2-F05 | LOW | Reassess CHT-0159; OD-UXM-26 coverage | Environment stated per part (a)/(b)/(c); classification CONDITIONAL retained with reason; not split; OD-UXM-26 scope extended (owner-approved) | CHT-0159 | ARC-01 L1443; ARC-00 L841 | OD-UXM-26 (OPEN) | Close after verification | Required | REMEDIATED / INDEPENDENT_VERIFICATION_PENDING |
+| R2-F06 | LOW | LIC-0169 references L816 and LIC-0168 | Supporting references L816, L934 and LIC-0168 added to field A; environment and activation corrected (R2-F01) | LIC-0169 | ARC-00 L816, L821, L934 | None | Close after verification | Required | REMEDIATED / INDEPENDENT_VERIFICATION_PENDING |
+| R2-F07 | INFO | Map LIC-0226 beyond P12 | Mapped to P12, P13, P15–P19; intent widened | LIC-0226 | ARC-00 L998–999 | C-16 | Close after verification | Required | REMEDIATED / INDEPENDENT_VERIFICATION_PENDING |
+| R2-F08 | INFO | CHT-0167/CHT-0168 boundary at ARC-01 L1525 | CHT-0167 now L1510–1524; CHT-0168 now L1525–1529; extracts regenerated from source; 197/197 quotations re-validated | CHT-0167, CHT-0168 | ARC-01 L1510–1529 | None | Close after verification | Required | REMEDIATED / INDEPENDENT_VERIFICATION_PENDING |
+| R2-F09 | INFO | LIC-0488 non-activation sentence | Normalised text now states "No capability in this table is activated in production by this document" | LIC-0488 | ARC-00 L1686 | None | Close after verification | Required | REMEDIATED / INDEPENDENT_VERIFICATION_PENDING |
+| R2-F10 | INFO | Correct stale HANDOVER statements | HANDOVER decision totals (26 / 1 / 25), commit history, review status and outstanding requirements corrected; CURRENT_STATE not modified (F15) | — | ODR heading and status count; `git log` | F15 (CURRENT_STATE) | Close after verification | Required | REMEDIATED / INDEPENDENT_VERIFICATION_PENDING |
+| R2-F11 | INFO | Owner adjudication of GA-04R ambiguity and task-file naming | Bounded owner adjudication recorded (R2 instruction §7; ODR §10): C-03a only; not a GA-04R or tasks-README amendment; GA-07 deferred | — | R2 instruction §7 | None | Record only | Not applicable | OWNER_ADJUDICATED (bounded) |
+
+**RV-01…RV-12 after R2.** The review R2 disposition matrix (review §AE) is preserved here unchanged; the R2 column states only what R2 did.
+
+| Finding | Review R2 disposition (preserved) | R2 action | Status |
+|---|---|---|---|
+| RV-01 | VERIFIED_REMEDIATED | None | Independently verified by review R2 |
+| RV-02 | VERIFIED_REMEDIATED, with LOW residual (R2-F04) | Residual corrected (R2-F04, R2-F07) | Residual REMEDIATED / INDEPENDENT_VERIFICATION_PENDING |
+| RV-03 | PARTIALLY_REMEDIATED (R2-F01, R2-F02, R2-F03) | Corrected through R2-F01…F03 | REMEDIATED / INDEPENDENT_VERIFICATION_PENDING |
+| RV-04 | VERIFIED_REMEDIATED | F05 sweep added LIC-0191, -0394, CHT-0087 markers | Independently verified (R1 part); R2 additions pending verification |
+| RV-05 | REMEDIATED_WITH_RESIDUAL (R2-F05) | Residual corrected (R2-F05) | Residual REMEDIATED / INDEPENDENT_VERIFICATION_PENDING |
+| RV-06 | VERIFIED_REMEDIATED | None | Independently verified by review R2 |
+| RV-07 | VERIFIED_REMEDIATED | None | Independently verified by review R2 |
+| RV-08 | VERIFIED_REMEDIATED | None | Independently verified by review R2 |
+| RV-09 | VERIFIED_REMEDIATED | None | Independently verified by review R2 |
+| RV-10 | VERIFIED_REMEDIATED | None | Independently verified by review R2 |
+| RV-11 | RETAINED_LIMITATION | None | DISCLOSED_LIMITATION |
+| RV-12 | RETAINED_LIMITATION | None; review R2's completed governance reading found no classification or scope error caused by the earlier reading omissions | DISCLOSED_LIMITATION |
+
+`OPEN_FINDINGS.md` is unchanged and no entry in it is closed.
+
+## 14. Independent review R3 findings and owner dispositions at C-03a acceptance (appended 2026-12-03)
+
+Sources: [04-review-r3.md](../../03_implementation/tasks/AIX-UI-MASTER-001-C03A/04-review-r3.md) (review of `47e75ea`; ACCEPT — READY FOR OWNER ACCEPTANCE DECISION; R3 findings 0 BLOCKER, 0 HIGH, 0 MEDIUM, 3 LOW, 2 INFO) and the owner's acceptance, [06-acceptance.md](../../03_implementation/tasks/AIX-UI-MASTER-001-C03A/06-acceptance.md). Earlier rows in §10–§13 are preserved unchanged; the statuses below supersede their status columns from this date. IDs are prefixed `AIX-UI-MASTER-001-C03A-`.
+
+### 14.1 R3 findings
+
+| ID | Sev. | Finding (short) | Owner decision | Consumption gate | Status |
+|---|---|---|---|---|---|
+| R3-F01 | LOW | 46 records whose requirement is an experience obligation carry the "No direct UI implication" attribute D lead. Affected: LIC-0120–0123, 0135, 0143, 0217, 0255, 0308, 0321, 0370, 0373–0381, 0383–0389, 0391–0393, 0429, 0432, 0433, 0435–0438, 0517; CHT-0073, 0086, 0092–0095, 0097, 0166 | Correct at the next authorised registry-edit checkpoint | Before affected experience, field or interaction specifications rely on the attributes (relevant consumers include C-07, C-11, C-13, C-14) | **OPEN / NONBLOCKING** |
+| R3-F02 | LOW | CHT-0159 Build, Synthetic demo and External demo fields carry one Exchange template and over-permit the Money Broking route | Correct per part; the MB route must not inherit securities Exchange permissions; OD-UXM-26 stays OPEN | Before C-15 or any earlier dependent specification relies on those attributes | **OPEN / NONBLOCKING** |
+| R3-F03 | LOW | LIC-0320 compound record: one permanent-prohibition profile covers items of different character | Distinguish the permanent prohibitions, the permitted indicative depth display and the conditional LP execution-reference recording obligation | Before affected module, workflow, simulation or test specifications rely on the compound profile | **OPEN / NONBLOCKING** |
+| R3-F04 | INFO | Count statements imprecise. Clarified: of the 51-record sweep list, 48 CORRECTED and 3 UNRESOLVED_SOURCE_CONFLICT; 7 further readiness corrections (LIC-0044…0049, 0053); 81 records with a changed field E; 84 CORRECTED plus UNRESOLVED_SOURCE_CONFLICT dispositions; 3 element-level records changed only in field F (LIC-0320, 0397, CHT-0162) | Record; preserve historical evidence unchanged; no substantive remediation | — | **RECORDED** (not declared closed) |
+| R3-F05 | INFO | 428 ledger rows (as reported) give only a line citation as rationale; template residue in LIC-0562 and LIC-0043. R3 reassessed the dispositions and found no material defect | Retain as disclosed limitation; no remediation required for acceptance | — | **RETAINED_LIMITATION** |
+
+None of these corrections was made at acceptance.
+
+### 14.2 RV-01…RV-12 dispositions (owner-approved; R3 §AB)
+
+| ID | Orig. sev. | Disposition | Residual or dependency | Status |
+|---|---|---|---|---|
+| RV-01 | MEDIUM | VERIFIED_REMEDIATED | — | CLOSED |
+| RV-02 | MEDIUM | VERIFIED_REMEDIATED | Intents stay PROPOSED; C-16 | CLOSED |
+| RV-03 | MEDIUM | VERIFIED_REMEDIATED_WITH_NONBLOCKING_RESIDUAL | R3-F02, R3-F03 | NOT FULLY RESOLVED; carried forward |
+| RV-04 | MEDIUM | VERIFIED_REMEDIATED | OD-UXM-26 OPEN; source conflicts not closed | CLOSED (extraction defect) |
+| RV-05 | LOW | VERIFIED_REMEDIATED_WITH_NONBLOCKING_RESIDUAL | R3-F02 | NOT FULLY RESOLVED; carried forward |
+| RV-06 | LOW | VERIFIED_REMEDIATED | — | CLOSED |
+| RV-07 | LOW | VERIFIED_REMEDIATED | Atomisation carried to C-05 / C-16 | CLOSED |
+| RV-08 | LOW | VERIFIED_REMEDIATED | — | CLOSED |
+| RV-09 | INFO | VERIFIED_REMEDIATED | — | CLOSED |
+| RV-10 | INFO | VERIFIED_REMEDIATED | — | CLOSED |
+| RV-11 | INFO | RETAINED_LIMITATION | Generator not preserved; instruction fidelity; GA-07 deferred | DISCLOSED_LIMITATION |
+| RV-12 | INFO | RETAINED_LIMITATION | Earlier reading deviations; not represented as compliant | DISCLOSED_LIMITATION |
+
+### 14.3 R2-F01…R2-F11 dispositions (owner-approved; R3 §AC)
+
+| ID | Orig. sev. | Disposition | Residual or dependency | Status |
+|---|---|---|---|---|
+| R2-F01 | MEDIUM | VERIFIED_REMEDIATED_WITH_NONBLOCKING_RESIDUAL | R3-F02…F05 | NOT FULLY RESOLVED; carried forward |
+| R2-F02 | MEDIUM | VERIFIED_REMEDIATED | — | CLOSED |
+| R2-F03 | LOW | VERIFIED_REMEDIATED | OD-UXM-18 OPEN (C-03a F08) | CLOSED (marker defect) |
+| R2-F04 | LOW | VERIFIED_REMEDIATED | Test design C-16 | CLOSED |
+| R2-F05 | LOW | VERIFIED_REMEDIATED_WITH_NONBLOCKING_RESIDUAL | R3-F02; OD-UXM-26 OPEN | NOT FULLY RESOLVED; carried forward |
+| R2-F06 | LOW | VERIFIED_REMEDIATED | C-02a (regulatory text) | CLOSED |
+| R2-F07 | INFO | VERIFIED_REMEDIATED | — | CLOSED |
+| R2-F08 | INFO | VERIFIED_REMEDIATED | — | CLOSED |
+| R2-F09 | INFO | VERIFIED_REMEDIATED | — | CLOSED |
+| R2-F10 | INFO | VERIFIED_REMEDIATED | F15 (`CURRENT_STATE.md`) carried forward | CLOSED |
+| R2-F11 | INFO | OWNER_ADJUDICATED (C-03a only) | GA-07 deferred; no governance amendment | OWNER_ADJUDICATED (not marked resolved) |
+
+### 14.4 Open totals and carried-forward items
+
+- **Closed at acceptance (16):** RV-01, -02, -04, -06…-10; R2-F02, -F03, -F04, -F06…-F10.
+- **Not closed (31):** BLOCKER 0; HIGH 0; **MEDIUM 6** (F01, F02, F08, F12, RV-03, R2-F01); **LOW 13** (F03, F04, F05, F06, F09, F10, F18, F19, RV-05, R2-F05, R3-F01, R3-F02, R3-F03); **INFO 12** (F07, F11, F13, F14, F15, F16, F17, RV-11, RV-12, R2-F11, R3-F04, R3-F05). Severities are as recorded; none is re-graded. RV-03 and R2-F01 are counted because they are not marked fully resolved; R3 reports no remaining MEDIUM review defect. **C-03a is not closed with zero findings.**
+- **C-03a F01–F19** (§10) are preserved with their status unchanged (OPEN), as are the unresolved source conflicts.
+- **IR-01** stays PARTIALLY_REMEDIATED (ARC-00 / ARC-01 portion only). The remaining authoritative masters need their scheduled discovery tasks.
+- **F15 extension:** `CURRENT_STATE.md` §8 still describes C-03a as NOT_STARTED / NOT_AUTHORISED. The acceptance checkpoint was not authorised to change `CURRENT_STATE.md`, `DOCUMENT_REGISTER.md` or `MODULE_STATUS.md`, which STATE-004 says are updated on acceptance. Next authorised governance checkpoint.
+- DOC-001 and GOV-001 carry-forwards are unchanged. `OPEN_FINDINGS.md` is unchanged and no entry in it is closed.
+
+### 14.5 Mandatory downstream dependencies (R3-F01…F03)
+
+- The next authorised correction is to be incorporated into an **appropriate existing downstream checkpoint**, not a standalone housekeeping workstream.
+- If no authorised registry-edit checkpoint exists before a dependent task needs the affected fields, **bounded owner authorisation is required before that dependency is consumed**.
+- No registry-edit checkpoint is authorised at this date. Sequencing note: [CONTINUATION_ROADMAP.md](CONTINUATION_ROADMAP.md) §14.

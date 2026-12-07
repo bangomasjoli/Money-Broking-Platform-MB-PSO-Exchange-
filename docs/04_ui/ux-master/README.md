@@ -15,13 +15,13 @@ baseline_commit: 9ac9bd9
 
 # AIX-UI-MASTER-001 — Complete Institutional Platform Experience Programme
 
-**Programme status: Wave 00 IN_PROGRESS / NOT_ACCEPTED. Programme architecture NOT_ACCEPTED. Application implementation NOT_AUTHORISED.** `AIX-UI-MASTER-001-DOC-001` (the documentation migration that created these records) is **ACCEPTED / MERGED** (PR #27, `9ac9bd9`). Nothing in this directory is accepted architecture, an approved requirement, an implementation or a regulatory position. **Recording a proposal here does not accept it.**
+**Programme status: Wave 00 IN_PROGRESS / NOT_ACCEPTED. Programme architecture NOT_ACCEPTED. Application implementation NOT_AUTHORISED.** `AIX-UI-MASTER-001-DOC-001` (the documentation migration that created these records) is **ACCEPTED / MERGED** (PR #27, `9ac9bd9`), as are `AIX-UI-MASTER-001-GOV-001` (PR #28, `2b582da`) and `AIX-UI-MASTER-001-C03A` (requirements discovery for ARC-00 and ARC-01 only; PR #29, `761afea`). `AIX-UI-MASTER-001-GOV-002` is **OWNER ACCEPTED / PUBLICATION PENDING** (as at 2026-12-07; owner-accepted at `caa02b8`, not published, not merged). C-03b is **NOT_STARTED / NOT_AUTHORISED**. For current status read [PROGRAMME_STATUS.md](PROGRAMME_STATUS.md) and [HANDOVER.md](HANDOVER.md). Nothing in this directory is accepted architecture, an approved requirement, an implementation or a regulatory position. **Recording a proposal here does not accept it.**
 
 ## 1. Authority
 
 - This directory holds the programme records of AIX-UI-MASTER-001, the planning programme for the complete A-to-Z institutional platform experience (UI design and connected synthetic demonstration). It is placed under `docs/04_ui/` because its subject is UI design governance (DOCUMENT_REGISTER §4c).
 - It carries **no authority over** the masters (`docs/01_masters/`), `DECISION_LOG.md`, `DOCUMENT_REGISTER.md`, `OPEN_FINDINGS.md`, module records or acceptance records. Where anything here conflicts with them, they win. A UI decision that contradicts an approved backend or regulatory position is a defect in the UI decision ([`../README.md`](../README.md), "Relationship to Backend Governance").
-- The location and these records were established by task `AIX-UI-MASTER-001-DOC-001` under a session-relayed owner directive that GitHub be the comprehensive canonical source of truth for the programme. That directive authorises documentation preservation only. The owner accepted DOC-001 on 30 Nov 2026 within its bounded documentation scope (at `98f7bc5`), and PR #27 merged it into protected `main` (`9ac9bd9`), so this location is the programme's documentation baseline. That acceptance accepts no content. The living records' document IDs (`AIX-UI-MASTER-001-STS`, `-HND`, `-RDM`, `-ODR`, `-FND`, `-GOV`) are registered as DRAFT programme records in DOCUMENT_REGISTER §4c, and this index (`-IDX`) is listed there as index-only. That registration was made by `AIX-UI-MASTER-001-GOV-001` (GA-01) and was **owner-accepted on 30 Nov 2026** at `edebc649`; it takes effect on protected `main` only from the separately authorised merge (pending at acceptance). *(Previously: "REVIEW_REQUIRED, not accepted".)* The ID scheme of the eight UXM deliverables is still OPEN (OD-UXM-15). *(Previously recorded here, superseded: "The location itself is PROPOSED until the owner accepts DOC-001. Document IDs `AIX-UI-MASTER-001-*` are provisional and unregistered (GA-01)".)*
+- The location and these records were established by task `AIX-UI-MASTER-001-DOC-001` under a session-relayed owner directive that GitHub be the comprehensive canonical source of truth for the programme. That directive authorises documentation preservation only. The owner accepted DOC-001 on 30 Nov 2026 within its bounded documentation scope (at `98f7bc5`), and PR #27 merged it into protected `main` (`9ac9bd9`), so this location is the programme's documentation baseline. That acceptance accepts no content. The living records' document IDs (`AIX-UI-MASTER-001-STS`, `-HND`, `-RDM`, `-ODR`, `-FND`, `-GOV`) are registered as DRAFT programme records in DOCUMENT_REGISTER §4c, and this index (`-IDX`) is listed there as index-only. That registration was made by `AIX-UI-MASTER-001-GOV-001` (GA-01) and was **owner-accepted on 30 Nov 2026** at `edebc649`; it has taken effect on protected `main` since PR #28 (`2b582da`). *(Previously: "it takes effect on protected `main` only from the separately authorised merge (pending at acceptance)"; and before that "REVIEW_REQUIRED, not accepted".)* The ID scheme of the eight UXM deliverables is still OPEN (OD-UXM-15). *(Previously recorded here, superseded: "The location itself is PROPOSED until the owner accepts DOC-001. Document IDs `AIX-UI-MASTER-001-*` are provisional and unregistered (GA-01)".)*
 - The repository is independently developed software. Nothing here states or implies a licensed entity or a regulatory approval (root `CLAUDE.md` §1).
 
 ## 2. Layout
@@ -34,21 +34,26 @@ docs/04_ui/ux-master/
 ├── HANDOVER.md                        next-session continuation record
 ├── PROGRAMME_STATUS.md                current status, architecture dependencies, coverage metrics
 ├── CONTINUATION_ROADMAP.md            C-01…C-18, dependencies, execution order, waves 00–14
-├── OWNER_DECISION_REGISTER.md         23 programme decisions (OD-UXM-01…23) + related open decisions
+├── OWNER_DECISION_REGISTER.md         26 programme decisions (OD-UXM-01…26: 01 resolved by evidence, 25 OPEN, 0 owner-approved) + related open decisions
 ├── FINDINGS_REGISTER.md               programme planning findings + references to OPEN_FINDINGS.md
-├── PROPOSED_GOVERNANCE_AMENDMENTS.md  proposed task procedure + proposed amendments (none applied)
+├── PROPOSED_GOVERNANCE_AMENDMENTS.md  proposed task procedure + proposed amendments (GA-01…03 implemented by GOV-001; see its Part 3)
 ├── SOURCE_MANIFEST.sha256             SHA-256 of the preserved files below (shasum -c)
 ├── mandate/
 │   └── AIX-UI-MASTER-001.md                                   master execution mandate (preserved)
 ├── planning/
 │   ├── AIX-UI-MASTER-001_Wave00_Planning_Report.md            Wave 00 report (preserved; redacted)
-│   └── AIX-UI-MASTER-001_C01_Baseline_Reconciliation_Report.md C-01 report (preserved; redacted)
+│   ├── AIX-UI-MASTER-001_C01_Baseline_Reconciliation_Report.md C-01 report (preserved; redacted)
+│   └── AIX-UI-MASTER-001_C03A_Licence_and_Charter_Discovery_Report.md C-03a discovery report (accepted within its discovery scope only)
+├── registries/
+│   ├── C03A_LICENCE_REQUIREMENTS_REGISTER.md                  C-03a ARC-00 source requirement register
+│   ├── C03A_CHARTER_REQUIREMENTS_REGISTER.md                  C-03a ARC-01 source requirement register
+│   └── C03A_ENVIRONMENT_APPLICABILITY_ASSESSMENT.md           C-03a environment applicability ledger
 └── prompts/
     ├── AIX-UI-MASTER-001-DOC-001_Task_Prompt.md               DOC-001 task prompt (transcribed)
     └── AIX-UI-MASTER-001-GOV-001.md                           GOV-001 task instruction (as received; GA-11)
 ```
 
-The provisional structure in the DOC-001 prompt also named `research/`, `registries/`, `decisions/`, `reviews/`, `acceptance/` and `handover/`. They are **not created**, because the UI governance index says not to pre-create empty structure ([`../README.md`](../README.md), "Future Structure"), and because decisions, findings and handover each have one living file here. Reviews and acceptance of programme tasks follow the existing convention under `docs/03_implementation/tasks/<TASK-ID>/`. A later task creates a subdirectory when it actually produces its content (for example machine-readable registries).
+The provisional structure in the DOC-001 prompt also named `research/`, `registries/`, `decisions/`, `reviews/`, `acceptance/` and `handover/`. `registries/` now exists (created by C-03a, with the three files above); the other five are **not created**, because the UI governance index says not to pre-create empty structure ([`../README.md`](../README.md), "Future Structure"), and because decisions, findings and handover each have one living file here. Reviews and acceptance of programme tasks follow the existing convention under `docs/03_implementation/tasks/<TASK-ID>/`. A later task creates a subdirectory when it actually produces its content (as C-03a did for `registries/`). *(Previously recorded here, superseded: "`registries/` … not created", true before C-03a.)*
 
 ## 3. Status of each record
 
@@ -57,6 +62,8 @@ The provisional structure in the DOC-001 prompt also named `research/`, `registr
 | [mandate/AIX-UI-MASTER-001.md](mandate/AIX-UI-MASTER-001.md) | **PROPOSED** consolidated execution mandate, v1.0. It describes itself as a "Consolidated Master Execution Prompt (file reconstruction)" and "Proposed for owner-authorised execution". It is **not** a verbatim export of the original conversation. Its content is a minimum discovery mandate, not accepted architecture. |
 | [planning/AIX-UI-MASTER-001_Wave00_Planning_Report.md](planning/AIX-UI-MASTER-001_Wave00_Planning_Report.md) | **INCOMPLETE / NOT_ACCEPTED** (historical) |
 | [planning/AIX-UI-MASTER-001_C01_Baseline_Reconciliation_Report.md](planning/AIX-UI-MASTER-001_C01_Baseline_Reconciliation_Report.md) | **REPORTED_COMPLETE / INDEPENDENT_VERIFICATION_PENDING / NOT_ACCEPTED** (historical) |
+| [planning/AIX-UI-MASTER-001_C03A_Licence_and_Charter_Discovery_Report.md](planning/AIX-UI-MASTER-001_C03A_Licence_and_Charter_Discovery_Report.md) | C-03a discovery report: **accepted within the requirements-discovery scope only** (owner, 3 Dec 2026, at `47e75ea`; merged by PR #29). Not accepted architecture; 31 C-03a findings are not closed ([06-acceptance.md](../../03_implementation/tasks/AIX-UI-MASTER-001-C03A/06-acceptance.md)) |
+| [registries/](registries/) (three C-03a files) | **Accepted discovery outputs, same scope**: 775 atomic discovery records (not 775 unique obligations); they replace no authoritative identifier |
 | [prompts/AIX-UI-MASTER-001-DOC-001_Task_Prompt.md](prompts/AIX-UI-MASTER-001-DOC-001_Task_Prompt.md) | Owner task instruction (session-relayed), transcribed |
 | [prompts/AIX-UI-MASTER-001-GOV-001.md](prompts/AIX-UI-MASTER-001-GOV-001.md) | Owner task instruction of `AIX-UI-MASTER-001-GOV-001`, as received; owner-confirmed SHA-256 (§4); not edited |
 | Living records (top level) | DRAFT; content PROPOSED unless a cited source says otherwise |
@@ -97,7 +104,7 @@ The mandate is preserved in full, so the entire A-to-Z scope remains in force fo
 
 ## 6. Where to start
 
-**Entry points into this programme** (added by `AIX-UI-MASTER-001-GOV-001`, GA-01…03; owner-accepted 30 Nov 2026 at `edebc649`; effective on protected `main` only from the separately authorised merge, pending at acceptance; previously "REVIEW_REQUIRED"):
+**Entry points into this programme** (added by `AIX-UI-MASTER-001-GOV-001`, GA-01…03; owner-accepted 30 Nov 2026 at `edebc649`; effective on protected `main` since PR #28, `2b582da`; previously "effective … only from the separately authorised merge, pending at acceptance" and before that "REVIEW_REQUIRED"):
 - [`CURRENT_STATE.md`](../../00_project_state/CURRENT_STATE.md) §3, §4, §8 and §10;
 - the UI governance index [`docs/04_ui/README.md`](../README.md) (Contents);
 - [`DOCUMENT_REGISTER.md`](../../DOCUMENT_REGISTER.md) §4c.
@@ -106,6 +113,6 @@ The mandate is preserved in full, so the entire A-to-Z scope remains in force fo
 1. root `CLAUDE.md`;
 2. [`CURRENT_STATE.md`](../../00_project_state/CURRENT_STATE.md), which points here;
 3. this README (authority, layout, provenance);
-4. [HANDOVER.md](HANDOVER.md), which leads to the task records, the [roadmap](CONTINUATION_ROADMAP.md) and the registers in its own reading order (§10).
+4. [HANDOVER.md](HANDOVER.md), which leads to the task records, the [roadmap](CONTINUATION_ROADMAP.md) and the registers in its own reading order (§10). For current programme status read [PROGRAMME_STATUS.md](PROGRAMME_STATUS.md) with it.
 
 *(Previously recorded here, superseded: "A fresh session reads root `CLAUDE.md`, then `CURRENT_STATE.md`, then HANDOVER.md". At the time `CURRENT_STATE.md` did not point here — K-4, DOC-001-F09.)*

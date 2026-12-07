@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "taskId": "AIX-UI-MASTER-001-GOV-002",
-  "title": "AIX-UI-MASTER-001 governance index reconciliation and post-merge baseline synchronisation after PR #29 - documentation-only; IMPLEMENTED / REVIEW_REQUIRED / NOT_ACCEPTED; closes no finding; approves no architecture, regulatory interpretation or open owner decision; authorises no publication, merge or C-03b",
-  "state": "IDLE",
+  "title": "AIX-UI-MASTER-001 governance index reconciliation and post-merge baseline synchronisation after PR #29 - documentation-only; independent review ACCEPT; owner-accepted 2026-12-07 (Asia/Kuching) bound to caa02b8e; OWNER ACCEPTED / PUBLICATION PENDING; five GOV-002 INFO IDs not closed (four distinct items: F01 verification pending, F02 widened by RV-01, RV-02 and RV-03 retained); approves no architecture, regulatory interpretation or open owner decision; authorises no publication, merge or C-03b",
+  "state": "ACCEPTED",
   "risk": "MODERATE",
   "category": "Governance records / index maintenance (UI programme)",
   "baselineCommit": "761afeab6e3d796d524d952b06dd92c6271efc40",
-  "resultingCommit": null,
+  "resultingCommit": "caa02b8e921564cc758e8ff098030de59b8295d5",
   "planner": null,
   "implementer": null,
   "reviewer": null,
@@ -14,7 +14,7 @@
   "roundCounts": {
     "planning": 0,
     "architecture": 0,
-    "review": 0,
+    "review": 1,
     "remediation": 0,
     "escalation": 0
   },
@@ -27,11 +27,26 @@
     },
     "openFindingIds": [
       "AIX-UI-MASTER-001-GOV-002-F01",
-      "AIX-UI-MASTER-001-GOV-002-F02"
+      "AIX-UI-MASTER-001-GOV-002-F02",
+      "AIX-UI-MASTER-001-GOV-002-RV-01",
+      "AIX-UI-MASTER-001-GOV-002-RV-02",
+      "AIX-UI-MASTER-001-GOV-002-RV-03"
     ],
-    "carryForwardIds": []
+    "carryForwardIds": [
+      "AIX-UI-MASTER-001-GOV-002-F01",
+      "AIX-UI-MASTER-001-GOV-002-F02",
+      "AIX-UI-MASTER-001-GOV-002-RV-01",
+      "AIX-UI-MASTER-001-GOV-002-RV-02",
+      "AIX-UI-MASTER-001-GOV-002-RV-03"
+    ]
   },
-  "acceptanceStatus": "NOT_ACCEPTED",
+  "acceptanceStatus": "ACCEPTED",
+  "acceptance": {
+    "acceptedBy": "Aiman (project owner; session-relayed owner instruction and confirmation, decision date 2026-12-07 Asia/Kuching; acceptedAt is the recording machine clock when the recording session began writing the acceptance record after processing the confirmation; no GitHub comment)",
+    "acceptedAt": "2026-12-07T08:06:37Z",
+    "acceptedCommit": "caa02b8e921564cc758e8ff098030de59b8295d5",
+    "reviewExecutionId": null
+  },
   "relevantRecordPaths": [
     "docs/03_implementation/tasks/AIX-UI-MASTER-001-GOV-002/01-plan.md",
     "docs/03_implementation/tasks/AIX-UI-MASTER-001-GOV-002/02-implementation-report.md",
@@ -44,8 +59,15 @@
     "docs/04_ui/ux-master/HANDOVER.md",
     "docs/04_ui/ux-master/OWNER_DECISION_REGISTER.md",
     "docs/04_ui/ux-master/FINDINGS_REGISTER.md",
-    "docs/04_ui/ux-master/CONTINUATION_ROADMAP.md"
+    "docs/04_ui/ux-master/CONTINUATION_ROADMAP.md",
+    "docs/03_implementation/tasks/AIX-UI-MASTER-001-GOV-002/04-review.md",
+    "docs/03_implementation/tasks/AIX-UI-MASTER-001-GOV-002/06-acceptance.md",
+    "docs/03_implementation/tasks/AIX-UI-MASTER-001-GOV-002/06-acceptance-instruction.md",
+    "docs/03_implementation/tasks/AIX-UI-MASTER-001-GOV-002/06-acceptance-evidence.md",
+    "docs/04_ui/README.md",
+    "docs/04_ui/ux-master/README.md",
+    "docs/04_ui/ux-master/PROPOSED_GOVERNANCE_AMENDMENTS.md"
   ],
   "createdAt": "2026-12-05T03:35:00Z",
-  "updatedAt": "2026-12-05T03:36:12Z"
+  "updatedAt": "2026-12-07T08:06:37Z"
 }

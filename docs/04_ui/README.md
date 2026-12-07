@@ -1057,6 +1057,16 @@ claim.** Public homepage unaffected.
   - `AIX-UI-MASTER-001-DOC-001` (migration of the programme records):
     **ACCEPTED / MERGED** — owner-accepted at `98f7bc5`, bounded
     documentation scope only; merged by PR #27 (`9ac9bd9`).
+  - `AIX-UI-MASTER-001-GOV-001` (programme governance index, GA-01…GA-03):
+    **ACCEPTED / MERGED** — owner-accepted at `edebc64`; merged by PR #28
+    (`2b582da`).
+  - `AIX-UI-MASTER-001-C03A` (requirements discovery for ARC-00 v1.6 and
+    ARC-01 v1.6 only): **ACCEPTED / MERGED** — owner-accepted at
+    `47e75ea`; merged by PR #29 (`761afea`); 31 findings not closed.
+  - `AIX-UI-MASTER-001-GOV-002` (post-merge governance index
+    reconciliation): **OWNER ACCEPTED / PUBLICATION PENDING** (as at
+    2026-12-07) — owner-accepted at `caa02b8`; not published, not merged.
+  - C-03b (SRS requirements extraction): **NOT_STARTED / NOT_AUTHORISED**.
   - Wave 00 (planning): **IN_PROGRESS / NOT_ACCEPTED**.
   - Full programme architecture: **NOT_ACCEPTED** (UXM-01…UXM-08 do not
     exist).
@@ -1068,9 +1078,16 @@ claim.** Public homepage unaffected.
   `AIX-UI-MASTER-001-GOV-001`, GA-02; owner-accepted 2026-11-30 at
   `edebc64` after an independent review
   ([06-acceptance.md](../03_implementation/tasks/AIX-UI-MASTER-001-GOV-001/06-acceptance.md));
-  effective on protected `main` only from its merge, which was pending
-  at acceptance. Previously recorded here, superseded: "review required,
-  not accepted".)*
+  effective on protected `main` since its merge by PR #28 (`2b582da`);
+  status list reconciled 2026-12-07 by the `AIX-UI-MASTER-001-GOV-002`
+  acceptance-record checkpoint, a targeted owner-authorised update that is
+  not independently reviewed
+  ([06-acceptance.md](../03_implementation/tasks/AIX-UI-MASTER-001-GOV-002/06-acceptance.md)).
+  Start at [`ux-master/PROGRAMME_STATUS.md`](ux-master/PROGRAMME_STATUS.md)
+  and [`ux-master/HANDOVER.md`](ux-master/HANDOVER.md) for current status.
+  Previously recorded here, superseded: "effective on protected `main`
+  only from its merge, which was pending at acceptance"; and "review
+  required, not accepted".)*
 
 ## Companion Project Skill
 

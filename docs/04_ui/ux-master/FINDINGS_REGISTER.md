@@ -433,3 +433,39 @@ Severities are proposed by the implementing session. Neither is an `OPEN_FINDING
 |---|---|---|---|
 | GOV-002-F01 | INFO | Stale programme statements remain in protected programme files beyond those C03A-F15 names: `PROPOSED_GOVERNANCE_AMENDMENTS.md` (front-matter `control`, update note and the Part 3 GA-01…03 rows still describe GOV-001 merge as pending), and the programme `README.md` §2 (layout lists 23 decisions, omits the C-03a report and `registries/`, and says `registries/` is not created) | A future task naming those files, together with the remaining C03A-F15 markers |
 | GOV-002-F02 | INFO | `MODULE_STATUS.md`, "Controlled-task updates", states migration head **071**; protected `main` holds 72 migrations, head `072` (as `CURRENT_STATE.md` §2 records). Pre-existing, unrelated to C-03a and not corrected (GOV-002 instruction §14) | A future task naming `MODULE_STATUS.md` |
+
+## 16. `AIX-UI-MASTER-001-GOV-002` owner acceptance — independent review findings and dispositions (appended 2026-12-07)
+
+Earlier rows are preserved unchanged. The owner accepted GOV-002 on 2026-12-07 at `caa02b8e921564cc758e8ff098030de59b8295d5` ([06-acceptance.md](../../03_implementation/tasks/AIX-UI-MASTER-001-GOV-002/06-acceptance.md)), after an independent review ([04-review.md](../../03_implementation/tasks/AIX-UI-MASTER-001-GOV-002/04-review.md): ACCEPT — READY FOR OWNER ACCEPTANCE DECISION). **This acceptance closes no finding and re-grades none.** IDs are prefixed `AIX-UI-MASTER-001-GOV-002-` unless stated.
+
+### 16.1 Independent review findings (origin: independent review; all INFO)
+
+| ID | Sev. | Finding (summary of review §S) | Owner-approved disposition | Status |
+|---|---|---|---|---|
+| GOV-002-RV-01 | INFO | F02 understates a pre-existing `MODULE_STATUS.md` gap: no controlled-task entries for `IAM02-AUTHZ-REM-001` and `T-KEY-001`; migration head 071 against 72 migrations (head `072`) | **CARRY_FORWARD**: F02 is widened to include these omissions (§16.2). No `MODULE_STATUS.md` change now | Folded into F02; carried forward |
+| GOV-002-RV-02 | INFO | The post-commit validation history (15 passed / 1 failed, corrected assertion, 16 passed / 0 failed) and the corrected script are not preserved in the repository | **RETAINED_LIMITATION.** The independent reviewer reproduced the applicable checks from the committed source and the actual baseline-to-head diff. The historical script was not independently inspected | Retained limitation |
+| GOV-002-RV-03 | INFO | The GOV-002 instruction was captured by a script reading the session transcript; its limitation to the pasted block is UNVERIFIED because the script is not preserved | **OWNER_ADJUDICATED / PROCESS_OBSERVATION**: controlled capture boundaries (ODR §13 Ruling G). Historical scope stays UNVERIFIED and is accepted as a limitation for GOV-002; no retrospective certification; GA-11 not amended | Owner-adjudicated; retained limitation |
+
+### 16.2 Implementation-session observations (origin: implementing session; both INFO)
+
+| ID | Sev. | Observation | Disposition after acceptance | Status |
+|---|---|---|---|---|
+| GOV-002-F01 | INFO | Stale statements in the programme `README.md` and `PROPOSED_GOVERNANCE_AMENDMENTS.md` (§15.7) | The identified statements are corrected by the owner-authorised acceptance-record maintenance (§16.5). **REMEDIATED / INDEPENDENT_VERIFICATION_PENDING** | **Not closed** |
+| GOV-002-F02 | INFO | `MODULE_STATUS.md` states migration head 071; 72 migrations exist, head `072` (§15.7). **Widened per RV-01 to include:** the missing controlled-task references to `IAM02-AUTHZ-REM-001` and `T-KEY-001`, and the related unresolved backend-baseline wording in `CURRENT_STATE.md` §2 | **OPEN / CARRY_FORWARD** to a separately authorised module-status maintenance checkpoint. Source-code acceptance, module implementation status, migration file existence, migration execution and production deployment remain distinct; **no live deployment is inferred** | **Not closed** |
+
+### 16.3 Counting
+
+- GOV-002 has **five recorded INFO IDs** (RV-01…RV-03 from the independent review; F01, F02 from the implementing session) and **four distinct open or retained items**: RV-01 and F02 describe the **same underlying discrepancy** and are counted once. No GOV-002 BLOCKER, HIGH, MEDIUM or LOW finding exists. These five IDs are **not** part of the C-03a 47 / 16 / 31 totals, which are unchanged.
+- The GOV-002 `task.json` `open` object has no INFO key; the IDs appear in its ID lists.
+
+### 16.4 C03A-F15
+
+The owner accepted the independent verification of three remediated components: the `CURRENT_STATE.md` GOV-001 publication marker, the `CURRENT_STATE.md` C-03a NOT_STARTED marker and the `DOCUMENT_REGISTER.md` §4c GOV-001 publication marker. **F15 is not closed.** Its remaining UI README and programme README components are corrected by §16.5 and stay **REMEDIATED / INDEPENDENT_VERIFICATION_PENDING** until targeted verification and an owner disposition. F15 stays among the 31 not closed.
+
+### 16.5 Additional bounded corrections (owner-authorised acceptance-record maintenance; not independently reviewed)
+
+The acceptance-record commit corrects stale navigation statements in `docs/04_ui/README.md` (programme entry), `docs/04_ui/ux-master/README.md` and `docs/04_ui/ux-master/PROPOSED_GOVERNANCE_AMENDMENTS.md` (GA-01…GA-03 recorded as implemented through GOV-001 and effective through PR #28, merge `2b582da67798fe21d6ae80b03fd29c6b7323101a`). They are **not part of the independently reviewed `caa02b8`** and are not represented as accepted by that review. No wording, authority or substance of any proposed or adopted governance amendment is changed; GA-07 and other deferred amendments are not marked implemented. Before-and-after: [06-acceptance-evidence.md](../../03_implementation/tasks/AIX-UI-MASTER-001-GOV-002/06-acceptance-evidence.md) §6.
+
+### 16.6 Dispositions preserved unchanged
+
+C-03a `R3-F01`, `R3-F02`, `R3-F03` **OPEN / NONBLOCKING** (latest correction checkpoint **C-06**, with the earlier dependency gate, §15.3); `R3-F04` RECORDED; `R3-F05` RETAINED_LIMITATION; the 428-versus-426 discrepancy retained; **IR-01** PARTIALLY_REMEDIATED (ARC-00 and ARC-01 only); DOC-001 `R2-F04` OPEN until C-18; the GOV-001 carry-forwards F02, F04, F05, F06, RV-05 and RV-09; all unresolved authoritative source conflicts; OD-UXM-18, -20, -23 and -26 OPEN. GOV-002 is **not** the full `CURRENT_STATE.md` re-verification deferred under GOV-001-F06. `OPEN_FINDINGS.md` is unchanged and no entry in it is closed.

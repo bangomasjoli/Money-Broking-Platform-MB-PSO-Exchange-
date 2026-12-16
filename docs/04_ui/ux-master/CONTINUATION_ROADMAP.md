@@ -409,3 +409,34 @@ Model selection for implementation waves follows `STATE-004` unless the owner de
 - IR-01: only ARC-00 and ARC-01 are covered; the remaining masters need C-03b…f.
 - C-02a: regulatory meaning of the C-03a records is not verified.
 - Governance index follow-up: `CURRENT_STATE.md` §8 stale C-03a marker and the STATE-004 on-acceptance index updates (FINDINGS_REGISTER §14.4).
+
+## 15. `AIX-UI-MASTER-001-GOV-002` — post-merge continuation notes (appended 2026-12-05)
+
+- **C-03a is ACCEPTED / MERGED** (accepted discovery `47e75ea`; acceptance record `1ea7d782`; PR #29 merge `761afeab6e3d796d524d952b06dd92c6271efc40`). The "OWNER ACCEPTED / PUBLICATION PENDING", "next mandatory checkpoint: publication" and "publication … outstanding" statements in §14 are superseded and not rewritten. §6 order 1b (GOV-001) was already superseded by §11.
+- **`AIX-UI-MASTER-001-GOV-002`** (post-merge governance index reconciliation, outside the C-series): **IMPLEMENTED / REVIEW_REQUIRED / NOT_ACCEPTED.**
+- **Next checkpoints, in order:**
+  1. a focused independent governance and diff review of GOV-002 (it does not repeat the C-03a semantic review);
+  2. owner acceptance, which should expressly address the STATE-004 on-acceptance index obligations for GOV-002 itself (not pre-authorised here);
+  3. separately authorised publication, hosted CI and merge;
+  4. only then, on a separate owner instruction, **C-03b**.
+- **C-03b:** **NOT_STARTED / NOT_AUTHORISED.** Of the §11 conditions, independent review, owner acceptance and publication of C-03a are met; the separate C-03b owner instruction is outstanding. GA-04R clause 2 requires its branch to be created from verified `main`.
+- **Unchanged:** Wave 00 IN_PROGRESS / NOT_ACCEPTED; programme architecture and UXM-01…08 NOT_ACCEPTED; C-02a and later tasks; the dependency union (§4.1) and the execution order (§6). Application implementation and production activation are NOT_AUTHORISED.
+
+### 15.1 Correction deadline for C-03a R3-F01…F03 (owner ruling B, recorded 2026-12-05)
+
+- **Latest permitted checkpoint: C-06.** The earlier consumption gates of §14.1 stay in force.
+- **Earlier dependency gate:** for C-03b, C-03c, C-03d, C-03e, C-03f or any other earlier authorised task that needs an affected attribute: either obtain bounded owner authorisation and complete the correction **before** reliance, or preserve the dependency explicitly and **do not rely** on the attribute.
+- This adopts C-06 as the deadline raised in the PROPOSED sequencing note of §14.1. It authorises **no registry edit**. Whichever task makes the correction needs an instruction that expressly authorises editing the named register files: GA-04R clause 2 speaks of creating named registries, and the owner's R2-F11 adjudication on modifying planning outputs applied to C-03a only (INFERRED).
+- **PROPOSED:** each C-03b…f instruction should either name the register files for correction or record that the task does not rely on the affected attributes.
+
+## 16. `AIX-UI-MASTER-001-GOV-002` — owner acceptance continuation notes (appended 2026-12-07)
+
+- **GOV-002 is OWNER ACCEPTED / PUBLICATION PENDING** (as at 2026-12-07): owner-accepted at `caa02b8e921564cc758e8ff098030de59b8295d5` after an independent review (ACCEPT — READY FOR OWNER ACCEPTANCE DECISION). The "IMPLEMENTED / REVIEW_REQUIRED / NOT_ACCEPTED" and "next checkpoints: independent review, then owner acceptance" statements in §15 are superseded and not rewritten. Not published, not merged.
+- **Next checkpoints, in order:**
+  1. separately authorised GOV-002 publication (push and pull request), including targeted verification of the acceptance-record diff, especially the three navigation corrections (not independently reviewed); a complete implementation re-review is not required unless material discrepancies are found;
+  2. hosted CI, then a separately authorised merge, recorded by the next appropriate authorised record checkpoint after verification from Git;
+  3. only then, on a separate owner instruction, **C-03b**.
+- **C-03b: NOT_STARTED / NOT_AUTHORISED.** Its instruction needs the task ID, a branch from verified `main` (GA-04R clause 2), the exact output files, a handoff SHA-256 (GA-11), the model, and either the C-03a register files named for an R3-F01…F03 correction or a record that C-03b does not rely on the affected attributes (§15.1). The C-06 latest-correction deadline and the earlier dependency gate are unchanged.
+- **Carry-forward: module-status maintenance.** GOV-002-F02, widened by RV-01 (migration head 071 against 72 migrations; no controlled-task entries for `IAM02-AUTHZ-REM-001` and `T-KEY-001`; the related backend-baseline wording in `CURRENT_STATE.md`), needs an appropriate, separately authorised module-status maintenance checkpoint. It is not scheduled here and authorises nothing. Source-code acceptance, module implementation status, migration file existence, migration execution and production deployment stay distinct; no live deployment is inferred.
+- **Future acceptance checkpoints (owner-directed operating preference, ODR §13 Ruling H):** each acceptance instruction should name `CURRENT_STATE.md`, `DOCUMENT_REGISTER.md` and the applicable programme living records, assess `MODULE_STATUS.md` applicability, reconcile the preceding task's actual publication and merge from Git, use dated publication-status statements and distinguish accepted implementation from pending publication. This avoids standalone governance tasks created only by an omitted index. It grants no standing write authority and amends no governing document.
+- **Unchanged:** Wave 00 IN_PROGRESS / NOT_ACCEPTED; programme architecture and UXM-01…08 NOT_ACCEPTED; C-02a and later tasks; the dependency union (§4.1) and the execution order (§6). Application implementation and production activation are NOT_AUTHORISED.
